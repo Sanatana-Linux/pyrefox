@@ -1,0 +1,81 @@
+# Feature parity tracker
+
+Goal: 100% of the theme's userChrome/userContent behaviour (`~/../etc/nixos/external/firefox`, "the theme")
+baked into the Vaporfox build. No fx-autoconfig and no runtime profile-script loader in release builds.
+
+Status key: **todo** · **ported** (TS written, builds) · **verified** (checked against the original in Firefox 160)
+
+Target key:
+- **page** = privileged `chrome://vaporfox/content/<name>/` page, Lit + TypeScript (`src/pages/`)
+- **chrome** = TypeScript browser-window module, loaded from `browser.xhtml` via `jar.mn` (`src/chrome/`)
+- **sys** = `.sys.mjs` module (`src/modules/`)
+- **css-chrome** = `%include` into `browser.css` (author origin, no `!important` arms race)
+- **css-content** = sheet registered at startup by a `.sys.mjs` loader
+
+## Pages
+
+| Feature | Theme source | Target | Status |
+|---|---|---|---|
+| Library (bookmarks, history, downloads, tab groups, bulk delete) | `resources/library/` | page | verified (bookmarks/history views); download and tab-group rows not yet drawn in a test |
+| Home / new tab (all tabs, synced tabs, recently closed) | `resources/home/` | page | todo |
+| Logins & passwords | `resources/logins/` | page | todo |
+| Firefox-style split screen notes (fss) | `resources/fss/` | todo: classify | todo |
+
+## Chrome scripts (`JS/`)
+
+| Script | Target | Status |
+|---|---|---|
+| AboutConfigMultipleSelection.uc.js | chrome | todo |
+| allTabsMenuExpansionPack.uc.js | chrome | todo |
+| autocompletePopupStyler.uc.js | chrome | todo |
+| dropToSplit.uc.js | chrome | todo |
+| extendedStatusbar.uc.js | chrome | todo |
+| homeRedirect.uc.js | sys (patch `AboutNewTab.sys.mjs` instead) | todo |
+| libraryRedirect.uc.js | chrome | todo |
+| loginsRedirect.uc.js | chrome | todo |
+| minimizeMemory.uc.js | chrome | todo |
+| openLinkInUnloadedTab.uc.js | chrome | todo |
+| pdfTools.uc.js | chrome | todo |
+| privateWindowHomepage.uc.js | chrome | todo |
+| quick_tabs.uc.js | chrome | todo |
+| quick_tabs_search.uc.js | chrome | ported (spike, `spike/ts/`) |
+| restart_button.uc.js | chrome | todo |
+| restart_item_in_menu.uc.js | chrome | todo |
+| second_sidebar.uc.mjs + `resources/second-sidebar/` (99 files) | chrome + sys | todo |
+| shortcutCheatsheet.uc.js | chrome (hotkey declared statically in `browser.xhtml`) | todo |
+| sidebarMainOverflow.uc.mjs | chrome | todo |
+| sidebarWidth.uc.js | chrome | todo |
+| space_and_separator_restorer.uc.js | chrome | todo |
+| tabGroupColorPicker.uc.js | chrome | todo |
+| tabGroupFolderToggle.uc.js | chrome | todo |
+| tooltipShadowSupport.uc.js | chrome | todo |
+| uiAnimations.uc.js | chrome | todo |
+| userChromeAgentAuthorSheetLoader.sys.mjs | sys | todo |
+| userChromeDevtoolsSheetLoader.sys.mjs | sys | todo |
+
+## CSS
+
+| Group | Files | Target | Status |
+|---|---|---|---|
+| Entry sheets | `userChrome.css`, `userContent.css`, `CSS/userChrome.uc.css`, `CSS/userContent.uc.css`, `resources/userChrome.ag.css`, `resources/userChrome.au.css` | css-chrome / css-content | todo |
+| Common | `CSS/common/{colors,variables}.css` | css-chrome + css-content | todo |
+| Chrome UI | 18 files in `CSS/chrome/` | css-chrome | todo |
+| Content pages | 13 files in `CSS/content/` | css-content | todo |
+
+## Assets
+
+| Group | Theme source | Status |
+|---|---|---|
+| Branding icons | `resources/icons/` | todo (→ `browser/branding/vaporfox/`) |
+| Wallpaper, noise texture, notification icons | `resources/{wallpaper,texture,notifications}/` | todo |
+
+## Prefs
+
+12 documented `userchrome.*` prefs (theme `.documentation/preferences.md`). All keep their names and
+defaults; defaults move into `browser/app/profile/vaporfox.js`. Status: todo.
+
+## Known bugs carried from the theme
+
+- `second_sidebar.uc.mjs` line 24: `ReferenceError: SidebarControllers is not defined` (seen in the
+  Firefox 160 log on 2026-12-01). Fix during the second-sidebar port.
+- Library `[hidden]` rows/bulk bar: fixed in both copies on 2026-12-01.
