@@ -46,7 +46,7 @@ Target key:
 | restart_button.uc.js | chrome (`src/chrome/features/restart.ts`) | ported |
 | restart_item_in_menu.uc.js | chrome (`src/chrome/features/restart.ts`; fixes the theme's double restart on left click) | ported |
 | second_sidebar.uc.mjs + `resources/second-sidebar/` (99 files) | chrome + sys | todo |
-| shortcutCheatsheet.uc.js | chrome (hotkey declared statically in `browser.xhtml`) | todo |
+| shortcutCheatsheet.uc.js | chrome (`src/chrome/features/shortcut-cheatsheet.ts` + `shortcut-labels.ts`; hotkey stays a runtime `<key>` from `userchrome.shortcuts.hotkey` instead of a static `browser.xhtml` key; dead window `browser-delayed-startup-finished` listener dropped, 1.5 s migration timer kept; timers cleared on unload) | ported |
 | sidebarMainOverflow.uc.mjs | chrome (`src/chrome/features/sidebar-main-overflow.ts`) | ported |
 | sidebarWidth.uc.js | chrome (`src/chrome/features/sidebar-width.ts`) | ported |
 | space_and_separator_restorer.uc.js | chrome (`src/chrome/features/space-separator-restorer.ts`) | ported |

@@ -21,6 +21,7 @@ import { aboutConfigMultiselect } from "./features/about-config-multiselect";
 import { tabGroupFolderToggle } from "./features/tab-group-folder-toggle";
 import { openLinkInUnloadedTab } from "./features/open-link-in-unloaded-tab";
 import { quickTabs } from "./features/quick-tabs";
+import { shortcutCheatsheet } from "./features/shortcut-cheatsheet";
 
 const FEATURES: Feature[] = [
   libraryRedirect,
@@ -40,6 +41,7 @@ const FEATURES: Feature[] = [
   tabGroupFolderToggle,
   openLinkInUnloadedTab,
   quickTabs,
+  shortcutCheatsheet,
 ];
 
 window.addEventListener(
