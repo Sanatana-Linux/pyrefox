@@ -1,0 +1,23 @@
+{
+  "name": "Vaporfox",
+  "binaryName": "vaporfox",
+  "appId": "io.github.thomashighbaugh.vaporfox",
+  "vendor": "Thomas Leon Highbaugh",
+  "version": {
+    "product": "firefox",
+    "channel": "release",
+    "base": "160.0.1",
+    "displayVersion": "160.0.1-vf.0"
+  },
+  "branding": {
+    "name": "vaporfox",
+    "config": "configs/branding/vaporfox",
+    "tree": "browser/branding/vaporfox"
+  },
+  "urls": {
+    "homepage": "https://github.com/Thomashighbaugh/vaporfox-browser",
+    "theme": "https://github.com/Thomashighbaugh/firefox",
+    "issues": "https://github.com/Thomashighbaugh/vaporfox-browser/issues"
+  },
+  "platforms": ["linux-x86_64", "linux-aarch64"]
+}

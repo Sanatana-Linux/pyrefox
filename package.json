@@ -1,0 +1,9 @@
+{
+  "name": "vaporfox-browser",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "spike:typecheck": "tsc -p spike/ts --noEmit",
+    "spike:bench": "node .opencode/tools/spike-bench.mjs"
+  }
+}
