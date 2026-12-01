@@ -23,5 +23,8 @@ export AS="$VF_CLANG"
 ac_add_options --disable-release
 ac_add_options --disable-debug-symbols
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-vaporfox
+# 32 jobs on 31 GB RAM ran the host out of memory (clang++ SIGTERM, and the
+# kernel OOM-killed desktop Firefox content processes). Cap the parallelism.
+mk_add_options MOZ_PARALLEL_BUILD=12
 # Enable once browser/branding/vaporfox exists (parity.md, Assets):
 # ac_add_options --with-branding=browser/branding/vaporfox
