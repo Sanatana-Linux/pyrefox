@@ -16,6 +16,8 @@ import { sidebarMainOverflow } from "./features/sidebar-main-overflow";
 import { allTabsMenu } from "./features/all-tabs-menu";
 import { statusbar } from "./features/statusbar";
 import { quickTabsSearch } from "./features/quick-tabs-search";
+import { dropToSplit } from "./features/drop-to-split";
+import { aboutConfigMultiselect } from "./features/about-config-multiselect";
 
 const FEATURES: Feature[] = [
   libraryRedirect,
@@ -30,6 +32,8 @@ const FEATURES: Feature[] = [
   allTabsMenu,
   statusbar,
   quickTabsSearch,
+  dropToSplit,
+  aboutConfigMultiselect,
 ];
 
 window.addEventListener(

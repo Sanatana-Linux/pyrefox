@@ -29,10 +29,10 @@ Target key:
 
 | Script | Target | Status |
 |---|---|---|
-| AboutConfigMultipleSelection.uc.js | chrome | todo |
+| AboutConfigMultipleSelection.uc.js | chrome (`src/chrome/features/about-config-multiselect.ts`) | ported |
 | allTabsMenuExpansionPack.uc.js | chrome (`src/chrome/features/all-tabs-menu.ts`; pref changes now re-decorate every window's panel) | ported |
 | autocompletePopupStyler.uc.js | chrome (`src/chrome/features/autocomplete-popup-styler.ts`) | ported |
-| dropToSplit.uc.js | chrome | todo |
+| dropToSplit.uc.js | chrome (`src/chrome/features/drop-to-split.ts`; runs in every window instead of @onlyonce; content drop listener removed on unload) | ported |
 | extendedStatusbar.uc.js | chrome (`src/chrome/features/statusbar.ts`; dead compact_buttons CSS dropped) | ported |
 | homeRedirect.uc.js | sys (`src/modules/VaporfoxRedirects.ts`: sets `AboutNewTab.newTabURL` once at startup, so there is no upstream patch to rebase) | ported |
 | libraryRedirect.uc.js | chrome (`src/chrome/features/library-redirect.ts`) | ported |
