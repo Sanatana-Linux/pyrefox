@@ -40,7 +40,7 @@ Target key:
 | minimizeMemory.uc.js | sys (`src/modules/VaporfoxMemory.ts`, once per app; the dead debug beep is dropped) | ported |
 | openLinkInUnloadedTab.uc.js | chrome (`src/chrome/features/open-link-in-unloaded-tab.ts`; bookmarks/history sidebars reached via #sidebar on SidebarShown, Library window not covered; favicon via PlacesUtils.favicons.getFaviconForPage since promiseFaviconData is gone in Fx 161; failed icon fetch no longer throws; no window global) | ported |
 | pdfTools.uc.js | todo: classify. Runs in the pdf.js viewer document (`resource://pdf.js/web/viewer.html`), not the browser window, so it needs a pdf.js-side hook (viewer patch or a JSWindowActor) | todo |
-| privateWindowHomepage.uc.js | chrome | todo |
+| privateWindowHomepage.uc.js | sys (`VaporfoxRedirects.ts`: private windows land on the configured homepage instead of about:privatebrowsing; app-wide startup module, not a per-window feature) | ported |
 | quick_tabs.uc.js | chrome (`src/chrome/features/quick-tabs.ts` + `quick-tabs-css.ts`; per-container mouse listeners removed on close; F4 uses keycode so the close shortcut works; document/menu listeners and timers removed on unload; Google favicon lookup kept) | ported |
 | quick_tabs_search.uc.js | chrome (`src/chrome/features/quick-tabs-search.ts`, replaces the `spike/ts/` spike; falls back to a normal tab if window.QuickTabs is missing) | ported |
 | restart_button.uc.js | chrome (`src/chrome/features/restart.ts`) | ported |
