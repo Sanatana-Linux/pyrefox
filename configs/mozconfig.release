@@ -1,0 +1,11 @@
+# Vaporfox release build. MOZILLA_OFFICIAL=1 compiles the dev loader out
+# (src/browser/components/vaporfox/moz.build): no runtime script loader ships.
+export MOZILLA_OFFICIAL=1
+ac_add_options --enable-application=browser
+ac_add_options --with-app-name=vaporfox
+ac_add_options --enable-release
+ac_add_options --disable-crashreporter
+ac_add_options --disable-updater
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-vaporfox-release
+# Enable once browser/branding/vaporfox exists (parity.md, Assets):
+# ac_add_options --with-branding=browser/branding/vaporfox

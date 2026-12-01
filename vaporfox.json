@@ -6,8 +6,8 @@
   "version": {
     "product": "firefox",
     "channel": "release",
-    "base": "160.0.1",
-    "displayVersion": "160.0.1-vf.0"
+    "base": "161.0",
+    "displayVersion": "161.0-vf.0"
   },
   "branding": {
     "name": "vaporfox",

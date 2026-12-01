@@ -1,0 +1,3 @@
+# Run Vaporfox startup glue from BrowserGlue._beforeUIStartup, which calls
+# every module in this category. No BrowserGlue patch needed.
+category browser-before-ui-startup resource:///modules/VaporfoxGlue.sys.mjs VaporfoxGlue.init

@@ -7,6 +7,9 @@
     "spike:bench": "node .opencode/tools/spike-bench.mjs",
     "typecheck": "tsc -p src --noEmit",
     "build:pages": "node .opencode/tools/build-pages.mjs",
-    "ff": "bash .opencode/tools/ff/ff.sh"
+    "ff": "bash .opencode/tools/ff/ff.sh",
+    "build:chrome": "node .opencode/tools/build-chrome.mjs",
+    "build": "npm run -s build:pages && npm run -s build:chrome",
+    "vf": "bash .opencode/tools/vaporfox.sh"
   }
 }

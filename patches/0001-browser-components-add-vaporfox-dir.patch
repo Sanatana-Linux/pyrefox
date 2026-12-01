@@ -1,0 +1,12 @@
+Build the Vaporfox component (browser/components/vaporfox).
+
+--- a/browser/components/moz.build
++++ b/browser/components/moz.build
+@@ -79,6 +79,7 @@ DIRS += [
+     "translations",
+     "uitour",
+     "urlbar",
++    "vaporfox",
+     "webrtc",
+     "widgets",
+ ]

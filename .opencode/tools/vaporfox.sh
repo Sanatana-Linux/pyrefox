@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# vaporfox.sh: fork dev loop. Run with: npm run -s vf -- <cmd>
+#
+#   fetch             download + unpack the Firefox source named in vaporfox.json into engine/
+#   patch             copy src/browser + staged pages into engine/, apply patches/ (idempotent)
+#   build [dev|release]  full mach build (Lane 3; first bake)
+#   faster            mach build faster (Lane 2: jar.mn, .sys.mjs, prefs)
+#   sync              build pages + chrome into dist/chrome, link it as <objdir>/dist/bin/vaporfox-dev (Lane 1)
+#   run [args]        launch the dev objdir build with VAPORFOX_DEV_LOADER=1
+#   status            show versions, engine and objdir state
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT"
+ENGINE="$ROOT/engine"
+VERSION="$(node -p 'require("./vaporfox.json").version.base')"
+OBJ_DEV="$ENGINE/obj-vaporfox/dist/bin"
+log() { printf '[vf] %s\n' "$*" >&2; }
+
+need_engine() {
+	[[ -f "$ENGINE/mach" ]] || {
+		log "no engine/; run: npm run -s vf -- fetch"
+		exit 1
+	}
+}
+
+do_fetch() {
+	if [[ -f "$ENGINE/mach" ]]; then
+		log "engine/ already holds $(cat "$ENGINE/browser/config/version.txt")"
+		return
+	fi
+	local tar="$ROOT/.cache/firefox-$VERSION.source.tar.xz"
+	mkdir -p "$ROOT/.cache"
+	if [[ ! -s "$tar" ]]; then
+		log "downloading firefox-$VERSION source"
+		ax "https://archive.mozilla.org/pub/firefox/releases/$VERSION/source/firefox-$VERSION.source.tar.xz" -f -o "$tar.part" >/dev/null
+		mv "$tar.part" "$tar"
+	fi
+	log "unpacking into engine/"
+	mkdir -p "$ENGINE.part"
+	tar -xJf "$tar" -C "$ENGINE.part" --strip-components=1
+	mv "$ENGINE.part" "$ENGINE"
+	log "engine/ = $(cat "$ENGINE/browser/config/version.txt")"
+}
+
+do_patch() {
+	need_engine
+	cp -r "$ROOT/src/browser/." "$ENGINE/browser/"
+	local dest="$ENGINE/browser/components/vaporfox/content"
+	rm -rf "$dest"
+	mkdir -p "$dest"
+	if [[ -d "$ROOT/dist/chrome/content" ]]; then
+		cp -r "$ROOT/dist/chrome/content/." "$dest/"
+	else
+		log "dist/chrome/content missing; run: npm run -s vf -- sync (or npm run -s build) first"
+		exit 1
+	fi
+	local p
+	for p in "$ROOT"/patches/*.patch; do
+		if patch -d "$ENGINE" -p1 -R -s -f --dry-run <"$p" >/dev/null 2>&1; then
+			log "already applied: $(basename "$p")"
+		else
+			patch -d "$ENGINE" -p1 -F0 -s <"$p"
+			log "applied: $(basename "$p")"
+		fi
+	done
+}
+
+do_build() {
+	need_engine
+	local kind="${1:-dev}"
+	cp "$ROOT/configs/mozconfig.$kind" "$ENGINE/mozconfig"
+	(cd "$ENGINE" && ./mach build)
+}
+
+do_sync() {
+	npm run -s build
+	date +%s%N >"$ROOT/dist/chrome/.stamp"
+	if [[ -d "$OBJ_DEV" ]]; then
+		rm -rf "$OBJ_DEV/vaporfox-dev"
+		ln -s "$ROOT/dist/chrome" "$OBJ_DEV/vaporfox-dev"
+		log "linked $OBJ_DEV/vaporfox-dev -> dist/chrome"
+	else
+		log "built dist/chrome; no dev objdir yet, so nothing to link (npm run -s vf -- build)"
+	fi
+}
+
+cmd="${1:-}"
+shift || true
+case "$cmd" in
+fetch) do_fetch ;;
+patch) do_patch ;;
+build) do_build "${1:-dev}" ;;
+faster)
+	need_engine
+	(cd "$ENGINE" && ./mach build faster)
+	;;
+sync) do_sync ;;
+run)
+	[[ -x "$OBJ_DEV/vaporfox" ]] || {
+		log "no dev build at $OBJ_DEV/vaporfox"
+		exit 1
+	}
+	VAPORFOX_DEV_LOADER=1 exec "$OBJ_DEV/vaporfox" "$@"
+	;;
+status)
+	log "vaporfox.json base: $VERSION"
+	if [[ -f "$ENGINE/mach" ]]; then log "engine: $(cat "$ENGINE/browser/config/version.txt")"; else log "engine: missing"; fi
+	if [[ -d "$OBJ_DEV" ]]; then log "dev objdir: present"; else log "dev objdir: missing"; fi
+	;;
+*)
+	sed -n '2,11p' "$0"
+	exit 1
+	;;
+esac

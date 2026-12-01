@@ -3,3 +3,5 @@ node_modules/
 result
 result-*
 .opencode/state/
+engine/
+.cache/
