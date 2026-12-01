@@ -29,6 +29,15 @@ export const VaporfoxGlue = {
       VaporfoxDevLoader.init();
     }
 
+    try {
+      const { VaporfoxRedirects } = ChromeUtils.importESModule(
+        "resource:///modules/VaporfoxRedirects.sys.mjs"
+      );
+      VaporfoxRedirects.init();
+    } catch (e) {
+      console.error("[vaporfox] redirects failed:", e);
+    }
+
     const sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService(
       Ci.nsIStyleSheetService
     );

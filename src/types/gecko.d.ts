@@ -6,6 +6,7 @@ interface MozURI {
 }
 interface MozBrowser {
   currentURI?: MozURI | null;
+  loadURI(uri: MozURI, opts: { triggeringPrincipal: unknown }): void;
 }
 interface MozTabGroup extends Element {
   name: string;
@@ -29,6 +30,8 @@ interface MozTab extends Element {
 interface TabBrowser {
   tabs: MozTab[];
   selectedTab: MozTab;
+  selectedBrowser?: MozBrowser | null;
+  addTab(url: string, opts: { triggeringPrincipal: unknown }): MozTab;
   tabContainer?: Element | null;
   removeTab(tab: MozTab): void;
   reloadTab(tab: MozTab): void;
@@ -139,8 +142,22 @@ declare const Services: {
   obs: {
     addObserver(observer: MozObserver, topic: string): void;
     removeObserver(observer: MozObserver, topic: string): void;
+    notifyObservers(subject: unknown, topic: string, data?: string): void;
   };
-  prefs: { getBoolPref(name: string, fallback?: boolean): boolean };
+  appinfo: { invalidateCachesOnRestart(): void };
+  startup: { eRestart: number; eAttemptQuit: number; quit(flags: number): void };
+  prefs: {
+    getBoolPref(name: string, fallback?: boolean): boolean;
+    getIntPref(name: string, fallback?: number): number;
+    getStringPref(name: string, fallback?: string): string;
+    setStringPref(name: string, value: string): void;
+    prefHasUserValue(name: string): boolean;
+    clearUserPref(name: string): void;
+    addObserver(name: string, observer: MozObserver): void;
+    removeObserver(name: string, observer: MozObserver): void;
+  };
+  scriptSecurityManager: { getSystemPrincipal(): unknown };
+  io: { newURI(spec: string): MozURI };
   tm: { dispatchToMainThread(fn: () => void): void };
   logins: LoginManagerT;
 };

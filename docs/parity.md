@@ -34,17 +34,17 @@ Target key:
 | autocompletePopupStyler.uc.js | chrome | todo |
 | dropToSplit.uc.js | chrome | todo |
 | extendedStatusbar.uc.js | chrome | todo |
-| homeRedirect.uc.js | sys (patch `AboutNewTab.sys.mjs` instead) | todo |
-| libraryRedirect.uc.js | chrome | todo |
-| loginsRedirect.uc.js | chrome | todo |
+| homeRedirect.uc.js | sys (`src/modules/VaporfoxRedirects.ts`: sets `AboutNewTab.newTabURL` once at startup, so there is no upstream patch to rebase) | ported |
+| libraryRedirect.uc.js | chrome (`src/chrome/features/library-redirect.ts`) | ported |
+| loginsRedirect.uc.js | sys (`VaporfoxRedirects.ts`: patches `LoginHelper.openPasswordManager` once per app) | ported |
 | minimizeMemory.uc.js | chrome | todo |
 | openLinkInUnloadedTab.uc.js | chrome | todo |
 | pdfTools.uc.js | chrome | todo |
 | privateWindowHomepage.uc.js | chrome | todo |
 | quick_tabs.uc.js | chrome | todo |
 | quick_tabs_search.uc.js | chrome | ported (spike, `spike/ts/`) |
-| restart_button.uc.js | chrome | todo |
-| restart_item_in_menu.uc.js | chrome | todo |
+| restart_button.uc.js | chrome (`src/chrome/features/restart.ts`) | ported |
+| restart_item_in_menu.uc.js | chrome (`src/chrome/features/restart.ts`; fixes the theme's double restart on left click) | ported |
 | second_sidebar.uc.mjs + `resources/second-sidebar/` (99 files) | chrome + sys | todo |
 | shortcutCheatsheet.uc.js | chrome (hotkey declared statically in `browser.xhtml`) | todo |
 | sidebarMainOverflow.uc.mjs | chrome | todo |

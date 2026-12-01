@@ -33,7 +33,7 @@ do_fetch() {
 	mkdir -p "$ROOT/.cache"
 	if [[ ! -s "$tar" ]]; then
 		log "downloading firefox-$VERSION source"
-		ax "https://archive.mozilla.org/pub/firefox/releases/$VERSION/source/firefox-$VERSION.source.tar.xz" -f -o "$tar.part" >/dev/null
+		ax "https://archive.mozilla.org/pub/firefox/releases/$VERSION/source/firefox-$VERSION.source.tar.xz" -f -m 7200 --max-bytes 4000000000 -o "$tar.part" >/dev/null
 		mv "$tar.part" "$tar"
 	fi
 	log "unpacking into engine/"
@@ -55,6 +55,7 @@ do_patch() {
 		log "dist/chrome/content missing; run: npm run -s vf -- sync (or npm run -s build) first"
 		exit 1
 	fi
+	cp "$ROOT"/dist/modules/*.sys.mjs "$ENGINE/browser/components/vaporfox/"
 	local p
 	for p in "$ROOT"/patches/*.patch; do
 		if patch -d "$ENGINE" -p1 -R -s -f --dry-run <"$p" >/dev/null 2>&1; then

@@ -3,12 +3,11 @@
 // src/chrome/features/ and is listed in FEATURES. Built as one IIFE into
 // dist/chrome/content/vaporfox-chrome.js by .opencode/tools/build-chrome.mjs.
 
-interface Feature {
-  name: string;
-  init(win: Window): void;
-}
+import type { Feature } from "./feature";
+import { libraryRedirect } from "./features/library-redirect";
+import { restart } from "./features/restart";
 
-const FEATURES: Feature[] = [];
+const FEATURES: Feature[] = [libraryRedirect, restart];
 
 window.addEventListener(
   "load",
