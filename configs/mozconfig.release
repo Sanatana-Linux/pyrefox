@@ -12,6 +12,10 @@ ac_add_options --without-wasm-sandboxed-libraries
 # bindgen: paths exported by `nix develop .#build` (flake.nix).
 ac_add_options --with-clang-path="$VF_CLANG"
 ac_add_options --with-libclang-path="$VF_LIBCLANG"
+# inputsFrom brings gcc in as the default CC; nixpkgs builds Firefox with
+# clang, and AS is already the clang wrapper (gcc + clang as broke NSPR).
+export CC="$VF_CLANG"
+export CXX="${VF_CLANG}++"
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-vaporfox-release
 # Enable once browser/branding/vaporfox exists (parity.md, Assets):
 # ac_add_options --with-branding=browser/branding/vaporfox
