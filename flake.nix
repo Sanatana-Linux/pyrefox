@@ -21,14 +21,22 @@
         };
         # Gecko builds: nixpkgs' own Firefox build inputs (clang, rust, cbindgen,
         # nasm, gtk3, ...), so mach never bootstraps toolchains into ~/.mozbuild.
-        build = pkgs.mkShell {
+        build = let
+          # Match the LLVM that rustc is built against, as nixpkgs' Firefox does.
+          llvm = pkgs.rustc.llvmPackages;
+        in pkgs.mkShell {
           inputsFrom = [ pkgs.firefox-unwrapped ];
           packages = with pkgs; [
             nodejs_24
             esbuild
             typescript
             python3
+            llvm.clang
           ];
+          # inputsFrom does not carry nixpkgs' configure flags; the mozconfigs
+          # read these for --with-clang-path / --with-libclang-path (bindgen).
+          VF_CLANG = "${llvm.clang}/bin/clang";
+          VF_LIBCLANG = "${pkgs.lib.getLib llvm.libclang}/lib";
         };
       });
     };

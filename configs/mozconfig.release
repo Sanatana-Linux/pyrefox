@@ -9,6 +9,9 @@ ac_add_options --disable-updater
 # NixOS: toolchains come from `nix develop .#build`, not mach bootstrap.
 ac_add_options --disable-bootstrap
 ac_add_options --without-wasm-sandboxed-libraries
+# bindgen: paths exported by `nix develop .#build` (flake.nix).
+ac_add_options --with-clang-path="$VF_CLANG"
+ac_add_options --with-libclang-path="$VF_LIBCLANG"
 mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-vaporfox-release
 # Enable once browser/branding/vaporfox exists (parity.md, Assets):
 # ac_add_options --with-branding=browser/branding/vaporfox
