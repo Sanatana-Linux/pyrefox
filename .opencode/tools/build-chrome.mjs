@@ -7,7 +7,7 @@
 // chrome://vaporfox/content/ onto dist/chrome.
 // Run inside `nix develop`: npm run build:chrome
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 
 const EXTERNAL = ["chrome://*", "resource://*", "moz-src://*"].map((e) => `--external:${e}`);
 
@@ -24,6 +24,16 @@ mkdirSync("dist/chrome/content", { recursive: true });
 esbuild("src/chrome/vaporfox-chrome.ts", "dist/chrome/content/vaporfox-chrome.js", "iife");
 writeFileSync("dist/chrome/chrome.manifest", "content vaporfox content/\n");
 console.log("[chrome] vaporfox-chrome -> dist/chrome/content/vaporfox-chrome.js");
+
+// Second-sidebar icons: chrome://vaporfox/content/second-sidebar/icons/ (jar.mn).
+const SB2_ICONS = "src/chrome/second-sidebar/icons";
+if (!existsSync(SB2_ICONS)) {
+  console.error(`[chrome] ${SB2_ICONS} is missing`);
+  process.exit(1);
+}
+mkdirSync("dist/chrome/content/second-sidebar/icons", { recursive: true });
+cpSync(SB2_ICONS, "dist/chrome/content/second-sidebar/icons", { recursive: true });
+console.log("[chrome] second-sidebar icons -> dist/chrome/content/second-sidebar/icons/");
 
 if (existsSync("src/modules")) {
   mkdirSync("dist/modules", { recursive: true });

@@ -1,0 +1,623 @@
+/*=====================================================================
+============================= T A B S =================================
+=====================================================================*/
+
+/* Tabs toolbar background color to match bookmark bar */
+#TabsToolbar {
+  background-color: var(--firefoxcss-main-bg-color) !important;
+}
+
+/* Non active tabs have darker text */
+.tabbrowser-tab:not([selected]):not([multiselected]):not(:hover)
+  .tab-label-container
+  .tab-label {
+  color: var(--firefoxcss-non-active-tabs) !important;
+}
+
+/* Remove empty space after pinned tabs */
+#pinned-tabs-container[orient="horizontal"] {
+  margin-inline-end: 0px !important;
+}
+
+.tabbrowser-tab .tab-label-container .tab-label {
+  transition: color 100ms ease !important;
+}
+
+/* Main BAR */
+#navigator-toolbox {
+  --tabs-border-color: none !important;
+  --tabs-navbar-shadow-size: 0px !important;
+}
+
+#tabbrowser-tabs {
+  --tab-loading-fill: transparent !important;
+}
+
+.tabbrowser-tab:not([selected]):not([multiselected]):not(:hover)
+  .tab-icon-image {
+  opacity: 0.8 !important;
+  transition: opacity 100ms ease !important;
+}
+
+/* Normal tabs design — glass pane, panel thickness (thinnest).
+   Finish at the edge: rim (top light) + hairline (all round) + shade (under).
+   Sizes (min/max-width, height) and the rainbow animation are untouched. */
+.tabbrowser-tab .tab-background:not([selected]) {
+  border: 0 !important;
+  border-radius: var(--firefoxcss-border-radius) !important;
+  background-image: none !important;
+  background-color: var(--firefoxcss-tab-bg-color) !important;
+  transition: background-color 100ms ease !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 0 0 1px var(--glass-inner),
+    0 0 0 1px var(--glass-edge),
+    0 1px 2px var(--glass-contact),
+    0 12px 32px -14px var(--glass-shade) !important;
+}
+
+@media -moz-pref("sidebar.verticalTabs") {
+  .tabbrowser-tab:not([pinned]) .tab-background:not([selected]) {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #vertical-pinned-tabs-container-separator {
+    margin-inline: calc(5 * var(--space-xsmall)) !important;
+    border-bottom: 1px solid light-dark(#00000030, #ffffff2e) !important;
+  }
+}
+
+/* Normal tabs design on hover — one state: the same clear-glass pane.
+   No colour change, just the glass-state fill. */
+#tabbrowser-tabs
+  .tabbrowser-tab:hover
+  > .tab-stack
+  > .tab-background:not([selected]) {
+  border: 0 !important;
+  border-radius: var(--firefoxcss-border-radius) !important;
+  background-image: none !important;
+  background-color: var(--glass-state) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-state-rim),
+    inset 0 0 0 1px var(--glass-inner),
+    0 0 0 1px var(--glass-state-edge),
+    0 1px 2px var(--glass-contact),
+    0 12px 32px -14px var(--glass-shade) !important;
+}
+
+/* Selected tabs design — card thickness (thicker pane).
+   Finish at the edge, same as unselected but with the card surface.
+   Rainbow border animation on .tab-icon-stack is untouched. */
+#tabbrowser-tabs .tabbrowser-tab .tab-background[selected] {
+  border: 0 !important;
+  border-radius: var(--firefoxcss-border-radius) !important;
+  background-image: none !important;
+  background-color: var(--firefoxcss-tab-active-bg-color) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 0 0 1px var(--glass-inner),
+    0 0 0 1px var(--glass-edge),
+    0 1px 2px var(--glass-contact),
+    0 12px 32px -14px var(--glass-shade) !important;
+  outline: none !important;
+}
+
+/* Multiselect tabs — card thickness, same glass edge finish. */
+#tabbrowser-tabs .tabbrowser-tab .tab-background[multiselected] {
+  border: 0 !important;
+  border-radius: var(--firefoxcss-border-radius) !important;
+  background-image: none !important;
+  outline: none !important;
+  background-color: var(--firefoxcss-tab-active-bg-color) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 0 0 1px var(--glass-inner),
+    0 0 0 1px var(--glass-edge),
+    0 1px 2px var(--glass-contact),
+    0 12px 32px -14px var(--glass-shade) !important;
+}
+
+#tabbrowser-tabs
+  .tabbrowser-tab
+  .tab-background:is([selected]):is([multiselected]) {
+  outline: 1px solid var(--firefoxcss-tab-multiselect-outline) !important;
+  outline-offset: 0px !important;
+  outline-width: 1px !important;
+}
+
+@media not -moz-pref("sidebar.verticalTabs") {
+  /* Show Tab close button on hover */
+  .tabbrowser-tab:not([pinned]) .tab-close-button {
+    display: flex !important;
+    opacity: 0;
+    visibility: collapse !important;
+  }
+}
+
+#navigator-toolbox .tabbrowser-tab:not([pinned]):hover .tab-close-button {
+  opacity: 1;
+  visibility: visible !important;
+  border-radius: 100% !important;
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease,
+    background-color 0.15s ease !important;
+}
+
+/* Show Tab close button on hover */
+#navigator-toolbox .tabbrowser-tab:not([pinned]) .tab-close-button {
+  display: flex !important;
+  opacity: 0;
+  visibility: collapse !important;
+}
+
+#navigator-toolbox .tabbrowser-tab:not([pinned]):hover .tab-close-button {
+  opacity: 1;
+  visibility: visible !important;
+  border-radius: 100% !important;
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease,
+    background-color 0.15s ease !important;
+}
+
+#tabbrowser-tabs[expanded][orient="vertical"] {
+  & .tabbrowser-tab:not([pinned]):hover .tab-close-button {
+    opacity: 1;
+    visibility: visible !important;
+    border-radius: 100% !important;
+    transition:
+      opacity 0.15s ease,
+      visibility 0.15s ease,
+      background-color 0.15s ease !important;
+  }
+
+  & .tabbrowser-tab:not([pinned]) .tab-close-button {
+    display: flex !important;
+    opacity: 0;
+    visibility: collapse !important;
+  }
+
+  & .tabbrowser-tab:not([pinned]):hover .tab-close-button {
+    opacity: 1;
+    visibility: visible !important;
+    border-radius: 100% !important;
+    transition:
+      opacity 0.15s ease,
+      visibility 0.15s ease,
+      background-color 0.15s ease !important;
+  }
+}
+
+#tabbrowser-tabs[movingtab]
+  > #tabbrowser-arrowscrollbox
+  > .tabbrowser-tab:is([selected], [multiselected])
+  .tab-background {
+  background-color: color-mix(
+    in srgb,
+    var(--firefoxcss-tab-active-bg-color) 50%,
+    transparent
+  ) !important;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 var(--glass-rim),
+    inset 0 0 0 1px var(--glass-inner),
+    0 0 0 1px var(--glass-edge),
+    0 1px 2px var(--glass-contact),
+    0 12px 32px -14px var(--glass-shade) !important;
+}
+
+/* Tab audio controls styling */
+.tab-audio-button {
+  #tabbrowser-tabs:is([orient="vertical"][expanded], [orient="horizontal"])
+    &:not([pinned]):not([crashed]) {
+    &:is([soundplaying], [muted], [activemedia-blocked]) {
+      color: var(--firefoxcss-tab-speaker-icon-color) !important;
+      --button-text-color-ghost: var(
+        --firefoxcss-tab-speaker-icon-color
+      ) !important;
+      border-radius: 20px !important;
+      transform: scale(1);
+      filter: drop-shadow(-1px 1px 1px light-dark(#0000002e, #00000052));
+      border: none !important;
+      background-color: transparent !important;
+      transition:
+        transform 150ms ease-in-out,
+        fill 100ms ease-in-out,
+        background-color 100ms ease-in-out !important;
+      --button-border-radius: 20px !important;
+
+      &:hover {
+        background-color: var(--firefoxcss-tab-speaker-color) !important;
+        color: var(--firefoxcss-tab-speaker-icon-hover-color) !important;
+        --button-text-color-ghost-hover: var(
+          --firefoxcss-tab-speaker-icon-hover-color
+        ) !important;
+        transform: scale(0.8);
+        border: none !important;
+        transition:
+          transform 150ms ease-in-out,
+          fill 100ms ease-in-out,
+          background-color 100ms ease-in-out,
+          filter 100ms ease-in-out !important;
+      }
+      &:hover:active {
+        color: var(--firefoxcss-tab-speaker-icon-hover-color) !important;
+        --button-text-color-ghost-active: var(
+          --firefoxcss-tab-speaker-icon-hover-color
+        ) !important;
+      }
+    }
+  }
+}
+
+@media -moz-pref("sidebar.verticalTabs") {
+  /* More compact vertical tabs */
+  #tabbrowser-tabs[orient="vertical"] .tab-background {
+    margin-block: 0px !important;
+  }
+
+  .tabbrowser-tab .tab-icon-overlay:not([crashed]) {
+    &:is([soundplaying], [muted], [activemedia-blocked]) {
+      background-image: none !important;
+      background-color: var(--firefoxcss-tab-speaker-color) !important;
+      background-color: #0000002e !important;
+      backdrop-filter: blur(6px);
+      fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+
+      transition:
+        transform 100ms ease-in-out,
+        fill 100ms ease-in-out,
+        background-color 800ms ease-in-out;
+
+      &:hover {
+        fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+        background-color: transparent !important;
+        border: 1px solid #ffffff29 !important;
+        background-color: #ffffff14 !important;
+        transition:
+          transform 100ms ease-in-out,
+          fill 100ms ease-in-out,
+          background-color 100ms ease-in-out !important;
+        transform: scale(1.2) translate(-8%, 14%);
+        transform-origin: center !important;
+      }
+    }
+  }
+
+  .tabbrowser-tab[pinned] .tab-icon-overlay:not([crashed]) {
+    &:is([soundplaying], [muted], [activemedia-blocked]) {
+      background-image: none !important;
+      background-color: var(--firefoxcss-tab-speaker-color) !important;
+      background-color: #0000002e !important;
+      backdrop-filter: blur(6px);
+      fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+      transition:
+        transform 100ms ease-in-out,
+        fill 100ms ease-in-out,
+        background-color 100ms ease-in-out;
+
+      &:hover {
+        fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+        background-color: transparent !important;
+        border: 1px solid #ffffff29 !important;
+        background-color: #ffffff14 !important;
+        transition:
+          transform 100ms ease-in-out,
+          fill 100ms ease-in-out,
+          background-color 100ms ease-in-out !important;
+        transform: scale(1.2) translate(-8%, 14%);
+        transform-origin: center !important;
+      }
+    }
+  }
+}
+
+@media not -moz-pref("sidebar.verticalTabs") {
+  .tabbrowser-tab[pinned] .tab-icon-overlay:not([crashed]) {
+    &:is([soundplaying], [muted], [activemedia-blocked]) {
+      background-image: none !important;
+      background-color: var(--firefoxcss-tab-speaker-color) !important;
+      background-color: #0000002e !important;
+      backdrop-filter: blur(6px);
+      border: 1px solid #ffffff29 !important;
+      fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+      transition:
+        transform 100ms ease-in-out,
+        fill 100ms ease-in-out,
+        background-color 100ms ease-in-out;
+
+      &:hover {
+        fill: var(--firefoxcss-tab-speaker-icon-color) !important;
+        background-color: transparent !important;
+        border: 1px solid #ffffff29 !important;
+        background-color: #ffffff14 !important;
+        transition:
+          transform 100ms ease-in-out,
+          fill 100ms ease-in-out,
+          background-color 100ms ease-in-out !important;
+        transform: scale(1.2) translate(-8%, 14%);
+        transform-origin: center !important;
+      }
+    }
+  }
+
+  /* Pinned tabs padding  */
+  :root:not([uidensity="compact"]) .tab-content[pinned] {
+    padding: 0 8px !important;
+  }
+
+  #tabbrowser-tabs {
+    margin-left: 2px !important;
+  }
+
+  /* Width of the tabs. Important to have Fadein or it breaks fonctionality */
+  #tabbrowser-tabs .tabbrowser-tab[fadein]:not([pinned]) {
+    max-width: var(--firefoxcss-tab-max-width) !important;
+    min-width: var(--firefoxcss-tab-min-width) !important;
+  }
+
+  /* Selected tabs width increase */
+  #tabbrowser-tabs:not([overflow])
+    .tabbrowser-tab[selected][fadein]:not([pinned]) {
+    max-width: 175px !important;
+  }
+
+  /* Selected tabs width when overflowing */
+  #tabbrowser-tabs[overflow] .tabbrowser-tab[selected][fadein]:not([pinned]) {
+    min-width: 150px !important;
+  }
+
+  /* 
+ * Fix the height of the tab because if you
+ * change --tab-min-height it doesnt work for fullcreen
+ */
+  #TabsToolbar {
+    padding-top: 0px !important;
+    padding-bottom: 2px !important;
+  }
+
+  /* Remove the line between the tabs / seperators */
+  #tabbrowser-tabs .tabbrowser-tab::before,
+  #tabbrowser-tabs .tabbrowser-tab::after {
+    border: 0 !important;
+  }
+
+  /* Remove right and left side tab overflow border line */
+  #scrollbutton-up ~ spacer {
+    border-color: transparent !important;
+  }
+}
+
+/*Make tab group works correctly */
+tab-group[collapsed] > .tabbrowser-tab {
+  visibility: collapse !important;
+}
+
+/* Hide the +N count on tab group labels, keep the colored square */
+.tab-group-overflow-count {
+  display: none !important;
+}
+
+/*=====================================================================
+================== S T A T I C   T A B   W I D T H ====================
+=====================================================================*/
+
+/* Selected tabs have static width */
+:root {
+  --firefoxcss-tab-min-width: 108px !important;
+  --firefoxcss-tab-max-width: 180px !important;
+}
+
+#TabsToolbar #tabbrowser-tabs .tabbrowser-tab[fadein]:not([pinned]) {
+  max-width: var(--firefoxcss-tab-max-width) !important;
+  min-width: var(--firefoxcss-tab-min-width) !important;
+}
+
+#TabsToolbar #tabbrowser-tabs .tabbrowser-tab[selected][fadein]:not([pinned]) {
+  max-width: var(--firefoxcss-tab-max-width) !important;
+}
+
+/*=====================================================================
+================== T A B   C O U N T E R ============================
+======================================================================*/
+
+#TabsToolbar-customization-target {
+  counter-reset: tab-counter;
+}
+
+.tabbrowser-tab:not([hidden]) {
+  counter-increment: tab-counter;
+}
+
+#alltabs-button > .toolbarbutton-badge-stack::after {
+  content: counter(tab-counter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+  font-size: 0.65em;
+  font-weight: bold;
+  color: var(--toolbarbutton-icon-fill);
+  pointer-events: none;
+}
+
+/*=====================================================================
+============ T A B   G R O U P   E D I T O R   M E N U =================
+======================================================================*/
+
+/* The stock editor buttons ship without icons; give them the same
+   context-fill treatment as the app menu. */
+.tab-group-editor-panel .subviewbutton > .toolbarbutton-icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  -moz-context-properties: fill;
+  margin-inline: 0 8px !important;
+}
+#tabGroupEditor_addNewTabInGroup {
+  list-style-image: url("chrome://browser/skin/new-tab.svg");
+}
+#tabGroupEditor_moveGroupToNewWindow {
+  list-style-image: url("chrome://browser/skin/window.svg");
+}
+#tabGroupEditor_shareTabGroup {
+  list-style-image: url("chrome://browser/skin/share.svg");
+}
+#tabGroupEditor_copyAllLinks {
+  list-style-image: url("chrome://global/skin/icons/edit-copy.svg");
+}
+#tabGroupEditor_createAITab {
+  list-style-image: url("chrome://global/skin/icons/highlights.svg");
+}
+#tabGroupEditor_saveAndCloseGroup {
+  list-style-image: url("chrome://browser/skin/save.svg");
+}
+#tabGroupEditor_ungroupTabs {
+  list-style-image: url("chrome://browser/skin/tabs.svg");
+}
+#tabGroupEditor_deleteGroup {
+  list-style-image: url("chrome://global/skin/icons/delete.svg");
+}
+
+/*=====================================================================
+================== A L L   T A B S   M E N U ==========================
+======================================================================*/
+
+/* All tabs menu search */
+.all-tabs-item[action="search"] {
+  list-style-image: url("chrome://global/skin/icons/search-glass.svg");
+}
+
+/* Tabs from other devices */
+.all-tabs-item[tab-type="syncedTab"] {
+  list-style-image: url("chrome://browser/skin/synced-tabs.svg");
+}
+
+/* Close duplicate tabs */
+.all-tabs-item[action="close-duplicate-tabs"] {
+  list-style-image: url("chrome://global/skin/icons/delete.svg");
+}
+
+/* Container tabs */
+.all-tabs-item[usercontextid] {
+  list-style-image: url("chrome://browser/skin/container.svg");
+}
+
+/* Hidden tabs */
+.all-tabs-item[hidden="true"] {
+  list-style-image: url("chrome://global/skin/icons/eye.svg");
+}
+
+.all-tabs-item[tab-type="tre tabs"] {
+  list-style-image: url("chrome://browser/skin/synced-tabs.svg");
+}
+
+#allTabsMenu-closeDuplicateTabs {
+  list-style-image: url("chrome://global/skin/icons/delete.svg");
+}
+
+#allTabsMenu-containerTabItem {
+  list-style-image: url("chrome://browser/skin/container.svg");
+}
+
+#allTabsMenu-hiddenTabsButton {
+  list-style-image: url("chrome://global/skin/icons/eye.svg");
+}
+
+/*=====================================================================
+================== T A B   R A I N B O W   B O R D E R ================
+======================================================================*/
+
+@keyframes filter {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.tabbrowser-tab[selected] .tab-icon-stack {
+  position: relative;
+  padding: 3px;
+  border-radius: var(--firefoxcss-border-radius);
+  background-image: conic-gradient(
+    #948ae3,
+    #5ad4e6,
+    #948ae3
+  );
+  background-size: cover;
+  background-position: center;
+  animation: filter steps(30) 2s infinite;
+}
+
+
+
+.tab-background[selected] {
+  border: 1px solid transparent !important;
+  outline: none !important;
+  background-clip: padding-box !important;
+}
+
+/*=====================================================================
+================== T A B   G R O U P   T H E M E   O V E R R I D E S ===
+Targeted by: JS/tabGroupFolderToggle.uc.js and JS/tabGroupColorPicker.uc.js
+Description: The heavy tab-group folder/group styling lives in
+JS/tabGroupFolderToggle.uc.js as an injected AGENT_SHEET. This block
+only overrides the custom property values that depend on the current
+Vaporfox theme so future variable definition changes are picked up
+without editing the embedded CSS.
+=====================================================================*/
+
+tab-group[groups="1"] .tab-group-label-container:hover {
+  background-color: var(--firefoxcss-tab-hover-bg-color) !important;
+}
+
+tab-group[groups="1"] .tab-group-label-container > label,
+tab-group[groups="2"] .tab-group-label-container > label {
+  color: var(--firefoxcss-non-active-tabs) !important;
+}
+
+tab-group[groups="1"] .tab-group-label-container > label::before {
+  background-color: var(--toolbarbutton-icon-fill) !important;
+}
+
+@media -moz-pref("sidebar.verticalTabs") {
+  tab-group[groups="1"] .tabbrowser-tab {
+    border-left-color: light-dark(#000000bf, #ffffffbf) !important;
+  }
+}
+
+/* Temporary expand state: keep transitions smooth when the JS toggles
+   the [collapsed] attribute for folder preview. */
+tab-group[groups="1"][data-temp-expanded] {
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+tab-group[groups="1"][data-temp-expanded] tab {
+  opacity: 1 !important;
+  max-height: 5em !important;
+}
+
+/*=====================================================================
+================== T A B   G R O U P   C O L O R   P I C K E R ========
+Targeted by: JS/tabGroupColorPicker.uc.js
+Description: Minimal swatch hover state for the editor panel. The color
+picker script updates `--tab-group-color-{value}` on :root; this only
+provides the discoverability affordance.
+=====================================================================*/
+
+.tab-group-editor-swatch {
+  cursor: pointer;
+}
+
+.tab-group-editor-swatch:hover {
+  outline: 1px solid var(--toolbarbutton-icon-fill);
+  outline-offset: -1px;
+  border-radius: var(--firefoxcss-border-radius) !important;
+}
+
+

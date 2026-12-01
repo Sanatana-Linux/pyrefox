@@ -10,3 +10,4 @@ browser.jar:
     content/vaporfox/home/               (content/home/*)
     content/vaporfox/library/            (content/library/*)
     content/vaporfox/logins/             (content/logins/*)
+    content/vaporfox/second-sidebar/icons/ (content/second-sidebar/icons/*)

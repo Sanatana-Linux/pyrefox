@@ -1,6 +1,6 @@
 # Feature parity tracker
 
-Goal: 100% of the theme's userChrome/userContent behaviour (`~/../etc/nixos/external/firefox`, "the theme")
+Goal: 100% of the theme's userChrome/userContent behaviour ("the theme"; snapshot in `theme/`, see `docs/theme-snapshot.md`)
 baked into the Vaporfox build. No fx-autoconfig and no runtime profile-script loader in release builds.
 
 Status key: **todo** · **ported** (TS written, builds) · **verified** (checked against the theme on stock Firefox, running in a Vaporfox build with no script loader)
@@ -23,7 +23,7 @@ Target key:
 | Library (bookmarks, history, downloads, tab groups, bulk delete) | `resources/library/` | page | ported (preliminary check in the theme demo profile matched; redo against a Vaporfox build) |
 | Home / new tab (all tabs, synced tabs, recently closed) | `resources/home/` | page | ported (`[hidden]` card/group fix applied to both copies) |
 | Logins & passwords | `resources/logins/` | page | ported (logins.css already has a global `[hidden]` rule, so no CSS fix needed) |
-| Firefox-style split screen notes (fss) | `resources/fss/` | todo: classify | todo |
+| fss | none (`resources/fss/` does not exist) | not a component: it was the scratch folder second-sidebar's runtime patchers wrote patched Firefox modules into. Replaced by `patches/0003`–`0005` | closed |
 
 ## Chrome scripts (`JS/`)
 
@@ -43,9 +43,9 @@ Target key:
 | privateWindowHomepage.uc.js | sys (`VaporfoxRedirects.ts`: private windows land on the configured homepage instead of about:privatebrowsing; app-wide startup module, not a per-window feature) | ported |
 | quick_tabs.uc.js | chrome (`src/chrome/features/quick-tabs.ts` + `quick-tabs-css.ts`; per-container mouse listeners removed on close; F4 uses keycode so the close shortcut works; document/menu listeners and timers removed on unload; Google favicon lookup kept) | ported |
 | quick_tabs_search.uc.js | chrome (`src/chrome/features/quick-tabs-search.ts`, replaces the `spike/ts/` spike; falls back to a normal tab if window.QuickTabs is missing) | ported |
-| restart_button.uc.js | chrome (`src/chrome/features/restart.ts`) | ported |
+| restart_button.uc.js | chrome (`src/chrome/features/restart.ts`; checks `getWidget(id)?.provider` before `createWidget`, because a duplicate id doesn't throw: it logs `unable to normalize widget` in every later window, including the web-panels window) | ported |
 | restart_item_in_menu.uc.js | chrome (`src/chrome/features/restart.ts`; fixes the theme's double restart on left click) | ported |
-| second_sidebar.uc.mjs + `resources/second-sidebar/` (99 files) | chrome + sys | todo |
+| second_sidebar.uc.mjs + `resources/second-sidebar/` (99 files) | chrome (`src/chrome/features/second-sidebar.ts` + `src/chrome/second-sidebar/`, strict TS, no `@ts-nocheck`; runtime module rewriting replaced by engine patches `0003` CustomizeMode `#sb2-main` as panel, `0004` PopupNotifications `alwaysActive` for the web-panels window only, `0005` `window.VaporfoxToolboxHandlers`, `0006` CustomizableUI skips registered toolbar areas with no node yet (`#sb2-main` is built at delayed startup, so every window after the first threw `aToolbar is null`); patchers throw if a patch is missing; startup fixes: `#browser`/`#tabbrowser-tabbox` lookups are cached lazy getters (the chrome script loads from `<head>`), toolbar buttons set icon/tooltip only when given (no `chrome://browser/content/null`); icons at `chrome://vaporfox/content/second-sidebar/icons/`; dead `collapse`/`sidebar_splitters` controllers and `utils/files` dropped; 16 theme bugs fixed: chaining returns, `Widget.setDisabled`, null-button setup, missing `new-web-panel` placement, `"null"` tag, favicon leak to Google, `type="null"`, empty delete header, non-left clicks on toolbar buttons, zoom tooltips, pinned-geometry offset, pointer capture id, badge number, log args, `draganddrop` event, unload `ReferenceError`; 5 @verifier passes against the theme source) | ported |
 | shortcutCheatsheet.uc.js | chrome (`src/chrome/features/shortcut-cheatsheet.ts` + `shortcut-labels.ts`; hotkey stays a runtime `<key>` from `userchrome.shortcuts.hotkey` instead of a static `browser.xhtml` key; dead window `browser-delayed-startup-finished` listener dropped, 1.5 s migration timer kept; timers cleared on unload) | ported |
 | sidebarMainOverflow.uc.mjs | chrome (`src/chrome/features/sidebar-main-overflow.ts`) | ported |
 | sidebarWidth.uc.js | chrome (`src/chrome/features/sidebar-width.ts`) | ported |
@@ -54,8 +54,8 @@ Target key:
 | tabGroupFolderToggle.uc.js | chrome (`src/chrome/features/tab-group-folder-toggle.ts`; agent sheet stays registered app-wide instead of being removed when the first window closes; collapse timers cleared on unload; no window global) | ported |
 | tooltipShadowSupport.uc.js | chrome (`src/chrome/features/tooltip-shadow.ts`) | ported |
 | uiAnimations.uc.js | chrome (`src/chrome/features/ui-animations.ts`) | ported |
-| userChromeAgentAuthorSheetLoader.sys.mjs | sys (`src/modules/VaporfoxSheets.ts`; filename regex fixed to .au/.ag/.us only; missing chrome/ skipped; no double registration) | ported |
-| userChromeDevtoolsSheetLoader.sys.mjs | sys (`src/modules/VaporfoxSheets.ts`; observer added only in a chrome_debugger_profile; unverified whether VaporfoxGlue runs in the Browser Toolbox process) | ported |
+| userChromeAgentAuthorSheetLoader.sys.mjs | sys (`src/modules/VaporfoxSheets.ts`; filename regex fixed to .au/.ag/.us only; missing chrome/ skipped; no double registration; reads `nsIFile.path` instead of `.target`, which threw `NS_ERROR_FILE_NOT_FOUND` on any profile without chrome/) | ported |
+| userChromeDevtoolsSheetLoader.sys.mjs | sys (`src/modules/VaporfoxSheets.ts`; observer added only in a chrome_debugger_profile; `watchToolboxWindows` reads `.path` and has its own try/catch, so its failure no longer stops the sheet loaders; unverified whether VaporfoxGlue runs in the Browser Toolbox process) | ported |
 
 ## CSS
 
@@ -81,5 +81,6 @@ defaults; defaults move into `browser/app/profile/vaporfox.js`. Status: todo.
 ## Known bugs carried from the theme
 
 - `second_sidebar.uc.mjs` line 24: `ReferenceError: SidebarControllers is not defined` (seen in the
-  Firefox 160 log on 2026-12-01). Fix during the second-sidebar port.
+  Firefox 160 log on 2026-12-01). Fixed in the port: `src/chrome/features/second-sidebar.ts` imports
+  `SidebarControllers` and registers `destroy()` on unload only after a successful inject.
 - Library `[hidden]` rows/bulk bar: fixed in both copies on 2026-12-01.

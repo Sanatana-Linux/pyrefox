@@ -1,0 +1,23 @@
+navigator-toolbox: expose the toolbox event handlers as window.VaporfoxToolboxHandlers for #sb2-main.
+
+--- a/browser/base/content/navigator-toolbox.js
++++ b/browser/base/content/navigator-toolbox.js
+@@ -553,6 +553,18 @@
+     navigatorToolbox.addEventListener("drop", onDragAndDrop);
+     widgetOverflow.addEventListener("drop", onDragAndDrop);
+ 
++    // Vaporfox: the second sidebar's #sb2-main toolbar reuses these handlers
++    // (src/chrome/second-sidebar/patchers/sidebar_main_patcher.ts).
++    window.VaporfoxToolboxHandlers = Object.freeze({
++      onPopupShowing,
++      onCommand,
++      onMouseDown,
++      onMouseUp,
++      onClick,
++      onKeyPress,
++      onDragAndDrop,
++    });
++
+     document
+       .getElementById("identity-box")
+       .addEventListener("dragstart", event => {

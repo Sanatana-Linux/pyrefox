@@ -22,6 +22,7 @@ import { tabGroupFolderToggle } from "./features/tab-group-folder-toggle";
 import { openLinkInUnloadedTab } from "./features/open-link-in-unloaded-tab";
 import { quickTabs } from "./features/quick-tabs";
 import { shortcutCheatsheet } from "./features/shortcut-cheatsheet";
+import { secondSidebar } from "./features/second-sidebar";
 
 const FEATURES: Feature[] = [
   libraryRedirect,
@@ -42,6 +43,7 @@ const FEATURES: Feature[] = [
   openLinkInUnloadedTab,
   quickTabs,
   shortcutCheatsheet,
+  secondSidebar,
 ];
 
 window.addEventListener(

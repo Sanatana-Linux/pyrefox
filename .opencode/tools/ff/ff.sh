@@ -13,7 +13,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
-THEME="${THEME:-/etc/nixos/external/firefox}"
+THEME="${THEME:-$HOME/vaporfox/theme}"
 REPRO="$THEME/.opencode/skills/firefox-chrome-repro/scripts/repro.sh"
 export PROFILE="${PROFILE:-/tmp/opencode/ff-demo}"
 export DISP="${DISP:-:99}"

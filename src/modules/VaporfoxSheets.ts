@@ -20,7 +20,7 @@ interface MozFile {
   exists(): boolean;
   isFile(): boolean;
   leafName: string;
-  target: string;
+  path: string;
   parent: MozFile;
   append(name: string): void;
   directoryEntries: { hasMoreElements(): boolean; getNext(): { QueryInterface<T>(iid: unknown): T } };
@@ -53,7 +53,9 @@ function profileChromeDir(): MozFile {
   let dir = S.dirsvc.get("UChrm", Ci.nsIFile);
   if (!dir.exists()) {
     let addChrome = false;
-    while (dir.target.includes(DEBUGGER_PROFILE)) {
+    // Vaporfox: the theme read .target, which throws NS_ERROR_FILE_NOT_FOUND
+    // when the path does not exist (any new profile has no chrome/).
+    while (dir.path.includes(DEBUGGER_PROFILE)) {
       dir = dir.parent;
       addChrome = true;
     }
@@ -104,7 +106,7 @@ function loadProfileSheets(): void {
 
 /** Browser Toolbox: style devtools windows with the main profile's sheets. */
 function watchToolboxWindows(): void {
-  if (!S.dirsvc.get("UChrm", Ci.nsIFile).target.includes(DEBUGGER_PROFILE)) return;
+  if (!S.dirsvc.get("UChrm", Ci.nsIFile).path.includes(DEBUGGER_PROFILE)) return;
   const svc = sss();
   const onLoaded = (e: Event) => {
     const win = ((e as Event & { originalTarget?: EventTarget | null }).originalTarget as Document | null)?.defaultView;
@@ -136,6 +138,10 @@ export const VaporfoxSheets = {
     } catch (e) {
       console.error("[vaporfox] profile sheets failed:", e);
     }
-    watchToolboxWindows();
+    try {
+      watchToolboxWindows();
+    } catch (e) {
+      console.error("[vaporfox] toolbox sheet watcher failed:", e);
+    }
   },
 };

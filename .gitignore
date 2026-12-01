@@ -5,3 +5,5 @@ result-*
 .opencode/state/
 engine/
 .cache/
+profiles/
+node_modules/

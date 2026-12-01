@@ -1,0 +1,103 @@
+CustomizeMode: treat the second sidebar #sb2-main as a panel and keep #browser visible while customizing when it exists.
+
+--- a/browser/components/customizableui/CustomizeMode.sys.mjs
++++ b/browser/components/customizableui/CustomizeMode.sys.mjs
+@@ -101,6 +101,33 @@
+  * This class manages the lifetime of the CustomizeMode UI in a single browser
+  * window. There is one instance of CustomizeMode per browser window.
+  */
++/**
++ * Vaporfox: CustomizableUI.getPlaceForItem, except that the second sidebar's
++ * #sb2-main toolbar counts as a panel, so its items wrap like overflow-panel
++ * items. Local to CustomizeMode so CustomizableUI's own node building is
++ * unchanged.
++ *
++ * @param {DOMElement} aElement
++ * @returns {string|undefined}
++ */
++function getPlaceForItem(aElement) {
++  let place;
++  let node = aElement;
++  while (node && !place) {
++    if (node.id == "sb2-main") {
++      place = "panel";
++    } else if (node.localName == "toolbar") {
++      place = "toolbar";
++    } else if (node.id == CustomizableUI.AREA_FIXED_OVERFLOW_PANEL) {
++      place = "panel";
++    } else if (node.id == "customization-palette") {
++      place = "palette";
++    }
++    node = node.parentNode;
++  }
++  return place;
++}
++
+ export class CustomizeMode {
+   constructor(aWindow) {
+     this.#window = aWindow;
+@@ -512,7 +539,9 @@
+ 
+       let customizer = document.getElementById("customization-container");
+       let browser = document.getElementById("browser");
+-      browser.hidden = true;
++      // Vaporfox: keep #browser visible when the second sidebar's #sb2-main
++      // toolbar lives in it, so its items can be customized.
++      browser.hidden = !document.getElementById("sb2-main");
+       customizer.hidden = false;
+ 
+       this.#wrapAreaItemsSync(CustomizableUI.AREA_TABSTRIP);
+@@ -1539,7 +1568,7 @@
+       ) {
+         await this.#deferredWrapToolbarItem(
+           child,
+-          CustomizableUI.getPlaceForItem(child)
++          getPlaceForItem(child)
+         ).catch(lazy.log.error);
+       }
+     }
+@@ -1572,7 +1601,7 @@
+           this.#isCustomizableItem(child) &&
+           !this.isWrappedToolbarItem(child)
+         ) {
+-          this.wrapToolbarItem(child, CustomizableUI.getPlaceForItem(child));
++          this.wrapToolbarItem(child, getPlaceForItem(child));
+         }
+       }
+     } catch (ex) {
+@@ -1627,7 +1656,7 @@
+   #wrapItemsInArea(target) {
+     for (let child of target.children) {
+       if (this.#isCustomizableItem(child)) {
+-        this.wrapToolbarItem(child, CustomizableUI.getPlaceForItem(child));
++        this.wrapToolbarItem(child, getPlaceForItem(child));
+       }
+     }
+   }
+@@ -1831,7 +1860,7 @@
+     }
+     // If the node is still attached to the container, wrap it again:
+     if (aNodeToChange.parentNode) {
+-      let place = CustomizableUI.getPlaceForItem(aNodeToChange);
++      let place = getPlaceForItem(aNodeToChange);
+       this.wrapToolbarItem(aNodeToChange, place);
+       if (aSecondaryNode) {
+         this.wrapToolbarItem(aSecondaryNode, place);
+@@ -2526,7 +2555,7 @@
+     }
+ 
+     let draggedItem = item.firstElementChild;
+-    let placeForItem = CustomizableUI.getPlaceForItem(item);
++    let placeForItem = getPlaceForItem(item);
+ 
+     let dt = aEvent.dataTransfer;
+     let documentId = aEvent.target.ownerDocument.documentElement.id;
+@@ -2645,7 +2674,7 @@
+       return;
+     }
+ 
+-    let targetAreaType = CustomizableUI.getPlaceForItem(targetArea);
++    let targetAreaType = getPlaceForItem(targetArea);
+     let targetNode = this.#getDragOverNode(
+       aEvent,
+       targetArea,

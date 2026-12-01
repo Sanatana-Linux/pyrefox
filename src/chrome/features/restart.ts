@@ -25,7 +25,9 @@ interface StyleSheetService {
 }
 interface CustomizableUIT {
   AREA_NAVBAR: string;
+  PROVIDER_API: string;
   createWidget(spec: object): unknown;
+  getWidget(id: string): { provider: string } | null;
 }
 interface RestartWindow extends Window {
   CustomizableUI: CustomizableUIT;
@@ -43,20 +45,25 @@ function restartApp(clearCaches: boolean): void {
 /** The widget and its sheet are app-wide; the first window creates them. */
 function createButton(win: RestartWindow): void {
   const CUI = win.CustomizableUI;
-  try {
-    CUI.createWidget({
-      id: WIDGET_ID,
-      defaultArea: CUI.AREA_NAVBAR,
-      removable: true,
-      label: LABEL,
-      tooltiptext: LABEL,
-      onClick: (e: MouseEvent) => {
-        if (e.button === 0) restartApp(false);
-        else if (e.button === 1) restartApp(true);
-      },
-    });
-  } catch {
-    /* another window already created it */
+  // Vaporfox: createWidget does not throw on a duplicate id; it logs
+  // "unable to normalize widget" and returns undefined. Every browser.xhtml
+  // window (including the hidden web-panels window) runs this, so check first.
+  if (CUI.getWidget(WIDGET_ID)?.provider !== CUI.PROVIDER_API) {
+    try {
+      CUI.createWidget({
+        id: WIDGET_ID,
+        defaultArea: CUI.AREA_NAVBAR,
+        removable: true,
+        label: LABEL,
+        tooltiptext: LABEL,
+        onClick: (e: MouseEvent) => {
+          if (e.button === 0) restartApp(false);
+          else if (e.button === 1) restartApp(true);
+        },
+      });
+    } catch {
+      /* another window already created it */
+    }
   }
   const sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService<StyleSheetService>(
     Ci.nsIStyleSheetService,

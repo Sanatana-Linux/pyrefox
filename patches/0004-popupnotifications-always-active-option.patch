@@ -1,0 +1,39 @@
+PopupNotifications: alwaysActive constructor option for the second sidebar web-panels window. Other windows keep the Bug 1892756 focus check.
+
+--- a/toolkit/modules/PopupNotifications.sys.mjs
++++ b/toolkit/modules/PopupNotifications.sys.mjs
+@@ -278,6 +278,9 @@
+   this._suppress = this._shouldSuppress();
+ 
+   this._getVisibleAnchorElement = options.getVisibleAnchorElement;
++  // Vaporfox: the second sidebar's web-panels window is never the focused
++  // window, so its prompts would never show. Only that window sets this.
++  this._alwaysActive = !!options.alwaysActive;
+ 
+   this.window = tabbrowser.documentGlobal;
+   this.panel = panel;
+@@ -698,8 +701,9 @@
+     let notifications = this.getNotificationsForBrowser(browser);
+     notifications.push(notification);
+ 
+-    let isActiveBrowser = this._isActiveBrowser(browser);
+-    let isActiveWindow = Services.focus.activeWindow == this.window;
++    let isActiveBrowser = this._alwaysActive || this._isActiveBrowser(browser);
++    let isActiveWindow =
++      this._alwaysActive || Services.focus.activeWindow == this.window;
+ 
+     if (isActiveBrowser) {
+       if (isActiveWindow) {
+@@ -2034,7 +2038,11 @@
+             "Button click happened before the window was focused / active"
+         );
+         this.window.focus();
+-        return;
++        // Vaporfox: the web-panels window is never the active window, so a
++        // click there would always be dropped. Only that window opts out.
++        if (!this._alwaysActive) {
++          return;
++        }
+       }
+ 
+       // Actions that opt out of the security delay (e.g. Cancel/Block) are

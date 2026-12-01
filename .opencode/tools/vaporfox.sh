@@ -68,11 +68,34 @@ do_patch() {
 	done
 }
 
+# Resource caps so a build never starves the desktop (desktop Firefox alone
+# uses ~17 GB of the 31 GB). Override per run, e.g. VF_JOBS=12 VF_MEM_MAX=14G.
+# MemoryHigh throttles the build first; MemoryMax OOM-kills only the build's
+# own cgroup, never other processes.
+VF_JOBS="${VF_JOBS:-8}"
+VF_MEM_HIGH="${VF_MEM_HIGH:-8G}"
+VF_MEM_MAX="${VF_MEM_MAX:-10G}"
+VF_CPU_QUOTA="${VF_CPU_QUOTA:-1600%}"
+export CARGO_BUILD_JOBS="$VF_JOBS"
+
+# Run a command inside a capped systemd user scope when one is available.
+limited() {
+	if command -v systemd-run >/dev/null 2>&1 && systemctl --user show-environment >/dev/null 2>&1; then
+		systemd-run --user --scope --quiet --collect \
+			-p MemoryHigh="$VF_MEM_HIGH" -p MemoryMax="$VF_MEM_MAX" \
+			-p CPUQuota="$VF_CPU_QUOTA" -p CPUWeight=20 -p IOWeight=20 \
+			-- "$@"
+	else
+		log "systemd-run unavailable; running with nice/ionice only"
+		nice -n 19 ionice -c 3 "$@"
+	fi
+}
+
 do_build() {
 	need_engine
 	local kind="${1:-dev}"
 	cp "$ROOT/configs/mozconfig.$kind" "$ENGINE/mozconfig"
-	(cd "$ENGINE" && ./mach build)
+	(cd "$ENGINE" && limited ./mach build -j "$VF_JOBS" --priority idle)
 }
 
 do_sync() {
@@ -96,7 +119,7 @@ build) do_build "${1:-dev}" ;;
 configure)
 	need_engine
 	cp "$ROOT/configs/mozconfig.${1:-dev}" "$ENGINE/mozconfig"
-	(cd "$ENGINE" && ./mach configure)
+	(cd "$ENGINE" && limited ./mach configure)
 	;;
 faster)
 	need_engine
