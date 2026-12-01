@@ -3,7 +3,11 @@
 Goal: 100% of the theme's userChrome/userContent behaviour (`~/../etc/nixos/external/firefox`, "the theme")
 baked into the Vaporfox build. No fx-autoconfig and no runtime profile-script loader in release builds.
 
-Status key: **todo** · **ported** (TS written, builds) · **verified** (checked against the original in Firefox 160)
+Status key: **todo** · **ported** (TS written, builds) · **verified** (checked against the theme on stock Firefox, running in a Vaporfox build with no script loader)
+
+Parity checks run only against a built Vaporfox. Until the fork skeleton builds, ports stop at **ported**.
+The Library check from 2026-12-01 compared the port inside the theme's fx-autoconfig demo profile; it is
+recorded below as a preliminary check and has to be redone against a Vaporfox build.
 
 Target key:
 - **page** = privileged `chrome://vaporfox/content/<name>/` page, Lit + TypeScript (`src/pages/`)
@@ -16,7 +20,7 @@ Target key:
 
 | Feature | Theme source | Target | Status |
 |---|---|---|---|
-| Library (bookmarks, history, downloads, tab groups, bulk delete) | `resources/library/` | page | verified (bookmarks/history views); download and tab-group rows not yet drawn in a test |
+| Library (bookmarks, history, downloads, tab groups, bulk delete) | `resources/library/` | page | ported (preliminary check in the theme demo profile matched; redo against a Vaporfox build) |
 | Home / new tab (all tabs, synced tabs, recently closed) | `resources/home/` | page | todo |
 | Logins & passwords | `resources/logins/` | page | todo |
 | Firefox-style split screen notes (fss) | `resources/fss/` | todo: classify | todo |

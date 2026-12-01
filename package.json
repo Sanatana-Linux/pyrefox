@@ -6,6 +6,7 @@
     "spike:typecheck": "tsc -p spike/ts --noEmit",
     "spike:bench": "node .opencode/tools/spike-bench.mjs",
     "typecheck": "tsc -p src --noEmit",
-    "build:pages": "node .opencode/tools/build-pages.mjs"
+    "build:pages": "node .opencode/tools/build-pages.mjs",
+    "ff": "bash .opencode/tools/ff/ff.sh"
   }
 }
