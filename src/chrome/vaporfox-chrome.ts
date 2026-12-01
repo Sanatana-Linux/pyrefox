@@ -14,6 +14,8 @@ import { tabGroupColorPicker } from "./features/tab-group-color-picker";
 import { spaceSeparatorRestorer } from "./features/space-separator-restorer";
 import { sidebarMainOverflow } from "./features/sidebar-main-overflow";
 import { allTabsMenu } from "./features/all-tabs-menu";
+import { statusbar } from "./features/statusbar";
+import { quickTabsSearch } from "./features/quick-tabs-search";
 
 const FEATURES: Feature[] = [
   libraryRedirect,
@@ -26,6 +28,8 @@ const FEATURES: Feature[] = [
   spaceSeparatorRestorer,
   sidebarMainOverflow,
   allTabsMenu,
+  statusbar,
+  quickTabsSearch,
 ];
 
 window.addEventListener(

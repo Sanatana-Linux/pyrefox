@@ -33,7 +33,7 @@ Target key:
 | allTabsMenuExpansionPack.uc.js | chrome (`src/chrome/features/all-tabs-menu.ts`; pref changes now re-decorate every window's panel) | ported |
 | autocompletePopupStyler.uc.js | chrome (`src/chrome/features/autocomplete-popup-styler.ts`) | ported |
 | dropToSplit.uc.js | chrome | todo |
-| extendedStatusbar.uc.js | chrome | todo |
+| extendedStatusbar.uc.js | chrome (`src/chrome/features/statusbar.ts`; dead compact_buttons CSS dropped) | ported |
 | homeRedirect.uc.js | sys (`src/modules/VaporfoxRedirects.ts`: sets `AboutNewTab.newTabURL` once at startup, so there is no upstream patch to rebase) | ported |
 | libraryRedirect.uc.js | chrome (`src/chrome/features/library-redirect.ts`) | ported |
 | loginsRedirect.uc.js | sys (`VaporfoxRedirects.ts`: patches `LoginHelper.openPasswordManager` once per app) | ported |
@@ -42,7 +42,7 @@ Target key:
 | pdfTools.uc.js | todo: classify. Runs in the pdf.js viewer document (`resource://pdf.js/web/viewer.html`), not the browser window, so it needs a pdf.js-side hook (viewer patch or a JSWindowActor) | todo |
 | privateWindowHomepage.uc.js | chrome | todo |
 | quick_tabs.uc.js | chrome | todo |
-| quick_tabs_search.uc.js | chrome | ported (spike, `spike/ts/`) |
+| quick_tabs_search.uc.js | chrome (`src/chrome/features/quick-tabs-search.ts`, replaces the `spike/ts/` spike; opens a normal tab until quick_tabs is ported) | ported |
 | restart_button.uc.js | chrome (`src/chrome/features/restart.ts`) | ported |
 | restart_item_in_menu.uc.js | chrome (`src/chrome/features/restart.ts`; fixes the theme's double restart on left click) | ported |
 | second_sidebar.uc.mjs + `resources/second-sidebar/` (99 files) | chrome + sys | todo |
