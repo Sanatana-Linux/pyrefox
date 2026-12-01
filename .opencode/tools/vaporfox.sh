@@ -3,6 +3,7 @@
 #
 #   fetch             download + unpack the Firefox source named in vaporfox.json into engine/
 #   patch             copy src/browser + staged pages into engine/, apply patches/ (idempotent)
+#   configure [dev|release]  mach configure only (fast check of the toolchain and mozconfig)
 #   build [dev|release]  full mach build (Lane 3; first bake)
 #   faster            mach build faster (Lane 2: jar.mn, .sys.mjs, prefs)
 #   sync              build pages + chrome into dist/chrome, link it as <objdir>/dist/bin/vaporfox-dev (Lane 1)
@@ -92,6 +93,11 @@ case "$cmd" in
 fetch) do_fetch ;;
 patch) do_patch ;;
 build) do_build "${1:-dev}" ;;
+configure)
+	need_engine
+	cp "$ROOT/configs/mozconfig.${1:-dev}" "$ENGINE/mozconfig"
+	(cd "$ENGINE" && ./mach configure)
+	;;
 faster)
 	need_engine
 	(cd "$ENGINE" && ./mach build faster)
