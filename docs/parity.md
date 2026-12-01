@@ -54,8 +54,8 @@ Target key:
 | tabGroupFolderToggle.uc.js | chrome (`src/chrome/features/tab-group-folder-toggle.ts`; agent sheet stays registered app-wide instead of being removed when the first window closes; collapse timers cleared on unload; no window global) | ported |
 | tooltipShadowSupport.uc.js | chrome (`src/chrome/features/tooltip-shadow.ts`) | ported |
 | uiAnimations.uc.js | chrome (`src/chrome/features/ui-animations.ts`) | ported |
-| userChromeAgentAuthorSheetLoader.sys.mjs | sys | todo |
-| userChromeDevtoolsSheetLoader.sys.mjs | sys | todo |
+| userChromeAgentAuthorSheetLoader.sys.mjs | sys (`src/modules/VaporfoxSheets.ts`; filename regex fixed to .au/.ag/.us only; missing chrome/ skipped; no double registration) | ported |
+| userChromeDevtoolsSheetLoader.sys.mjs | sys (`src/modules/VaporfoxSheets.ts`; observer added only in a chrome_debugger_profile; unverified whether VaporfoxGlue runs in the Browser Toolbox process) | ported |
 
 ## CSS
 

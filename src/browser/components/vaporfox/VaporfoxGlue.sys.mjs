@@ -47,6 +47,15 @@ export const VaporfoxGlue = {
       console.error("[vaporfox] memory minimizer failed:", e);
     }
 
+    try {
+      const { VaporfoxSheets } = ChromeUtils.importESModule(
+        "resource:///modules/VaporfoxSheets.sys.mjs"
+      );
+      VaporfoxSheets.init();
+    } catch (e) {
+      console.error("[vaporfox] sheet loaders failed:", e);
+    }
+
     const sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService(
       Ci.nsIStyleSheetService
     );

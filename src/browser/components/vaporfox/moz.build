@@ -12,6 +12,7 @@ EXTRA_JS_MODULES += [
     "VaporfoxGlue.sys.mjs",
     "VaporfoxMemory.sys.mjs",
     "VaporfoxRedirects.sys.mjs",
+    "VaporfoxSheets.sys.mjs",
 ]
 
 # The Lane 1 dev loader is compiled out of official (release) builds.
