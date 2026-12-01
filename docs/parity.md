@@ -21,7 +21,7 @@ Target key:
 | Feature | Theme source | Target | Status |
 |---|---|---|---|
 | Library (bookmarks, history, downloads, tab groups, bulk delete) | `resources/library/` | page | ported (preliminary check in the theme demo profile matched; redo against a Vaporfox build) |
-| Home / new tab (all tabs, synced tabs, recently closed) | `resources/home/` | page | todo |
+| Home / new tab (all tabs, synced tabs, recently closed) | `resources/home/` | page | ported (`[hidden]` card/group fix applied to both copies) |
 | Logins & passwords | `resources/logins/` | page | todo |
 | Firefox-style split screen notes (fss) | `resources/fss/` | todo: classify | todo |
 

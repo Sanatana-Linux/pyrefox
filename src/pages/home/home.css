@@ -1,0 +1,336 @@
+/* Home / new-tab page — tab-panel layout + card grid modelled on about:addons. */
+
+:root {
+  color-scheme: light dark;
+  --home-bg: var(--firefoxcss-about-page-bg, light-dark(#f9f9fb, #1c1b22));
+  --home-card: var(--firefoxcss-about-page-item-bg, light-dark(#ffffff, #2b2a33));
+  --home-fg: light-dark(#15141a, #fbfbfe);
+  --home-dim: color-mix(in srgb, var(--home-fg) 60%, transparent);
+  --home-border: color-mix(in srgb, var(--home-fg) 14%, transparent);
+  --home-radius: 8px;
+  --home-accent: var(--color-accent-primary, #0060df);
+  --home-gap: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--home-bg);
+  color: var(--home-fg);
+  font: message-box;
+}
+
+/* ---------------------------------------------------------------- header */
+
+.page-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px 12px;
+  background: color-mix(in srgb, var(--home-bg) 90%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.search-input {
+  margin-inline-start: auto;
+  width: min(420px, 45vw);
+  padding: 7px 12px;
+  border: 1px solid var(--home-border);
+  border-radius: var(--home-radius);
+  background: var(--home-card);
+  color: inherit;
+  font: inherit;
+}
+
+.search-input:focus {
+  outline: 2px solid var(--home-accent);
+  outline-offset: 1px;
+}
+
+/* ---------------------------------------------------------------- nav tabs */
+
+.tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--home-border);
+  position: sticky;
+  top: 57px;
+  z-index: 2;
+  background: color-mix(in srgb, var(--home-bg) 90%, transparent);
+  backdrop-filter: blur(14px);
+}
+
+.tab-nav-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--home-dim);
+  font: inherit;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+}
+
+.tab-nav-item:hover {
+  color: var(--home-fg);
+}
+
+.tab-nav-item[aria-selected="true"] {
+  color: var(--home-fg);
+  border-bottom-color: var(--home-accent);
+}
+
+.tab-nav-item::after {
+  content: attr(data-count);
+  margin-inline-start: 6px;
+  font-size: 0.75rem;
+  color: var(--home-dim);
+}
+
+.tab-nav-item:not([data-count])::after,
+.tab-nav-item[data-count="0"]::after {
+  content: none;
+}
+
+/* ---------------------------------------------------------------- panels */
+
+.panels {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px 24px 64px;
+}
+
+.panel[hidden],
+/* .card and .group set their own display, which beats the UA [hidden] rule. */
+.card[hidden],
+.group[hidden] {
+  display: none;
+}
+
+/* ---------------------------------------------------------------- grid */
+
+.grid {
+  display: grid;
+  gap: var(--home-gap);
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 880px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1160px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1440px) {
+  .grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------- card */
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "icon main close" "badges badges badges";
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  min-height: 84px;
+  border: 1px solid var(--home-border);
+  border-radius: var(--home-radius);
+  background: var(--home-card);
+}
+
+.card-activatable {
+  cursor: pointer;
+}
+
+.card-activatable:hover {
+  border-color: color-mix(in srgb, var(--home-accent) 50%, var(--home-border));
+}
+
+.card-icon {
+  grid-area: icon;
+  width: 48px;
+  height: 48px;
+  -moz-context-properties: fill;
+}
+
+.card-main {
+  grid-area: main;
+  min-width: 0;
+}
+
+.card-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-url {
+  font-size: 0.8rem;
+  color: var(--home-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-badges {
+  grid-area: badges;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  font-size: 0.7rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--home-fg) 10%, transparent);
+  color: var(--home-dim);
+}
+
+.card-close {
+  grid-area: close;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--home-dim);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.card-close:hover {
+  background: color-mix(in srgb, var(--home-fg) 14%, transparent);
+  color: var(--home-fg);
+}
+
+/* ---------------------------------------------------------------- groups */
+
+.groups {
+  display: grid;
+  gap: 28px;
+}
+
+.group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.group-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--home-accent);
+}
+
+.group-dot[data-color="blue"] { background: #37adff; }
+.group-dot[data-color="purple"] { background: #c069ff; }
+.group-dot[data-color="pink"] { background: #ff6dc7; }
+.group-dot[data-color="red"] { background: #ff4b5c; }
+.group-dot[data-color="orange"] { background: #ff9f3e; }
+.group-dot[data-color="yellow"] { background: #ffcf2e; }
+.group-dot[data-color="green"] { background: #3fe1b0; }
+.group-dot[data-color="cyan"] { background: #00c8d7; }
+.group-dot[data-color="grey"] { background: #a7a7b0; }
+
+.group-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.group-count {
+  color: var(--home-dim);
+  font-size: 0.8rem;
+}
+
+/* ---------------------------------------------------------------- misc */
+
+.empty {
+  color: var(--home-dim);
+  font-size: 0.9rem;
+}
+
+.context-menu {
+  position: fixed;
+  z-index: 10;
+  min-width: 200px;
+  padding: 4px;
+  border: 1px solid var(--home-border);
+  border-radius: var(--home-radius);
+  background: color-mix(in srgb, var(--home-card) 96%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.context-menu-item {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.context-menu-item:hover {
+  background: color-mix(in srgb, var(--home-fg) 12%, transparent);
+}
+
+.context-menu-item:disabled {
+  opacity: 0.5;
+}
+
+.context-menu-item.has-submenu::after {
+  content: "›";
+  float: right;
+  color: var(--home-dim);
+}
+
+.context-menu-nav {
+  font-weight: 600;
+}
+
+.context-menu hr {
+  border: none;
+  border-top: 1px solid var(--home-border);
+  margin: 4px 0;
+}

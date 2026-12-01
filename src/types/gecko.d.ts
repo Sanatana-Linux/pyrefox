@@ -10,11 +10,19 @@ interface MozBrowser {
 interface MozTabGroup extends Element {
   name: string;
   tabs: MozTab[];
+  color?: string;
+  collapsed: boolean;
+  addTabs(tabs: MozTab[]): void;
+  ungroupTabs?(): void;
 }
 interface MozTab extends Element {
   label: string;
   image: string;
   hidden: boolean;
+  pinned: boolean;
+  selected: boolean;
+  muted: boolean;
+  toggleMuteAudio(): void;
   linkedBrowser?: MozBrowser | null;
   group?: MozTabGroup | null;
 }
@@ -23,7 +31,49 @@ interface TabBrowser {
   selectedTab: MozTab;
   tabContainer?: Element | null;
   removeTab(tab: MozTab): void;
+  reloadTab(tab: MozTab): void;
+  duplicateTab(tab: MozTab): MozTab;
+  pinTab(tab: MozTab): void;
+  unpinTab(tab: MozTab): void;
+  replaceTabWithWindow(tab: MozTab): void;
+  removeAllTabsBut(tab: MozTab): void;
+  showTab?(tab: MozTab): void;
+  addTrustedTab(url: string): MozTab | null;
+  addTabGroup(tabs: MozTab[], opts?: object): MozTabGroup | null;
+  TabMetrics: {
+    METRIC_SOURCE: { TAB_MENU: unknown };
+    userTriggeredContext(source: unknown): unknown;
+  };
+  tabGroupMenu?: {
+    panel?: { state: string } | null;
+    openCreateModal(group: MozTabGroup): void;
+  } | null;
 }
+
+interface SyncedTab {
+  title: string;
+  url: string;
+  icon?: string | null;
+}
+interface SyncedClient {
+  id: string;
+  name?: string;
+  tabs?: SyncedTab[];
+}
+interface SyncedTabsT {
+  getTabClients(): Promise<SyncedClient[] | null>;
+}
+interface ClosedTabEntry {
+  closedId: number;
+  title: string;
+  url?: string;
+  image?: string | null;
+}
+interface SessionStoreT {
+  getClosedTabData(win: MozChromeWindow): ClosedTabEntry[] | null;
+  undoCloseById(id: number, win?: MozChromeWindow): unknown;
+}
+type MozObserver = (subject: unknown, topic: string, data: string) => void;
 interface MozChromeWindow {
   gBrowser: TabBrowser;
   document: Document;
@@ -86,6 +136,12 @@ interface DownloadsT {
 
 declare const Services: {
   wm: { getMostRecentWindow(type: string): MozChromeWindow | null };
+  obs: {
+    addObserver(observer: MozObserver, topic: string): void;
+    removeObserver(observer: MozObserver, topic: string): void;
+  };
+  prefs: { getBoolPref(name: string, fallback?: boolean): boolean };
+  tm: { dispatchToMainThread(fn: () => void): void };
 };
 declare const ChromeUtils: {
   defineESModuleGetters(target: object, modules: Record<string, string>): void;

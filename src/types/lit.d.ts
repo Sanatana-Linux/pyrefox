@@ -8,6 +8,7 @@ declare module "chrome://global/content/vendor/lit.all.mjs" {
     readonly updateComplete: Promise<boolean>;
     protected createRenderRoot(): Element | ShadowRoot;
     protected render(): unknown;
+    protected updated(changed?: unknown): void;
     connectedCallback(): void;
     disconnectedCallback(): void;
   }
