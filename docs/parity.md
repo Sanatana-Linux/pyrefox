@@ -38,7 +38,7 @@ Target key:
 | libraryRedirect.uc.js | chrome (`src/chrome/features/library-redirect.ts`) | ported |
 | loginsRedirect.uc.js | sys (`VaporfoxRedirects.ts`: patches `LoginHelper.openPasswordManager` once per app) | ported |
 | minimizeMemory.uc.js | sys (`src/modules/VaporfoxMemory.ts`, once per app; the dead debug beep is dropped) | ported |
-| openLinkInUnloadedTab.uc.js | chrome | todo |
+| openLinkInUnloadedTab.uc.js | chrome (`src/chrome/features/open-link-in-unloaded-tab.ts`; bookmarks/history sidebars reached via #sidebar on SidebarShown, Library window not covered; favicon via PlacesUtils.favicons.getFaviconForPage since promiseFaviconData is gone in Fx 161; failed icon fetch no longer throws; no window global) | ported |
 | pdfTools.uc.js | todo: classify. Runs in the pdf.js viewer document (`resource://pdf.js/web/viewer.html`), not the browser window, so it needs a pdf.js-side hook (viewer patch or a JSWindowActor) | todo |
 | privateWindowHomepage.uc.js | chrome | todo |
 | quick_tabs.uc.js | chrome | todo |
