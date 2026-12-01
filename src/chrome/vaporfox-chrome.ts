@@ -10,6 +10,10 @@ import { tooltipShadow } from "./features/tooltip-shadow";
 import { autocompletePopupStyler } from "./features/autocomplete-popup-styler";
 import { uiAnimations } from "./features/ui-animations";
 import { sidebarWidth } from "./features/sidebar-width";
+import { tabGroupColorPicker } from "./features/tab-group-color-picker";
+import { spaceSeparatorRestorer } from "./features/space-separator-restorer";
+import { sidebarMainOverflow } from "./features/sidebar-main-overflow";
+import { allTabsMenu } from "./features/all-tabs-menu";
 
 const FEATURES: Feature[] = [
   libraryRedirect,
@@ -18,6 +22,10 @@ const FEATURES: Feature[] = [
   autocompletePopupStyler,
   uiAnimations,
   sidebarWidth,
+  tabGroupColorPicker,
+  spaceSeparatorRestorer,
+  sidebarMainOverflow,
+  allTabsMenu,
 ];
 
 window.addEventListener(

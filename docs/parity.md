@@ -30,7 +30,7 @@ Target key:
 | Script | Target | Status |
 |---|---|---|
 | AboutConfigMultipleSelection.uc.js | chrome | todo |
-| allTabsMenuExpansionPack.uc.js | chrome | todo |
+| allTabsMenuExpansionPack.uc.js | chrome (`src/chrome/features/all-tabs-menu.ts`; pref changes now re-decorate every window's panel) | ported |
 | autocompletePopupStyler.uc.js | chrome (`src/chrome/features/autocomplete-popup-styler.ts`) | ported |
 | dropToSplit.uc.js | chrome | todo |
 | extendedStatusbar.uc.js | chrome | todo |
@@ -39,7 +39,7 @@ Target key:
 | loginsRedirect.uc.js | sys (`VaporfoxRedirects.ts`: patches `LoginHelper.openPasswordManager` once per app) | ported |
 | minimizeMemory.uc.js | sys (`src/modules/VaporfoxMemory.ts`, once per app; the dead debug beep is dropped) | ported |
 | openLinkInUnloadedTab.uc.js | chrome | todo |
-| pdfTools.uc.js | chrome | todo |
+| pdfTools.uc.js | todo: classify. Runs in the pdf.js viewer document (`resource://pdf.js/web/viewer.html`), not the browser window, so it needs a pdf.js-side hook (viewer patch or a JSWindowActor) | todo |
 | privateWindowHomepage.uc.js | chrome | todo |
 | quick_tabs.uc.js | chrome | todo |
 | quick_tabs_search.uc.js | chrome | ported (spike, `spike/ts/`) |
@@ -47,10 +47,10 @@ Target key:
 | restart_item_in_menu.uc.js | chrome (`src/chrome/features/restart.ts`; fixes the theme's double restart on left click) | ported |
 | second_sidebar.uc.mjs + `resources/second-sidebar/` (99 files) | chrome + sys | todo |
 | shortcutCheatsheet.uc.js | chrome (hotkey declared statically in `browser.xhtml`) | todo |
-| sidebarMainOverflow.uc.mjs | chrome | todo |
+| sidebarMainOverflow.uc.mjs | chrome (`src/chrome/features/sidebar-main-overflow.ts`) | ported |
 | sidebarWidth.uc.js | chrome (`src/chrome/features/sidebar-width.ts`) | ported |
-| space_and_separator_restorer.uc.js | chrome | todo |
-| tabGroupColorPicker.uc.js | chrome | todo |
+| space_and_separator_restorer.uc.js | chrome (`src/chrome/features/space-separator-restorer.ts`) | ported |
+| tabGroupColorPicker.uc.js | chrome (`src/chrome/features/tab-group-color-picker.ts`; disabled placeholder, as in the theme) | ported |
 | tabGroupFolderToggle.uc.js | chrome | todo |
 | tooltipShadowSupport.uc.js | chrome (`src/chrome/features/tooltip-shadow.ts`) | ported |
 | uiAnimations.uc.js | chrome (`src/chrome/features/ui-animations.ts`) | ported |
