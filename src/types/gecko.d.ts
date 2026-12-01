@@ -142,12 +142,83 @@ declare const Services: {
   };
   prefs: { getBoolPref(name: string, fallback?: boolean): boolean };
   tm: { dispatchToMainThread(fn: () => void): void };
+  logins: LoginManagerT;
 };
 declare const ChromeUtils: {
   defineESModuleGetters(target: object, modules: Record<string, string>): void;
 };
 declare const IOUtils: {
   remove(path: string, opts?: { ignoreAbsent?: boolean }): Promise<void>;
+  readUTF8(path: string): Promise<string>;
+  writeUTF8(path: string, text: string, opts?: { tmpPath?: string }): Promise<number>;
 };
-declare const Cc: Record<string, { getService(iface: unknown): { copyString(text: string): void } }>;
+interface MozClass {
+  getService<T = { copyString(text: string): void }>(iface: unknown): T;
+  createInstance<T = unknown>(iface: unknown): T;
+}
+declare const Cc: Record<string, MozClass>;
 declare const Ci: Record<string, unknown>;
+
+/* ------------------------------------------------------------ logins */
+
+interface VanillaLogin {
+  guid: string;
+  origin: string;
+  username: string;
+  password: string;
+  httpRealm?: string | null;
+  formActionOrigin?: string | null;
+  usernameField?: string;
+  passwordField?: string;
+  timeCreated?: number;
+  timeLastUsed?: number;
+  timePasswordChanged?: number;
+  timesUsed?: number;
+}
+interface MozLoginInfo {
+  guid: string;
+  init(
+    origin: string,
+    formActionOrigin: string | null,
+    httpRealm: string | null,
+    username: string,
+    password: string,
+    usernameField: string,
+    passwordField: string,
+  ): void;
+}
+interface LoginManagerT {
+  getAllLogins(): Promise<MozLoginInfo[]>;
+  removeLoginAsync(login: MozLoginInfo): Promise<void>;
+  modifyLoginAsync(old: MozLoginInfo, updated: MozLoginInfo): Promise<void>;
+  addLoginAsync(login: MozLoginInfo): Promise<MozLoginInfo>;
+  addLogins(logins: MozLoginInfo[]): Promise<unknown>;
+}
+interface LoginHelperT {
+  requestReauth(
+    browser: unknown,
+    expiration: number,
+    message: string,
+    caption: string,
+    prefName: string,
+  ): Promise<{ isAuthorized: boolean }>;
+  loginToVanillaObject(login: MozLoginInfo): VanillaLogin;
+  vanillaObjectToLogin(obj: Partial<VanillaLogin>): MozLoginInfo;
+}
+interface LoginExportT {
+  exportAsCSV(path: string, logins: MozLoginInfo[]): Promise<void>;
+}
+interface LoginCSVImportT {
+  importFromCSV(path: string): Promise<unknown>;
+}
+interface LoginBreachesT {
+  getPotentialBreachesByLoginGUID(logins: MozLoginInfo[]): Promise<Map<string, unknown>>;
+  getPotentiallyVulnerablePasswordsByLoginGUID(logins: MozLoginInfo[]): Promise<Map<string, unknown>>;
+}
+interface MozFilePicker {
+  init(browsingContext: unknown, title: string, mode: number): void;
+  defaultString: string;
+  appendFilter(label: string, filter: string): void;
+  open(callback: (result: number) => void): void;
+  file: { path: string };
+}

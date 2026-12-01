@@ -22,7 +22,7 @@ Target key:
 |---|---|---|---|
 | Library (bookmarks, history, downloads, tab groups, bulk delete) | `resources/library/` | page | ported (preliminary check in the theme demo profile matched; redo against a Vaporfox build) |
 | Home / new tab (all tabs, synced tabs, recently closed) | `resources/home/` | page | ported (`[hidden]` card/group fix applied to both copies) |
-| Logins & passwords | `resources/logins/` | page | todo |
+| Logins & passwords | `resources/logins/` | page | ported (logins.css already has a global `[hidden]` rule, so no CSS fix needed) |
 | Firefox-style split screen notes (fss) | `resources/fss/` | todo: classify | todo |
 
 ## Chrome scripts (`JS/`)
