@@ -1,7 +1,7 @@
 // Port of the theme's JS/quick_tabs_search.uc.js. With text selected, a hotkey
 // (Ctrl+Alt+S by default) or a context-menu item opens a Quick Tab at the
-// default engine's results. Falls back to a normal tab while window.QuickTabs
-// (quick_tabs.uc.js) is not ported. Prefs: userchrome.quicktabs.search.*
+// default engine's results. Falls back to a normal tab when window.QuickTabs
+// (quick-tabs.ts) is missing. Prefs: userchrome.quicktabs.search.*
 //
 // Kept as in the theme: the remote-selection fallback sends "QT:GetSelection"
 // to the ContextMenu actor, which has no handler for it, so for remote pages

@@ -20,6 +20,7 @@ import { dropToSplit } from "./features/drop-to-split";
 import { aboutConfigMultiselect } from "./features/about-config-multiselect";
 import { tabGroupFolderToggle } from "./features/tab-group-folder-toggle";
 import { openLinkInUnloadedTab } from "./features/open-link-in-unloaded-tab";
+import { quickTabs } from "./features/quick-tabs";
 
 const FEATURES: Feature[] = [
   libraryRedirect,
@@ -38,6 +39,7 @@ const FEATURES: Feature[] = [
   aboutConfigMultiselect,
   tabGroupFolderToggle,
   openLinkInUnloadedTab,
+  quickTabs,
 ];
 
 window.addEventListener(
