@@ -18,6 +18,7 @@ import { statusbar } from "./features/statusbar";
 import { quickTabsSearch } from "./features/quick-tabs-search";
 import { dropToSplit } from "./features/drop-to-split";
 import { aboutConfigMultiselect } from "./features/about-config-multiselect";
+import { tabGroupFolderToggle } from "./features/tab-group-folder-toggle";
 
 const FEATURES: Feature[] = [
   libraryRedirect,
@@ -34,6 +35,7 @@ const FEATURES: Feature[] = [
   quickTabsSearch,
   dropToSplit,
   aboutConfigMultiselect,
+  tabGroupFolderToggle,
 ];
 
 window.addEventListener(

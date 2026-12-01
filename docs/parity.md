@@ -51,7 +51,7 @@ Target key:
 | sidebarWidth.uc.js | chrome (`src/chrome/features/sidebar-width.ts`) | ported |
 | space_and_separator_restorer.uc.js | chrome (`src/chrome/features/space-separator-restorer.ts`) | ported |
 | tabGroupColorPicker.uc.js | chrome (`src/chrome/features/tab-group-color-picker.ts`; disabled placeholder, as in the theme) | ported |
-| tabGroupFolderToggle.uc.js | chrome | todo |
+| tabGroupFolderToggle.uc.js | chrome (`src/chrome/features/tab-group-folder-toggle.ts`; agent sheet stays registered app-wide instead of being removed when the first window closes; collapse timers cleared on unload; no window global) | ported |
 | tooltipShadowSupport.uc.js | chrome (`src/chrome/features/tooltip-shadow.ts`) | ported |
 | uiAnimations.uc.js | chrome (`src/chrome/features/ui-animations.ts`) | ported |
 | userChromeAgentAuthorSheetLoader.sys.mjs | sys | todo |
