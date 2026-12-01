@@ -6,8 +6,19 @@
 import type { Feature } from "./feature";
 import { libraryRedirect } from "./features/library-redirect";
 import { restart } from "./features/restart";
+import { tooltipShadow } from "./features/tooltip-shadow";
+import { autocompletePopupStyler } from "./features/autocomplete-popup-styler";
+import { uiAnimations } from "./features/ui-animations";
+import { sidebarWidth } from "./features/sidebar-width";
 
-const FEATURES: Feature[] = [libraryRedirect, restart];
+const FEATURES: Feature[] = [
+  libraryRedirect,
+  restart,
+  tooltipShadow,
+  autocompletePopupStyler,
+  uiAnimations,
+  sidebarWidth,
+];
 
 window.addEventListener(
   "load",

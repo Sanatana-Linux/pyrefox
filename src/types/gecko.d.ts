@@ -163,6 +163,7 @@ declare const Services: {
 };
 declare const ChromeUtils: {
   defineESModuleGetters(target: object, modules: Record<string, string>): void;
+  requestProcInfo(): Promise<{ memory: number; children: { memory: number }[] }>;
 };
 declare const IOUtils: {
   remove(path: string, opts?: { ignoreAbsent?: boolean }): Promise<void>;

@@ -7,9 +7,10 @@
 
 JAR_MANIFESTS += ["jar.mn"]
 
-# VaporfoxRedirects.sys.mjs is built from src/modules/ and staged by `vf patch`.
+# Every module except the glue is built from src/modules/ and staged by `vf patch`.
 EXTRA_JS_MODULES += [
     "VaporfoxGlue.sys.mjs",
+    "VaporfoxMemory.sys.mjs",
     "VaporfoxRedirects.sys.mjs",
 ]
 

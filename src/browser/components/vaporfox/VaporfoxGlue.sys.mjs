@@ -38,6 +38,15 @@ export const VaporfoxGlue = {
       console.error("[vaporfox] redirects failed:", e);
     }
 
+    try {
+      const { VaporfoxMemory } = ChromeUtils.importESModule(
+        "resource:///modules/VaporfoxMemory.sys.mjs"
+      );
+      VaporfoxMemory.init();
+    } catch (e) {
+      console.error("[vaporfox] memory minimizer failed:", e);
+    }
+
     const sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService(
       Ci.nsIStyleSheetService
     );

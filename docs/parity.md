@@ -31,13 +31,13 @@ Target key:
 |---|---|---|
 | AboutConfigMultipleSelection.uc.js | chrome | todo |
 | allTabsMenuExpansionPack.uc.js | chrome | todo |
-| autocompletePopupStyler.uc.js | chrome | todo |
+| autocompletePopupStyler.uc.js | chrome (`src/chrome/features/autocomplete-popup-styler.ts`) | ported |
 | dropToSplit.uc.js | chrome | todo |
 | extendedStatusbar.uc.js | chrome | todo |
 | homeRedirect.uc.js | sys (`src/modules/VaporfoxRedirects.ts`: sets `AboutNewTab.newTabURL` once at startup, so there is no upstream patch to rebase) | ported |
 | libraryRedirect.uc.js | chrome (`src/chrome/features/library-redirect.ts`) | ported |
 | loginsRedirect.uc.js | sys (`VaporfoxRedirects.ts`: patches `LoginHelper.openPasswordManager` once per app) | ported |
-| minimizeMemory.uc.js | chrome | todo |
+| minimizeMemory.uc.js | sys (`src/modules/VaporfoxMemory.ts`, once per app; the dead debug beep is dropped) | ported |
 | openLinkInUnloadedTab.uc.js | chrome | todo |
 | pdfTools.uc.js | chrome | todo |
 | privateWindowHomepage.uc.js | chrome | todo |
@@ -48,12 +48,12 @@ Target key:
 | second_sidebar.uc.mjs + `resources/second-sidebar/` (99 files) | chrome + sys | todo |
 | shortcutCheatsheet.uc.js | chrome (hotkey declared statically in `browser.xhtml`) | todo |
 | sidebarMainOverflow.uc.mjs | chrome | todo |
-| sidebarWidth.uc.js | chrome | todo |
+| sidebarWidth.uc.js | chrome (`src/chrome/features/sidebar-width.ts`) | ported |
 | space_and_separator_restorer.uc.js | chrome | todo |
 | tabGroupColorPicker.uc.js | chrome | todo |
 | tabGroupFolderToggle.uc.js | chrome | todo |
-| tooltipShadowSupport.uc.js | chrome | todo |
-| uiAnimations.uc.js | chrome | todo |
+| tooltipShadowSupport.uc.js | chrome (`src/chrome/features/tooltip-shadow.ts`) | ported |
+| uiAnimations.uc.js | chrome (`src/chrome/features/ui-animations.ts`) | ported |
 | userChromeAgentAuthorSheetLoader.sys.mjs | sys | todo |
 | userChromeDevtoolsSheetLoader.sys.mjs | sys | todo |
 
