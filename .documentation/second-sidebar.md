@@ -2,6 +2,8 @@
 
 A Vivaldi/Floorp-style sidebar of web panels: each button opens a site in its own docked browser beside the page. It's a port of the theme's `second_sidebar.uc.mjs`.
 
+![Second sidebar with a Google web panel](screenshots/13-second-sidebar.png)
+
 **Source:** `src/chrome/features/second-sidebar.ts`, with the modules in `src/chrome/second-sidebar/` (controllers, XUL wrappers, settings, patchers).
 
 ## Using it

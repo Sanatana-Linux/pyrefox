@@ -8,6 +8,7 @@
 | ![Split view](.documentation/screenshots/09-split-view.png) | ![Quick Tabs](.documentation/screenshots/12-quick-tabs.png) |
 | ![about:config multi-select](.documentation/screenshots/08-about-config-multiselect.png) | ![PDF tools](.documentation/screenshots/10-pdf-viewer.png) |
 | ![Customize mode](.documentation/screenshots/11-customize-mode.png) | ![Logins](.documentation/screenshots/03-logins.png) |
+| ![Second sidebar with a Google web panel](.documentation/screenshots/13-second-sidebar.png) | ![Status bar with link preview and toolbar buttons](.documentation/screenshots/14-statusbar.png) |
 
 Pyrefox is a Linux-only fork of Firefox 161.0 with the [Pyrefox theme](https://github.com/Thomashighbaugh/firefox) compiled in. The theme's CSS, scripts and prefs ship inside the browser, so you don't need fx-autoconfig or a `userChrome.js` loader, and there is nothing to copy into a profile.
 

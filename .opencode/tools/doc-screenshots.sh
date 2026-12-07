@@ -43,6 +43,7 @@ user_pref("startup.homepage_welcome_url", "");
 user_pref("startup.homepage_welcome_url.additional", "");
 user_pref("datareporting.policy.firstRunURL", "");
 user_pref("browser.startup.page", 0);
+user_pref("second-sidebar.web-panels", '[{"uuid":"google-panel","url":"https://www.google.com/","title":"Google","loadOnStartup":true,"dynamicFavicon":true}]');
 EOF
 
 magick -size 1240x1754 xc:white -fill black -pointsize 64 -annotate +120+220 'Pyrefox PDF tools' -pointsize 32 -annotate +120+320 'Sample page for the documentation screenshot.' "$PDF" 2>/dev/null || echo "warn: sample PDF not created"
@@ -51,7 +52,8 @@ Xvfb "$DISP" -screen 0 1600x1000x24 -nolisten tcp >/dev/null 2>&1 &
 XPID=$!
 sleep 1
 
-DISPLAY=$DISP MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 "$BIN" --no-remote --marionette -profile "$PROF" >"$LOG" 2>&1 </dev/null &
+DISPLAY=$DISP MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 "$BIN" --no-remote --marionette \
+	--width 1600 --height 1000 -profile "$PROF" >"$LOG" 2>&1 </dev/null &
 FPID=$!
 for _ in $(seq 1 60); do
 	ss -ltn | grep -q ":$PORT " && break
@@ -86,6 +88,10 @@ def js(src, *args):
 
 
 def shot(name, wait=1.5):
+    # Marionette marks the window :root[remotecontrol], which makes Firefox
+    # paint red diagonal diagnostic stripes on the URL bar. Strip it before
+    # every capture so the screenshots show the real chrome.
+    js('document.documentElement.removeAttribute("remotecontrol");')
     time.sleep(wait)
     path = os.path.join(out, name + '.png')
     subprocess.run(['import', '-display', disp, '-window', 'root', path], check=False)
@@ -104,8 +110,56 @@ def close_popups():
 
 time.sleep(4)
 
+# Screenshot-only dress-up. The profile pre-seeds a Google panel; the sidebar
+# places it only after delayed startup, so re-place it now that the web-panels
+# window has a pres shell. Then click it open and move toolbar buttons onto the
+# status bar so both features are actually visible in the captures.
+js('document.documentElement.removeAttribute("remotecontrol");')
+time.sleep(3)
+print('web panel place:', js('try { CustomizableUI.addWidgetToArea("google-panel", "sb2-main"); return "ok"; } catch (e) { return String(e); }'))
+time.sleep(1)
+print('web panel click:', js('const n = document.getElementById("google-panel"); if (!n) return "missing"; n.click(); return "clicked";'))
+time.sleep(8)
+
+print('status bar:', js('''
+const widgets = ["downloads-button", "alltabs-button", "unified-extensions-button", "fxa-toolbar-menu-button"];
+try { CustomizableUI.addWidgetToArea("spring", "addonbar"); } catch (e) {}
+for (const id of widgets) { try { CustomizableUI.addWidgetToArea(id, "addonbar"); } catch (e) {} }
+const s = document.createElement("style");
+s.textContent = `
+#addonbar { height: 34px !important; min-height: 34px !important; max-height: 34px !important; padding: 0 6px !important; -moz-box-align: center !important; border-top: 1px solid rgba(255, 255, 255, 0.1) !important; }
+#addonbar toolbarbutton { height: 30px !important; min-height: 30px !important; padding: 0 6px !important; -moz-box-align: center !important; }
+#addonbar .toolbarbutton-icon { width: 16px !important; height: 16px !important; }
+#statuspanel { visibility: visible !important; -moz-box-align: center !important; align-items: center !important; }
+#statuspanel-label { font-size: 12px !important; margin: -11px 0 0 6px !important; color: #bab6c0 !important; }
+`;
+document.documentElement.appendChild(s);
+// Show the link-preview text in the bar, as it appears when hovering a link.
+const p = document.getElementById("statuspanel");
+if (p) {
+  p.setAttribute("type", "status");
+  p.removeAttribute("hidden");
+  p.removeAttribute("inactive");
+  p.setAttribute("label", "https://www.google.com/");
+  const label = document.getElementById("statuspanel-label");
+  if (label) label.textContent = "https://www.google.com/";
+}
+return "ok";
+'''))
+time.sleep(2)
+
 tab('chrome://pyrefox/content/home/home.html')
 shot('01-home')
+
+# Dedicated feature shots: the second sidebar with the Google web panel, and a
+# close-up of the status bar with the toolbar buttons moved onto it.
+shot('13-second-sidebar', 2)
+subprocess.run(
+    ['magick', os.path.join(out, '13-second-sidebar.png'), '-gravity', 'South',
+     '-crop', '1600x110+0+0', '+repage', os.path.join(out, '14-statusbar.png')],
+    check=False,
+)
+print('shot 14-statusbar')
 
 tab('chrome://pyrefox/content/library/library.html')
 shot('02-library')
