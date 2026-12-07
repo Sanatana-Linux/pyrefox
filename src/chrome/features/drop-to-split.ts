@@ -1,7 +1,7 @@
 // Port of the theme's JS/dropToSplit.uc.js. Drag a tab onto the left or right
 // half of the content area to split it with the previously selected tab
 // (gBrowser.addTabSplitView, native 2-pane split view). Also adds "Split with
-// current tab" to the tab context menu. Pref: userchrome.dropToSplit.enabled.
+// current tab" to the tab context menu. Pref: pyrefox.dropToSplit.enabled.
 //
 // Detach-to-new-window happens on the strip's dragend, not on a content drop,
 // so a capture-phase dragend listener decides the side and splits before the
@@ -13,7 +13,7 @@
 // - The content-area drop listener is removed on unload (the theme leaked it).
 import type { Feature } from "../feature";
 
-const PREF = "userchrome.dropToSplit.enabled";
+const PREF = "pyrefox.dropToSplit.enabled";
 const SPLIT_PREF = "browser.tabs.splitView.enabled";
 const MENU_ID = "dropToSplit-context-item";
 const MENU_SEL = `#${MENU_ID}`;

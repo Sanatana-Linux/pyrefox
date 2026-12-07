@@ -1,3 +1,4 @@
+import { debugLog } from "../utils/log";
 // Consolidated module — merged from the former settings/*.mjs files.
 import { PreferencesWrapper } from "../wrappers/services";
 
@@ -7,12 +8,12 @@ export class Settings {
     const value: T | null = PreferencesWrapper.prefHasUserValue(pref)
       ? JSON.parse(PreferencesWrapper.getStringPref(pref))
       : null;
-    console.log(`Loaded pref "${pref}":`, value);
+    debugLog(`Loaded pref "${pref}":`, value);
     return value;
   }
 
   static save(pref: string, value: unknown): void {
-    console.log(`Saving pref "${pref}":`, value);
+    debugLog(`Saving pref "${pref}":`, value);
     PreferencesWrapper.setStringPref(pref, JSON.stringify(value));
   }
 }

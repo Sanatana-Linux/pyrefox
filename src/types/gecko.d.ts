@@ -1,8 +1,11 @@
-// Ambient types for the Gecko chrome globals the Vaporfox pages use.
+// Ambient types for the Gecko chrome globals the Pyrefox pages use.
 // Kept minimal; mozilla-central's tools/@types has the full set.
 
 interface MozURI {
   spec: string;
+  host: string;
+  schemeIs(scheme: string): boolean;
+  QueryInterface(iface: unknown): MozURI;
 }
 interface MozBrowser {
   currentURI?: MozURI | null;
@@ -33,6 +36,10 @@ interface TabBrowser {
   selectedBrowser?: MozBrowser | null;
   addTab(url: string, opts: { triggeringPrincipal: unknown }): MozTab;
   tabContainer?: Element | null;
+  setIcon(tab: MozTab, iconURL?: string, originalURL?: string, ...rest: unknown[]): void;
+  addTabsProgressListener(listener: MozTabsProgressListener): void;
+  removeTabsProgressListener(listener: MozTabsProgressListener): void;
+  getTabForBrowser(browser: MozBrowser): MozTab | null;
   removeTab(tab: MozTab): void;
   reloadTab(tab: MozTab): void;
   duplicateTab(tab: MozTab): MozTab;
@@ -92,16 +99,36 @@ interface Window {
   } | null;
 }
 
+interface MozTabsProgressListener {
+  onLocationChange?(
+    browser: MozBrowser,
+    webProgress: { isTopLevel?: boolean },
+    request: unknown,
+    location: MozURI | null,
+    flags: number,
+  ): void;
+}
 interface MozStorageRow {
   getResultByName(name: string): unknown;
 }
 interface MozStorageConnection {
   execute(sql: string): Promise<MozStorageRow[]>;
+  executeCached(sql: string, params?: Record<string, unknown>): Promise<MozStorageRow[]>;
+}
+interface PlacesFaviconsT {
+  getFaviconForPage?(pageURI: MozURI, size: number): Promise<{ uri: MozURI; width: number } | null> | null;
+  setFaviconForPage(pageURI: MozURI, iconURI: MozURI, dataURI: MozURI, expiration: number, isRichIcon: boolean): Promise<void>;
+  expireFaviconsForPage?(pageURI: MozURI): Promise<void>;
 }
 interface PlacesUtilsT {
   promiseDBConnection(): Promise<MozStorageConnection>;
   bookmarks: { remove(guid: string): Promise<void> };
   history: { remove(urls: string | string[]): Promise<boolean> };
+  favicons?: PlacesFaviconsT;
+  observers?: {
+    addListener(topics: string[], cb: (events: { type: string; url?: string }[]) => void): void;
+    removeListener(topics: string[], cb: (events: { type: string; url?: string }[]) => void): void;
+  };
 }
 
 interface MozDownload {
@@ -166,10 +193,17 @@ declare const ChromeUtils: {
   requestProcInfo(): Promise<{ memory: number; children: { memory: number }[] }>;
   importESModule(url: string): unknown;
 };
+declare const gBrowser: TabBrowser;
 declare const IOUtils: {
   remove(path: string, opts?: { ignoreAbsent?: boolean }): Promise<void>;
   readUTF8(path: string): Promise<string>;
   writeUTF8(path: string, text: string, opts?: { tmpPath?: string }): Promise<number>;
+  readJSON(path: string): Promise<unknown>;
+  writeJSON(path: string, value: unknown, opts?: { tmpPath?: string }): Promise<void>;
+};
+declare const PathUtils: {
+  join(...parts: string[]): string;
+  profileDir: string;
 };
 interface MozClass {
   getService<T = { copyString(text: string): void }>(iface: unknown): T;

@@ -1,0 +1,18 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# content/ mirrors dist/chrome/content. The Lane 1 dev dir uses the same
+# layout, so release and dev load identical files from a different root.
+browser.jar:
+% content pyrefox %content/pyrefox/
+    content/pyrefox/pyrefox-chrome.js  (content/pyrefox-chrome.js)
+    content/pyrefox/home/               (content/home/*)
+    content/pyrefox/library/            (content/library/*)
+    content/pyrefox/logins/             (content/logins/*)
+    content/pyrefox/second-sidebar/icons/ (content/second-sidebar/icons/*)
+    content/pyrefox/theme/              (content/theme/**)
+    content/pyrefox/icons/              (content/icons/*)
+    content/pyrefox/wallpaper/          (content/wallpaper/*)
+    content/pyrefox/texture/            (content/texture/*)
+    content/pyrefox/notifications/      (content/notifications/**)

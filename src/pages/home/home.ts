@@ -263,7 +263,7 @@ function tabCard(tab: MozTab, win: MozChromeWindow): Card {
 
 const cardText = (c: Card) => `${c.title ?? ""} ${c.url ?? ""}`.toLowerCase();
 
-class VaporfoxHome extends MozLitElement {
+class PyrefoxHome extends MozLitElement {
   #win = getChromeWindow();
   #view: View = "open";
   #query = "";
@@ -368,7 +368,7 @@ class VaporfoxHome extends MozLitElement {
     }));
     this.requestUpdate();
     void this.#loadDevices();
-    if (Services.prefs.getBoolPref("userchrome.home.debug", false)) {
+    if (Services.prefs.getBoolPref("pyrefox.home.debug", false)) {
       console.log("[home] refresh", {
         open: tabs.length,
         hidden: tabs.filter(isHidden).length,
@@ -598,4 +598,4 @@ class VaporfoxHome extends MozLitElement {
   }
 }
 
-customElements.define("vaporfox-home", VaporfoxHome);
+customElements.define("pyrefox-home", PyrefoxHome);

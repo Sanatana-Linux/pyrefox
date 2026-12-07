@@ -1,19 +1,19 @@
 // Port of the theme's JS/quick_tabs_search.uc.js. With text selected, a hotkey
 // (Ctrl+Alt+S by default) or a context-menu item opens a Quick Tab at the
 // default engine's results. Falls back to a normal tab when window.QuickTabs
-// (quick-tabs.ts) is missing. Prefs: userchrome.quicktabs.search.*
+// (quick-tabs.ts) is missing. Prefs: pyrefox.quicktabs.search.*
 //
 // Kept as in the theme: the remote-selection fallback sends "QT:GetSelection"
 // to the ContextMenu actor, which has no handler for it, so for remote pages
 // the selection comes from gContextMenu only.
 import type { Feature } from "../feature";
 
-const BRANCH = "userchrome.quicktabs.search.";
+const BRANCH = "pyrefox.quicktabs.search.";
 const PREF = {
-  enabled: "userchrome.quicktabs.search.enabled",
-  key: "userchrome.quicktabs.search.key",
-  modifiers: "userchrome.quicktabs.search.modifiers",
-  menu: "userchrome.quicktabs.search.menu",
+  enabled: "pyrefox.quicktabs.search.enabled",
+  key: "pyrefox.quicktabs.search.key",
+  modifiers: "pyrefox.quicktabs.search.modifiers",
+  menu: "pyrefox.quicktabs.search.menu",
 };
 const MENU_ID = "qt-context-search-menuitem";
 const KEY_ID = "qt-key-search-selection";

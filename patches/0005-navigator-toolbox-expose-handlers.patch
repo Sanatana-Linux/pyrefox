@@ -1,4 +1,4 @@
-navigator-toolbox: expose the toolbox event handlers as window.VaporfoxToolboxHandlers for #sb2-main.
+navigator-toolbox: expose the toolbox event handlers as window.PyrefoxToolboxHandlers for #sb2-main.
 
 --- a/browser/base/content/navigator-toolbox.js
 +++ b/browser/base/content/navigator-toolbox.js
@@ -6,9 +6,9 @@ navigator-toolbox: expose the toolbox event handlers as window.VaporfoxToolboxHa
      navigatorToolbox.addEventListener("drop", onDragAndDrop);
      widgetOverflow.addEventListener("drop", onDragAndDrop);
  
-+    // Vaporfox: the second sidebar's #sb2-main toolbar reuses these handlers
++    // Pyrefox: the second sidebar's #sb2-main toolbar reuses these handlers
 +    // (src/chrome/second-sidebar/patchers/sidebar_main_patcher.ts).
-+    window.VaporfoxToolboxHandlers = Object.freeze({
++    window.PyrefoxToolboxHandlers = Object.freeze({
 +      onPopupShowing,
 +      onCommand,
 +      onMouseDown,

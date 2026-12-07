@@ -1,7 +1,7 @@
-# Vaporfox dev build: MOZILLA_OFFICIAL unset, so VaporfoxDevLoader.sys.mjs is
-# built and VAPORFOX_DEV_LOADER=1 enables Lane 1.
+# Pyrefox dev build: MOZILLA_OFFICIAL unset, so PyrefoxDevLoader.sys.mjs is
+# built and PYREFOX_DEV_LOADER=1 enables Lane 1.
 ac_add_options --enable-application=browser
-ac_add_options --with-app-name=vaporfox
+ac_add_options --with-app-name=pyrefox
 ac_add_options --disable-crashreporter
 ac_add_options --disable-updater
 # NixOS: toolchains come from `nix develop .#build`, not mach bootstrap.
@@ -22,9 +22,8 @@ export AS="$VF_CLANG"
 # That got rustc OOM-killed at 15 GB RSS. Dev builds skip LTO and debug info.
 ac_add_options --disable-release
 ac_add_options --disable-debug-symbols
-mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-vaporfox
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-pyrefox
 # 32 jobs on 31 GB RAM ran the host out of memory (clang++ SIGTERM, and the
 # kernel OOM-killed desktop Firefox content processes). Cap the parallelism.
 mk_add_options MOZ_PARALLEL_BUILD=12
-# Enable once browser/branding/vaporfox exists (parity.md, Assets):
-# ac_add_options --with-branding=browser/branding/vaporfox
+ac_add_options --with-branding=browser/branding/pyrefox

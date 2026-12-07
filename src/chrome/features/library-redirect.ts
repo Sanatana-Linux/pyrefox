@@ -6,8 +6,8 @@
 // PlacesCommandHook.showPlacesOrganizer itself.
 import type { Feature } from "../feature";
 
-const PREF = "userchrome.library.page.enabled";
-const BASE = "chrome://vaporfox/content/library/library.html";
+const PREF = "pyrefox.library.page.enabled";
+const BASE = "chrome://pyrefox/content/library/library.html";
 const CLICK_TRIGGERS =
   "#library-button, #appMenu-library-button, #appMenu-libraryView-library-button, #appMenu-library-downloads-button, #appMenu-downloads-button";
 const COMMAND_VIEWS: Record<string, string> = {
@@ -25,7 +25,7 @@ const ORGANIZER_VIEWS: Record<string, string> = {
 };
 
 interface Patchable {
-  __vaporfoxLibraryPatched?: boolean;
+  __pyrefoxLibraryPatched?: boolean;
 }
 interface LibraryWindow extends Window {
   gBrowser: TabBrowser;
@@ -57,23 +57,23 @@ function openLibrary(win: LibraryWindow, view: string | null): void {
 /** Patch the organizer and downloads-history entry points. True once both are done. */
 function patch(win: LibraryWindow): boolean {
   const hook = win.PlacesCommandHook;
-  if (hook && !hook.__vaporfoxLibraryPatched) {
+  if (hook && !hook.__pyrefoxLibraryPatched) {
     hook.showPlacesOrganizer = (item?: string) => {
       if (!enabled()) return;
       openLibrary(win, (item && ORGANIZER_VIEWS[item]) || "bookmarks");
     };
-    hook.__vaporfoxLibraryPatched = true;
+    hook.__pyrefoxLibraryPatched = true;
   }
   const panel = win.DownloadsPanel;
-  if (panel && !panel.__vaporfoxLibraryPatched) {
+  if (panel && !panel.__pyrefoxLibraryPatched) {
     panel.showDownloadsHistory = function () {
       if (!enabled()) return;
       this.hidePanel?.();
       openLibrary(win, "downloads");
     };
-    panel.__vaporfoxLibraryPatched = true;
+    panel.__pyrefoxLibraryPatched = true;
   }
-  return !!(hook?.__vaporfoxLibraryPatched && panel?.__vaporfoxLibraryPatched);
+  return !!(hook?.__pyrefoxLibraryPatched && panel?.__pyrefoxLibraryPatched);
 }
 
 export const libraryRedirect: Feature = {

@@ -33,10 +33,10 @@ export class XULElement {
     if (element !== null) {
       this.element = element;
     } else {
-      // Vaporfox: the theme passed a null tag through, which created an
+      // Pyrefox: the theme passed a null tag through, which created an
       // element literally named "null".
       if (!tag) {
-        throw new Error("[vaporfox] XULElement needs a tag or an element");
+        throw new Error("[pyrefox] XULElement needs a tag or an element");
       }
       this.element = isXUL
         ? (document as XULDocument).createXULElement(tag)

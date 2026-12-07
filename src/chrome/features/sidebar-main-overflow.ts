@@ -62,6 +62,7 @@ export const sidebarMainOverflow: Feature = {
     let collapsing = false;
     let attempts = 0;
     let resync: (() => Promise<void>) | null = null;
+    let onCustomize: (() => void) | null = null;
     const timers: number[] = [];
 
     const forceCollapsed = () => {
@@ -135,6 +136,22 @@ export const sidebarMainOverflow: Feature = {
         syncOverflowMenu(host);
       };
       for (const ev of ITEM_EVENTS) win.addEventListener(ev, resync);
+      // Customize mode re-expands the launcher; keep it collapsed like #sb2-main.
+      // The engine can expand it without the usual launcherExpanded guard being
+      // set first, so collapse unconditionally here (and once more after a tick).
+      onCustomize = () => {
+        const c2 = win.SidebarController;
+        if (c2?._state && c2.sidebarVerticalTabsEnabled) {
+          collapsing = true;
+          c2._state.launcherExpanded = false;
+          queueMicrotask(() => {
+            collapsing = false;
+          });
+        }
+        timers.push(win.setTimeout(forceCollapsed, 300));
+      };
+      win.addEventListener("customizationstarting", onCustomize);
+      win.addEventListener("aftercustomization", onCustomize);
     };
     void start();
 
@@ -144,6 +161,10 @@ export const sidebarMainOverflow: Feature = {
         for (const t of timers) win.clearTimeout(t);
         observer?.disconnect();
         if (resync) for (const ev of ITEM_EVENTS) win.removeEventListener(ev, resync);
+        if (onCustomize) {
+          win.removeEventListener("customizationstarting", onCustomize);
+          win.removeEventListener("aftercustomization", onCustomize);
+        }
       },
       { once: true },
     );

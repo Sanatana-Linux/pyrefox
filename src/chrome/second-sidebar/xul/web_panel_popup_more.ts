@@ -46,7 +46,7 @@ export class WebPanelPopupMore extends PopupPanel {
     this.temporaryButton = this.#createFlagButton("Temporary");
     this.mobileButton = this.#createFlagButton("Mobile View");
     this.alwaysOnTopButton = this.#createFlagButton("Always On Top");
-    // Vaporfox: the theme passed the tooltip as a bare string, so it was dropped.
+    // Pyrefox: the theme passed the tooltip as a bare string, so it was dropped.
     this.zoomOutButton = createSubviewIconicButton(ICONS.MINUS, { tooltipText: "Zoom Out" });
     this.zoomInButton = createSubviewIconicButton(ICONS.PLUS, { tooltipText: "Zoom In" });
     this.resetZoomButton = createSubviewButton("100%", {

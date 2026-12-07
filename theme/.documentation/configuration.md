@@ -1,6 +1,6 @@
 # Configuration Guide
 
-Complete guide for configuring and customizing the Vaporfox Firefox Theme.
+Complete guide for configuring and customizing the Pyrefox Firefox Theme.
 
 ## CSS Variables Configuration
 

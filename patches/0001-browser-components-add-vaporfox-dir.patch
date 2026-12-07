@@ -1,4 +1,4 @@
-Build the Vaporfox component (browser/components/vaporfox).
+Build the Pyrefox component (browser/components/pyrefox).
 
 --- a/browser/components/moz.build
 +++ b/browser/components/moz.build
@@ -6,7 +6,7 @@ Build the Vaporfox component (browser/components/vaporfox).
      "translations",
      "uitour",
      "urlbar",
-+    "vaporfox",
++    "pyrefox",
      "webrtc",
      "widgets",
  ]

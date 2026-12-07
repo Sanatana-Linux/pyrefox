@@ -45,7 +45,7 @@ function restartApp(clearCaches: boolean): void {
 /** The widget and its sheet are app-wide; the first window creates them. */
 function createButton(win: RestartWindow): void {
   const CUI = win.CustomizableUI;
-  // Vaporfox: createWidget does not throw on a duplicate id; it logs
+  // Pyrefox: createWidget does not throw on a duplicate id; it logs
   // "unable to normalize widget" and returns undefined. Every browser.xhtml
   // window (including the hidden web-panels window) runs this, so check first.
   if (CUI.getWidget(WIDGET_ID)?.provider !== CUI.PROVIDER_API) {

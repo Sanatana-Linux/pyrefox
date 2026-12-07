@@ -154,7 +154,7 @@ function groupsOf(win: MozChromeWindow): { group: MozTabGroup; tabs: MozTab[] }[
 const openAction = (run: () => unknown): Action => ({ label: "Open", run });
 const deleteAction = (run: () => unknown): Action => ({ label: "Delete", danger: true, run });
 
-class VaporfoxLibrary extends MozLitElement {
+class PyrefoxLibrary extends MozLitElement {
   #win = getChromeWindow();
   #view: View = "bookmarks";
   #query = "";
@@ -606,4 +606,4 @@ class VaporfoxLibrary extends MozLitElement {
   }
 }
 
-customElements.define("vaporfox-library", VaporfoxLibrary);
+customElements.define("pyrefox-library", PyrefoxLibrary);

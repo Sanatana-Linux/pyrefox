@@ -47,7 +47,7 @@ export class SidebarMover {
     let hasMoved = false;
     let dragStartX: number, dragStartY: number, startRect: DOMRect;
     let webPanelController: WebPanelController | null;
-    // Vaporfox: the theme read pointerId from mouse events, where it is
+    // Pyrefox: the theme read pointerId from mouse events, where it is
     // undefined. pointerdown fires before mousedown, so record it there.
     // 0 is Gecko's id for the mouse.
     let pointerId = 0;

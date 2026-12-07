@@ -320,7 +320,7 @@ export class SidebarGeometry {
   }
 
   setPinnedGeometry(width: string | null): void {
-    // Vaporfox: the theme passed the method itself instead of its result.
+    // Pyrefox: the theme passed the method itself instead of its result.
     const defaultGeometry = new Geometry(
       elements().sidebarWrapper.getPosition(),
       this.getDefaultFloatingOffsetCSS(),

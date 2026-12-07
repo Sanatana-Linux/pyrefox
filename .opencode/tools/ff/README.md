@@ -19,7 +19,7 @@ Probes go in `probes/`. Run one with `npm run -s ff -- drive @.opencode/tools/ff
 ## Scope
 
 The demo profile runs the theme under fx-autoconfig. It is the **reference**, not the product.
-Per `docs/parity.md`, a feature counts as verified only when it has been checked in a Vaporfox build
+Per `docs/parity.md`, a feature counts as verified only when it has been checked in a Pyrefox build
 that has no script loader. Use this harness for the reference side, and for checking pages before
 the fork builds.
 

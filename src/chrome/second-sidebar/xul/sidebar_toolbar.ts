@@ -77,7 +77,7 @@ export class SidebarToolbar extends Toolbar {
     const button = new ToolbarButton({
       classList: ["sb2-toolbar-button", "toolbarbutton-1"],
     });
-    // Vaporfox: the theme always set both, so the pin button (created with no
+    // Pyrefox: the theme always set both, so the pin button (created with no
     // icon) got image="null" and Gecko tried to load chrome://browser/content/null.
     if (iconUrl) {
       button.setIcon(iconUrl);
@@ -147,7 +147,7 @@ export class SidebarToolbar extends Toolbar {
    */
   #addButtonClickListener(button: ToolbarButton, callback: (event: MouseEvent) => void) {
     button.addEventListener("click", (event: Event) => {
-      // Vaporfox: the theme tested the function itself, so every button
+      // Pyrefox: the theme tested the function itself, so every button
       // fired on middle and right clicks too.
       if (isLeftMouseButton(event as MouseEvent)) {
         callback(event as MouseEvent);

@@ -1,0 +1,26 @@
+{
+  "name": "Pyrefox",
+  "binaryName": "pyrefox",
+  "appId": "io.github.thomashighbaugh.pyrefox",
+  "vendor": "Thomas Leon Highbaugh",
+  "version": {
+    "product": "firefox",
+    "channel": "release",
+    "base": "161.0",
+    "displayVersion": "161.0-vf.0"
+  },
+  "branding": {
+    "name": "pyrefox",
+    "config": "configs/branding/pyrefox",
+    "tree": "browser/branding/pyrefox"
+  },
+  "urls": {
+    "homepage": "https://github.com/Sanatana-Linux/pyrefox",
+    "theme": "https://github.com/Thomashighbaugh/firefox",
+    "issues": "https://github.com/Sanatana-Linux/pyrefox/issues"
+  },
+  "platforms": [
+    "linux-x86_64",
+    "linux-aarch64"
+  ]
+}

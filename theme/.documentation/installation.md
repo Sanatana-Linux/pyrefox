@@ -1,6 +1,6 @@
 # Installation Guide
 
-Complete guide for installing and setting up the Vaporfox Firefox Theme.
+Complete guide for installing and setting up the Pyrefox Firefox Theme.
 
 ## Prerequisites
 

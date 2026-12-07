@@ -28,7 +28,7 @@ type PanelMethod = (this: TabsPanelInstance, ...args: unknown[]) => unknown;
 interface TabsPanelProto {
   _populate: PanelMethod;
   _addTab?: PanelMethod;
-  __vaporfoxATMEP?: boolean;
+  __pyrefoxATMEP?: boolean;
 }
 interface StyleSheetService {
   AUTHOR_SHEET: number;
@@ -77,7 +77,7 @@ function patchOnce(): boolean {
     console.warn("[ATMEP] TabsPanel unavailable; not patching.", e);
     return false;
   }
-  if (!proto.__vaporfoxATMEP) {
+  if (!proto.__pyrefoxATMEP) {
     const populate = proto._populate;
     proto._populate = function (...args) {
       const rv = populate.apply(this, args);
@@ -92,7 +92,7 @@ function patchOnce(): boolean {
         return rv;
       };
     }
-    Object.defineProperty(proto, "__vaporfoxATMEP", { value: true });
+    Object.defineProperty(proto, "__pyrefoxATMEP", { value: true });
   }
   const sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService<StyleSheetService>(
     Ci.nsIStyleSheetService,

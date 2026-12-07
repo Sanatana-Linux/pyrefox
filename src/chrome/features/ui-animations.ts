@@ -1,13 +1,13 @@
 // Port of the theme's JS/uiAnimations.uc.js. Writes the uc-animations
-// attribute and --uc-motion-speed onto :root from the userchrome.animations.*
+// attribute and --uc-motion-speed onto :root from the pyrefox.animations.*
 // prefs, so CSS transitions follow them. A bare -moz-pref() on an unset pref
 // reads false, so CSS can't gate on the pref directly. The animated look lives
 // in the theme's CSS/chrome/animations.css.
 import type { Feature } from "../feature";
 
-const BRANCH = "userchrome.animations.";
-const PREF_ENABLED = "userchrome.animations.enabled";
-const PREF_SPEED = "userchrome.animations.speed";
+const BRANCH = "pyrefox.animations.";
+const PREF_ENABLED = "pyrefox.animations.enabled";
+const PREF_SPEED = "pyrefox.animations.speed";
 const DEFAULT_SPEED = "0.45s";
 
 export const uiAnimations: Feature = {

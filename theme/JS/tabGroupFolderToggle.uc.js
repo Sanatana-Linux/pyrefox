@@ -2,7 +2,7 @@
 // @name           Tab Group Folder Toggle
 // @description    Adds a "Switch to Folder/Group" button to Firefox's native tab-group editor panel and persists the mode per group.
 // @include        main
-// @author         Vaporfox (adapted from Better Advanced Tab Groups)
+// @author         Pyrefox (adapted from Better Advanced Tab Groups)
 // @version        1.0.0
 // @homepageURL    https://github.com/Thomashighbaugh/firefox
 // ==/UserScript==

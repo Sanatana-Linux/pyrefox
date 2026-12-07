@@ -1,6 +1,6 @@
 # CSS Components Documentation
 
-Comprehensive guide to the CSS component system used in the Vaporfox Firefox Theme.
+Comprehensive guide to the CSS component system used in the Pyrefox Firefox Theme.
 
 ## Architecture Overview
 

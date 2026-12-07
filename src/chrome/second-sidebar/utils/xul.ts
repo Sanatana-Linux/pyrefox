@@ -23,7 +23,7 @@ export function createSubviewButton(
     classList: ["subviewbutton"],
   })
     .setLabel(text);
-  // Vaporfox: the theme always called setType(type), so buttons without a
+  // Pyrefox: the theme always called setType(type), so buttons without a
   // type got type="null".
   if (type) {
     button.setType(type);

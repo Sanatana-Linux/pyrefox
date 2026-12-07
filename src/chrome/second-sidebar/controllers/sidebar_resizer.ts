@@ -32,7 +32,7 @@ export class SidebarResizer {
       els.sidebarResizerBottomLeft,
       els.sidebarResizerBottomRight,
     ].forEach((resizer) => {
-      // Vaporfox: the theme read pointerId from mouse events, where it is
+      // Pyrefox: the theme read pointerId from mouse events, where it is
       // undefined. pointerdown fires before mousedown, so record it there.
       resizer.addEventListener("pointerdown", (e: MouseEvent) => {
         pointerId = (e as PointerEvent).pointerId;

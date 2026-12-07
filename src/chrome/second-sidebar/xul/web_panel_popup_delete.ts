@@ -28,7 +28,7 @@ export class WebPanelPopupDelete extends PopupPanel {
       title: "Delete Web Panel",
       body: [
         createPopupSet(
-          // Vaporfox: the theme passed null, which rendered an empty header.
+          // Pyrefox: the theme passed null, which rendered an empty header.
           // "" makes createPopupSet skip the header.
           "",
           [new Label().setText("Are you sure? This action cannot be undone.")],

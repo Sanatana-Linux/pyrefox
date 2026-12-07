@@ -1,10 +1,10 @@
 # Architecture Overview
 
-Comprehensive overview of the Vaporfox Firefox Theme architecture and design principles.
+Comprehensive overview of the Pyrefox Firefox Theme architecture and design principles.
 
 ## Project Philosophy
 
-The Vaporfox Firefox Theme is designed around several core principles:
+The Pyrefox Firefox Theme is designed around several core principles:
 
 1. **Modularity**: Components are self-contained and loosely coupled
 2. **Performance**: Minimal impact on Firefox startup and runtime performance

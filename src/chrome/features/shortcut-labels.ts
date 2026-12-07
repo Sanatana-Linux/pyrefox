@@ -60,7 +60,7 @@ export function shortcutLabel(keyEl: Element): string {
 }
 
 export const KEY_OVERRIDES: Record<string, { name: string; category: string } | undefined> = {
-  "vaporfox-shortcut-cheatsheet-key": { name: "Open shortcut cheat-sheet", category: "Interface" },
+  "pyrefox-shortcut-cheatsheet-key": { name: "Open shortcut cheat-sheet", category: "Interface" },
   "qt-key-open": { name: "Open current tab in Quick Tab", category: "QuickTabs" },
   "qt-key-close": { name: "Close focused Quick Tab", category: "QuickTabs" },
   "qt-key-search-selection": { name: "Search selection in Quick Tab", category: "QuickTabs" },

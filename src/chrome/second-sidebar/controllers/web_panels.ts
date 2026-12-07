@@ -1,3 +1,4 @@
+import { debugLog } from "../utils/log";
 import { NetUtilWrapper, gCustomizeModeWrapper } from "../wrappers/services";
 import { SidebarControllers } from "../sidebar_controllers";
 import { SidebarElements } from "../sidebar_elements";
@@ -507,7 +508,7 @@ export class WebPanelsController {
     try {
       NetUtilWrapper.newURI(url);
     } catch (error) {
-      console.log("Invalid url:", error);
+      debugLog("Invalid url:", error);
       return;
     }
 
@@ -594,7 +595,7 @@ export class WebPanelsController {
     webPanelsSettings: WebPanelsSettings,
     webPanelsState: WebPanelsState,
   ): void {
-    console.log("Loading web panels...");
+    debugLog("Loading web panels...");
 
     // We need to display web panels window for a while to initialize it and
     // load startup web panels

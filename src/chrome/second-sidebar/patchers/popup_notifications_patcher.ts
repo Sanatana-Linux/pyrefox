@@ -1,4 +1,4 @@
-// Vaporfox: the theme fetched PopupNotifications.sys.mjs, regex-rewrote it,
+// Pyrefox: the theme fetched PopupNotifications.sys.mjs, regex-rewrote it,
 // wrote the copy into the profile and imported it. patches/0004 adds an
 // alwaysActive option to the stock module instead. Only the web-panels window
 // (window[1]) passes it, so every other window keeps the Bug 1892756 check.
@@ -31,11 +31,11 @@ export class PopupNotificationsPatcher {
       PopupNotifications?: unknown;
     };
     if (typeof PopupNotifications !== "function") {
-      throw new Error(`[vaporfox] ${MODULE_URL} no longer exports PopupNotifications`);
+      throw new Error(`[pyrefox] ${MODULE_URL} no longer exports PopupNotifications`);
     }
     const childWindow = window[1] as PanelWindow | undefined;
     if (!childWindow) {
-      throw new Error("[vaporfox] web-panels window (window[1]) is missing");
+      throw new Error("[pyrefox] web-panels window (window[1]) is missing");
     }
     (ChromeUtils as unknown as LazyChromeUtils).defineLazyGetter(childWindow, "PopupNotifications", () => {
       const doc = childWindow.document;
@@ -51,7 +51,7 @@ export class PopupNotificationsPatcher {
       );
       if (popupNotifications._alwaysActive !== true) {
         throw new Error(
-          "[vaporfox] PopupNotifications ignored alwaysActive; patches/0004 is not applied",
+          "[pyrefox] PopupNotifications ignored alwaysActive; patches/0004 is not applied",
         );
       }
       return popupNotifications;

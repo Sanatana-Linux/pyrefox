@@ -382,7 +382,7 @@ function openUrl(url: string): void {
   if (url && win) win.openTrustedLinkIn(url, "tab");
 }
 
-class VaporfoxLogins extends MozLitElement {
+class PyrefoxLogins extends MozLitElement {
   #all: VanillaLogin[] = [];
   #loaded = false;
   #alerts: Set<string> | null = null;
@@ -839,4 +839,4 @@ class VaporfoxLogins extends MozLitElement {
   }
 }
 
-customElements.define("vaporfox-logins", VaporfoxLogins);
+customElements.define("pyrefox-logins", PyrefoxLogins);

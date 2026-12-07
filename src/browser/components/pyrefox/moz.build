@@ -1,0 +1,30 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# Pyrefox component: browser-window chrome scripts, privileged pages and
+# startup glue. content/ is staged from dist/chrome/content by the sync step.
+
+JAR_MANIFESTS += ["jar.mn"]
+
+# Every module except the glue is built from src/modules/ and staged by `vf patch`.
+EXTRA_JS_MODULES += [
+    "PyrefoxGlue.sys.mjs",
+    "PyrefoxMemory.sys.mjs",
+    "PyrefoxRedirects.sys.mjs",
+    "PyrefoxSheets.sys.mjs",
+]
+
+# The Lane 1 dev loader is compiled out of official (release) builds.
+if not CONFIG["MOZILLA_OFFICIAL"]:
+    EXTRA_JS_MODULES += ["PyrefoxDevLoader.sys.mjs"]
+
+EXTRA_COMPONENTS += ["Pyrefox.manifest"]
+
+# Default prefs (theme userchrome.* + the NixOS firefox.nix settings).
+# Lands in browser/defaults/preferences/. That directory loads in reverse
+# alphabetical order and the last file wins; "00-" sorts last, after firefox.js.
+JS_PREFERENCE_FILES += ["00-pyrefox.js"]
+
+with Files("**"):
+    BUG_COMPONENT = ("Firefox", "General")

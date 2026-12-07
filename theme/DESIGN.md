@@ -1,4 +1,4 @@
-# DESIGN.md — Vaporfox Firefox Theme
+# DESIGN.md — Pyrefox Firefox Theme
 
 **Source of truth:** Derived from the codebase (`CSS/`), not invented.  
 **Project:** /etc/nixos/external/firefox  

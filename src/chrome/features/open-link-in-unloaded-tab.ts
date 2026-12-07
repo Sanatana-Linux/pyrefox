@@ -318,7 +318,7 @@ export const openLinkInUnloadedTab: Feature = {
     const win = window as UnloadedWindow;
     const doc = win.document;
     const open: Open = (item, params) =>
-      void openTab(win, item, params).catch((e) => console.error("[vaporfox] openLinkInUnloadedTab:", e));
+      void openTab(win, item, params).catch((e) => console.error("[pyrefox] openLinkInUnloadedTab:", e));
     const cleanups: (() => void)[] = [];
 
     const start = () => {

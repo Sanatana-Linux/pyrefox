@@ -236,7 +236,7 @@ export const statusbar: Feature = {
         /* ignore */
       }
     } catch (e) {
-      console.error("[vaporfox] statusbar init failed:", e);
+      console.error("[pyrefox] statusbar init failed:", e);
     }
 
     win.addEventListener("unload", () => win.clearTimeout(timer), { once: true });

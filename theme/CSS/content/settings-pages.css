@@ -70,7 +70,8 @@
   html,
   html|html,
   body,
-  #search-container {
+  #search-container,
+  html|*#search-container {
     background-color: var(--firefoxcss-about-page-bg) !important;
     background-image: var(--firefoxcss-customize-menu-bg-image) !important;
     background-repeat: repeat !important;
@@ -125,5 +126,114 @@
   /* make panel background blurry if the background is translucent. Requires pref layout.css.backdrop-filter.enabled  */
   html|panel-list {
     backdrop-filter: blur(28px);
+  }
+}
+
+/* Nova rounds and violet-tints in-content buttons. Match the toolbar buttons:
+   6px radius, monochrome glass fill instead of the accent color. */
+@-moz-document url-prefix("about:preferences"),
+  url-prefix("about:addons"),
+  url-prefix("about:config"),
+  url("about:support"),
+  url("about:profiles"),
+  url("about:protections"),
+  url("about:welcome"),
+  url("about:privatebrowsing")
+{
+  :root,
+  html|html {
+    --button-border-radius: var(--firefoxcss-border-radius) !important;
+    --button-background-color-primary: var(--glass-control) !important;
+    --button-background-color-primary-hover: var(--glass-state) !important;
+    --button-background-color-primary-active: var(--glass-state) !important;
+    --button-border-color-primary: var(--glass-edge) !important;
+    --button-text-color-primary: CanvasText !important;
+  }
+
+  button,
+  html|button,
+  xul|button,
+  html|select,
+  xul|menulist {
+    border-radius: var(--firefoxcss-border-radius) !important;
+  }
+
+  button.primary,
+  html|button.primary,
+  xul|button.primary {
+    background-color: var(--glass-control) !important;
+    border-color: var(--glass-edge) !important;
+    color: CanvasText !important;
+  }
+
+  button.primary:enabled:hover,
+  html|button.primary:enabled:hover,
+  xul|button.primary:not([disabled]):hover {
+    background-color: var(--glass-state) !important;
+  }
+}
+
+/* Preferences sidebar (moz-page-nav): Nova makes the items pills and tints the
+   selected one violet. Use the button radius and monochrome glass instead.
+   No !important on purpose: these tokens are layered inside the shadow tree,
+   so an unlayered normal rule from this sheet wins the cascade, while
+   !important would hand the win back to the inner shadow rule. */
+@-moz-document url-prefix("about:preferences"),
+  url-prefix("about:addons")
+{
+  moz-page-nav-button,
+  #categories > moz-page-nav-button {
+    --page-nav-button-border-radius: var(--firefoxcss-border-radius);
+    --page-nav-button-border-radius-focused: var(--firefoxcss-border-radius);
+    --page-nav-button-background-color-selected: var(--glass-state);
+    --page-nav-button-text-color-selected: CanvasText;
+    --page-nav-button-indicator-background-color: CanvasText;
+    --page-nav-button-indicator-width: 0;
+  }
+}
+
+/* Nova's accent is violet (--color-violet-30/50). Links, checkboxes, toggles,
+   focus rings and the privacy "highlighting-group" all read it. Replace it with
+   neutral gray. These tokens are author-origin, so this user sheet needs
+   !important to win. */
+@-moz-document url-prefix("about:preferences"),
+  url-prefix("about:addons"),
+  url-prefix("about:config"),
+  url("about:support"),
+  url("about:profiles"),
+  url("about:protections"),
+  url("about:welcome"),
+  url("about:privatebrowsing")
+{
+  :root,
+  html|html {
+    --color-accent-primary: light-dark(#4a4a4a, #c8c8c8) !important;
+    --color-accent-primary-hover: light-dark(#333333, #dcdcdc) !important;
+    --color-accent-primary-active: light-dark(#222222, #efefef) !important;
+    --link-color: light-dark(#4a4a4a, #c8c8c8) !important;
+    --link-color-hover: light-dark(#333333, #dcdcdc) !important;
+    --link-color-active: light-dark(#222222, #efefef) !important;
+    --link-color-visited: light-dark(#4a4a4a, #c8c8c8) !important;
+    --background-color-information: var(--glass-state) !important;
+  }
+
+  /* Nova's hover/active fills are color-mix() of the violet accent, computed
+     where declared (:root and each widget's shadow :host), so the accent swap
+     above doesn't reach them. Set the resolved values on every element,
+     shadow hosts and shadow content included (user sheets apply there). */
+  *,
+  :root {
+    --color-accent-primary: light-dark(#4a4a4a, #c8c8c8) !important;
+    --color-accent-primary-hover: light-dark(#333333, #dcdcdc) !important;
+    --color-accent-primary-active: light-dark(#222222, #efefef) !important;
+    --button-background-color-hover: color-mix(in srgb, currentColor 12%, transparent) !important;
+    --button-background-color-active: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --button-background-color-ghost-hover: color-mix(in srgb, currentColor 12%, transparent) !important;
+    --button-background-color-ghost-active: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --button-background-color-menu-hover: color-mix(in srgb, currentColor 12%, transparent) !important;
+    --button-background-color-menu-active: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --box-button-background-color-hover: color-mix(in srgb, currentColor 12%, transparent) !important;
+    --box-button-background-color-active: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --button-border-color: transparent !important;
   }
 }

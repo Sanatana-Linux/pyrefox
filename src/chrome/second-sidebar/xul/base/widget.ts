@@ -1,3 +1,4 @@
+import { debugLog } from "../../utils/log";
 import { CustomizableUIWrapper } from "../../wrappers/customizable_ui";
 import { ToolbarButton } from "./toolbar_button";
 import { XULElement } from "./xul_element";
@@ -71,7 +72,7 @@ export class Widget {
       this.wrapper = CustomizableUIWrapper.createWidget({
         id,
         onCreated: async (element: HTMLElement) => {
-          console.log(`Widget ${id} was created`);
+          debugLog(`Widget ${id} was created`);
           this.#setup(new ToolbarButton({ element, classList }));
         },
         onClick: async (event: MouseEvent) => {
@@ -81,8 +82,8 @@ export class Widget {
         },
       });
     } catch {
-      console.log(`Widget ${id} is already created`);
-      // Vaporfox: the theme called #setup(this.button) directly, which threw
+      debugLog(`Widget ${id} is already created`);
+      // Pyrefox: the theme called #setup(this.button) directly, which threw
       // when this window's button did not exist yet. Wait for it instead.
       const button = this.button;
       if (button) {
@@ -96,7 +97,7 @@ export class Widget {
     }
   }
 
-  // Vaporfox: the theme read placement.area without a null check, so it threw
+  // Pyrefox: the theme read placement.area without a null check, so it threw
   // when the "new-web-panel" button had been removed in customize mode.
   #placeRelativeToNewButton(position: "before" | "after"): void {
     const placement =
@@ -127,7 +128,7 @@ export class Widget {
     });
   }
 
-  // Vaporfox: false or null instead of throwing when the button is missing.
+  // Pyrefox: false or null instead of throwing when the button is missing.
   get isWrapped(): boolean {
     const parent = this.button?.parentElement ?? null;
     return parent !== null && parent.tagName === "toolbarpaletteitem";
@@ -215,7 +216,7 @@ export class Widget {
     return this.disabled;
   }
 
-  // Vaporfox: the theme stored the value in this.open, so disabling a widget
+  // Pyrefox: the theme stored the value in this.open, so disabling a widget
   // also marked it open.
   setDisabled(value: boolean): this {
     this.doWhenButtonReady(() => {

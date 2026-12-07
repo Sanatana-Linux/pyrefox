@@ -1,3 +1,4 @@
+import { debugLog } from "./utils/log";
 import { AfterSplitter } from "./xul/after_splitter";
 import { CustomizableUIWrapper } from "./wrappers/customizable_ui";
 import { GeometryHint } from "./xul/geometry_hint";
@@ -57,19 +58,19 @@ export class SidebarElements {
   declare static searchInWebPanelMenuItem: SearchInWebPanelMenuItem;
 
   static create(): void {
-    console.log("Sidebar creation...");
+    debugLog("Sidebar creation...");
     this.#createSidebar();
 
-    console.log("Sidebar registration...");
+    debugLog("Sidebar registration...");
     this.#registerSidebar();
 
-    console.log("Widgets creation...");
+    debugLog("Widgets creation...");
     this.#createWidgets();
 
-    console.log("Popups creation...");
+    debugLog("Popups creation...");
     this.#createPopups();
 
-    console.log("Context menu items creation...");
+    debugLog("Context menu items creation...");
     this.#createContextMenuItems();
   }
 

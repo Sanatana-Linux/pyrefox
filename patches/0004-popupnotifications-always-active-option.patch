@@ -6,7 +6,7 @@ PopupNotifications: alwaysActive constructor option for the second sidebar web-p
    this._suppress = this._shouldSuppress();
  
    this._getVisibleAnchorElement = options.getVisibleAnchorElement;
-+  // Vaporfox: the second sidebar's web-panels window is never the focused
++  // Pyrefox: the second sidebar's web-panels window is never the focused
 +  // window, so its prompts would never show. Only that window sets this.
 +  this._alwaysActive = !!options.alwaysActive;
  
@@ -29,7 +29,7 @@ PopupNotifications: alwaysActive constructor option for the second sidebar web-p
          );
          this.window.focus();
 -        return;
-+        // Vaporfox: the web-panels window is never the active window, so a
++        // Pyrefox: the web-panels window is never the active window, so a
 +        // click there would always be dropped. Only that window opts out.
 +        if (!this._alwaysActive) {
 +          return;

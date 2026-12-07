@@ -22,7 +22,7 @@ export class ToolbarButton extends XULElement {
     return this;
   }
 
-  // Vaporfox: the theme returned true here, which broke chaining.
+  // Pyrefox: the theme returned true here, which broke chaining.
   setBadged(value: boolean): this {
     if (value) {
       this.setAttribute("badged", true);
@@ -62,7 +62,7 @@ export class ToolbarButton extends XULElement {
     return this;
   }
 
-  // Vaporfox: the theme returned true here, which broke chaining.
+  // Pyrefox: the theme returned true here, which broke chaining.
   setDisabled(value: boolean): this {
     if (value) {
       this.setAttribute("disabled", true);
@@ -76,7 +76,7 @@ export class ToolbarButton extends XULElement {
     return this.getAttributeBool("disabled");
   }
 
-  // Vaporfox: the theme returned true here, which broke chaining.
+  // Pyrefox: the theme returned true here, which broke chaining.
   setChecked(value: boolean): this {
     if (value) {
       this.setAttribute("checked", true);

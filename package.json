@@ -1,7 +1,27 @@
 {
-  "name": "vaporfox-browser",
+  "name": "pyrefox",
+  "version": "161.0.0-vf.0",
   "private": true,
   "type": "module",
+  "description": "Pyrefox: Linux-only Firefox fork with the Pyrefox theme built in",
+  "license": "MPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sanatana-Linux/pyrefox.git"
+  },
+  "homepage": "https://github.com/Sanatana-Linux/pyrefox#readme",
+  "bugs": {
+    "url": "https://github.com/Sanatana-Linux/pyrefox/issues"
+  },
+  "keywords": [
+    "firefox",
+    "firefox-fork",
+    "browser",
+    "nix",
+    "linux",
+    "theme",
+    "userchrome"
+  ],
   "scripts": {
     "spike:typecheck": "tsc -p spike/ts --noEmit",
     "spike:bench": "node .opencode/tools/spike-bench.mjs",
@@ -10,6 +30,6 @@
     "ff": "bash .opencode/tools/ff/ff.sh",
     "build:chrome": "node .opencode/tools/build-chrome.mjs",
     "build": "npm run -s build:pages && npm run -s build:chrome",
-    "vf": "bash .opencode/tools/vaporfox.sh"
+    "vf": "bash .opencode/tools/pyrefox.sh"
   }
 }

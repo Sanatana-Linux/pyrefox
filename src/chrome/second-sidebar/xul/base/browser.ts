@@ -1,3 +1,4 @@
+import { debugLog } from "../../utils/log";
 import { NetUtilWrapper, ScriptSecurityManagerWrapper, ZoomManagerWrapper } from "../../wrappers/services";
 import { XULElement, type XULElementParams } from "./xul_element";
 
@@ -55,7 +56,7 @@ export class Browser extends XULElement {
     try {
       return (this.element as BrowserElement).canGoBack;
     } catch (error) {
-      console.log("Failed to get canGoBack:", error);
+      debugLog("Failed to get canGoBack:", error);
       return false;
     }
   }
@@ -73,7 +74,7 @@ export class Browser extends XULElement {
     try {
       return (this.element as BrowserElement).canGoForward;
     } catch (error) {
-      console.log("Failed to get canForward:", error);
+      debugLog("Failed to get canForward:", error);
       return false;
     }
   }

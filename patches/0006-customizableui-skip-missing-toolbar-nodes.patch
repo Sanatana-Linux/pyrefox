@@ -7,7 +7,7 @@ CustomizableUI: skip registered toolbar areas that have no node in a new window 
        if (type == CustomizableUI.TYPE_TOOLBAR) {
          let node = document.getElementById(area);
 -        this.registerToolbarNode(node);
-+        // Vaporfox: areas registered at runtime (the second sidebar's
++        // Pyrefox: areas registered at runtime (the second sidebar's
 +        // #sb2-main) are built during each window's delayed startup, after
 +        // this runs, and register their own node then.
 +        if (node) {

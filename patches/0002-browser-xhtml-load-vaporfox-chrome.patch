@@ -1,4 +1,4 @@
-Load the Vaporfox browser-window entry script after browser-main.js.
+Load the Pyrefox browser-window entry script after browser-main.js.
 
 --- a/browser/base/content/browser.xhtml
 +++ b/browser/base/content/browser.xhtml
@@ -6,7 +6,7 @@ Load the Vaporfox browser-window entry script after browser-main.js.
  
    <script src="chrome://browser/content/global-scripts.js"></script>
    <script src="chrome://browser/content/browser-main.js"></script>
-+  <script src="chrome://vaporfox/content/vaporfox-chrome.js"></script>
++  <script src="chrome://pyrefox/content/pyrefox-chrome.js"></script>
  </head>
  <html:body xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul">
  # All sets except for popupsets (commands, keys, and stringbundles)

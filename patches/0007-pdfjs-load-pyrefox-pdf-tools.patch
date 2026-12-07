@@ -1,0 +1,27 @@
+Load the Pyrefox PDF tools script and stylesheet in the pdf.js viewer and package them in pdfjs.jar.
+
+--- a/toolkit/components/pdfjs/content/web/viewer.html
++++ b/toolkit/components/pdfjs/content/web/viewer.html
+@@ -36,9 +36,11 @@
+ <script src="resource://pdf.js/build/pdf.mjs" type="module"></script>
+ 
+   <link rel="stylesheet" href="resource://pdf.js/web/viewer.css">
++  <link rel="stylesheet" href="resource://pdf.js/web/pyrefox-pdf-tools.css">
+   <link rel="localization" href="toolkit/pdfviewer/viewer.ftl"/>
+ 
+   <script src="resource://pdf.js/web/viewer.mjs" type="module"></script>
++  <script src="resource://pdf.js/web/pyrefox-pdf-tools.js"></script>
+   </head>
+ 
+   <body tabindex="0">
+--- a/toolkit/components/pdfjs/jar.mn
++++ b/toolkit/components/pdfjs/jar.mn
+@@ -39,6 +39,8 @@
+  content/web/viewer.html (content/web/viewer.html)
+  content/web/viewer.css (content/web/viewer.css)
+  content/web/viewer.mjs (content/web/viewer.mjs)
++ content/web/pyrefox-pdf-tools.js (content/web/pyrefox-pdf-tools.js)
++ content/web/pyrefox-pdf-tools.css (content/web/pyrefox-pdf-tools.css)
+  content/web/debugger.css (content/web/debugger.css)
+  content/web/debugger.mjs (content/web/debugger.mjs)
+  content/web/images/checkmark.svg	(content/web/images/checkmark.svg)

@@ -10,11 +10,11 @@
 //      user-remapped key is picked up automatically from the live DOM;
 //   2. second-sidebar shortcuts, which are stored in its JSON prefs rather than
 //      in <key> elements;
-//   3. entries registered through window.VaporfoxShortcuts.register() for actions
+//   3. entries registered through window.PyrefoxShortcuts.register() for actions
 //      that have no XUL key.
 //
 // Components that run before this script may push descriptors onto
-// window.VaporfoxShortcutsQueue; they are drained at startup.
+// window.PyrefoxShortcutsQueue; they are drained at startup.
 
 (function () {
   "use strict";
@@ -23,10 +23,10 @@
 
   const PREF_ENABLED = "userchrome.shortcuts.button";
   const PREF_HOTKEY = "userchrome.shortcuts.hotkey";
-  const WIDGET_ID = "vaporfox-shortcut-cheatsheet";
-  const PANEL_ID = "vaporfox-shortcut-cheatsheet-panel";
-  const KEY_ID = "vaporfox-shortcut-cheatsheet-key";
-  const SEARCH_ID = "vaporfox-shortcut-cheatsheet-search";
+  const WIDGET_ID = "pyrefox-shortcut-cheatsheet";
+  const PANEL_ID = "pyrefox-shortcut-cheatsheet-panel";
+  const KEY_ID = "pyrefox-shortcut-cheatsheet-key";
+  const SEARCH_ID = "pyrefox-shortcut-cheatsheet-search";
   const XHTML_NS = "http://www.w3.org/1999/xhtml";
   const DEFAULT_HOTKEY = "Ctrl+Alt+K";
 
@@ -138,7 +138,7 @@
   /* ------------------------------- naming ---------------------------------- */
 
   const KEY_OVERRIDES = {
-    "vaporfox-shortcut-cheatsheet-key": {
+    "pyrefox-shortcut-cheatsheet-key": {
       name: "Open shortcut cheat-sheet",
       category: "Interface",
     },
@@ -364,7 +364,7 @@
   async function buildEntries() {
     // Components may have queued descriptors before the registry loaded, or at
     // any point after; drain them on every rebuild.
-    for (const entry of window.VaporfoxShortcutsQueue?.splice(0) || []) {
+    for (const entry of window.PyrefoxShortcutsQueue?.splice(0) || []) {
       if (entry?.id) registry.set(entry.id, entry);
     }
     const commandLabels = await resolveCommandLabels();
@@ -481,15 +481,15 @@
       if (!matchesQuery(entry, query)) continue;
       if (entry.category !== lastCategory) {
         lastCategory = entry.category;
-        const header = makeLabel(entry.category, "vaporfox-shortcut-category");
+        const header = makeLabel(entry.category, "pyrefox-shortcut-category");
         listBox.appendChild(header);
       }
       const row = document.createXULElement("hbox");
-      row.className = "vaporfox-shortcut-row";
+      row.className = "pyrefox-shortcut-row";
       row.setAttribute("tabindex", "0");
       row.setAttribute("role", "button");
-      row.appendChild(makeLabel(entry.name, "vaporfox-shortcut-name"));
-      row.appendChild(makeLabel(entry.keys || "—", "vaporfox-shortcut-keys"));
+      row.appendChild(makeLabel(entry.name, "pyrefox-shortcut-name"));
+      row.appendChild(makeLabel(entry.keys || "—", "pyrefox-shortcut-keys"));
       row.addEventListener("click", () => invokeEntry(entry));
       row.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -540,7 +540,7 @@
     panel.setAttribute("noautofocus", "false");
 
     const body = document.createXULElement("vbox");
-    body.className = "vaporfox-shortcut-body";
+    body.className = "pyrefox-shortcut-body";
 
     searchInput = document.createElementNS(XHTML_NS, "input");
     searchInput.id = SEARCH_ID;
@@ -548,24 +548,24 @@
     searchInput.setAttribute("placeholder", "Search shortcuts…");
     searchInput.setAttribute("autocomplete", "off");
     searchInput.setAttribute("spellcheck", "false");
-    searchInput.className = "vaporfox-shortcut-search";
+    searchInput.className = "pyrefox-shortcut-search";
     searchInput.addEventListener("input", renderList);
 
     const scroll = document.createXULElement("scrollbox");
-    scroll.className = "vaporfox-shortcut-scroll";
+    scroll.className = "pyrefox-shortcut-scroll";
     scroll.setAttribute("flex", "1");
     scroll.setAttribute("orient", "vertical");
 
     listBox = document.createXULElement("vbox");
-    listBox.className = "vaporfox-shortcut-list";
+    listBox.className = "pyrefox-shortcut-list";
     scroll.appendChild(listBox);
 
-    emptyLabel = makeLabel("No matching shortcuts", "vaporfox-shortcut-empty");
+    emptyLabel = makeLabel("No matching shortcuts", "pyrefox-shortcut-empty");
     emptyLabel.hidden = true;
 
     const footer = document.createXULElement("hbox");
-    footer.className = "vaporfox-shortcut-footer";
-    countLabel = makeLabel("", "vaporfox-shortcut-count");
+    footer.className = "pyrefox-shortcut-footer";
+    countLabel = makeLabel("", "pyrefox-shortcut-count");
     footer.appendChild(countLabel);
 
     body.appendChild(searchInput);
@@ -682,13 +682,13 @@
         label: "Shortcut cheat-sheet",
         tooltiptext: "Shortcut cheat-sheet",
         onCreated: (node) => {
-          node.classList.add("vaporfox-shortcut-button");
+          node.classList.add("pyrefox-shortcut-button");
         },
         onClick: (event) => {
           const node = event.target.closest?.(`#${WIDGET_ID}`) || event.target;
           // ownerGlobal is not exposed on this node; defaultView always is.
           const win = node.ownerDocument?.defaultView;
-          win?.VaporfoxShortcuts?.toggle(node);
+          win?.PyrefoxShortcuts?.toggle(node);
         },
       });
       widgetCreated = true;
@@ -817,8 +817,8 @@
   };
 
   // Public registry. Components without a XUL <key> call register(); components
-  // that load before this script can push onto window.VaporfoxShortcutsQueue.
-  window.VaporfoxShortcuts = {
+  // that load before this script can push onto window.PyrefoxShortcutsQueue.
+  window.PyrefoxShortcuts = {
     register(entry) {
       if (!entry?.id) return;
       registry.set(entry.id, entry);
@@ -845,10 +845,10 @@
       return KEY_ID;
     },
   };
-  window.VaporfoxShortcutsQueue = window.VaporfoxShortcutsQueue || [];
+  window.PyrefoxShortcutsQueue = window.PyrefoxShortcutsQueue || [];
 
   const start = () => {
-    for (const entry of window.VaporfoxShortcutsQueue.splice(0)) {
+    for (const entry of window.PyrefoxShortcutsQueue.splice(0)) {
       if (entry?.id) registry.set(entry.id, entry);
     }
     init();
@@ -884,7 +884,7 @@
       // Do not destroy the widget here: it is shared by every window, and
       // destroying it on one window's close removes the button everywhere.
       hotkeyEl?.remove();
-      delete window.VaporfoxShortcuts;
+      delete window.PyrefoxShortcuts;
     },
     { once: true },
   );

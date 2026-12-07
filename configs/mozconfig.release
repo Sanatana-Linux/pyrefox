@@ -1,8 +1,8 @@
-# Vaporfox release build. MOZILLA_OFFICIAL=1 compiles the dev loader out
-# (src/browser/components/vaporfox/moz.build): no runtime script loader ships.
+# Pyrefox release build. MOZILLA_OFFICIAL=1 compiles the dev loader out
+# (src/browser/components/pyrefox/moz.build): no runtime script loader ships.
 export MOZILLA_OFFICIAL=1
 ac_add_options --enable-application=browser
-ac_add_options --with-app-name=vaporfox
+ac_add_options --with-app-name=pyrefox
 ac_add_options --enable-release
 ac_add_options --disable-crashreporter
 ac_add_options --disable-updater
@@ -19,6 +19,5 @@ export CXX="${VF_CLANG}++"
 # stdenv exports AS=as (GNU as), which configure honours; NSPR's -Wa, flags
 # then fail with "invalid listing option". Assemble through the clang driver.
 export AS="$VF_CLANG"
-mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-vaporfox-release
-# Enable once browser/branding/vaporfox exists (parity.md, Assets):
-# ac_add_options --with-branding=browser/branding/vaporfox
+mk_add_options MOZ_OBJDIR=@TOPSRCDIR@/obj-pyrefox-release
+ac_add_options --with-branding=browser/branding/pyrefox

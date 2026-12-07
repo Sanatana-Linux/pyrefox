@@ -1,3 +1,4 @@
+import { debugLog } from "./log";
 import { FaviconsWrapper, NetUtilWrapper } from "../wrappers/services";
 const PREDEFINED_ICONS: Record<string, string> = {
   "about:newtab": "chrome://branding/content/icon32.png",
@@ -28,7 +29,7 @@ export function fetchIconURL(url: string): Promise<string> {
     const uri = NetUtilWrapper.newURI(url);
     if (uri.specIgnoringRef in PREDEFINED_ICONS) {
       resolve(PREDEFINED_ICONS[uri.specIgnoringRef]);
-      // Vaporfox: the theme fell through here and still looked the page up,
+      // Pyrefox: the theme fell through here and still looked the page up,
       // which could send its host to Google's favicon service.
       return;
     }
@@ -47,14 +48,14 @@ export function fetchIconURL(url: string): Promise<string> {
           }
         }
       } catch (error) {
-        console.log(
+        debugLog(
           `Failed to fetch icon ${faviconURL} from provider ${provider}:`,
           error,
         );
         provider = "fallback";
         faviconURL = FALLBACK_ICON;
       }
-      console.log(`Got favicon for ${url} from ${provider}`);
+      debugLog(`Got favicon for ${url} from ${provider}`);
       resolve(faviconURL);
     });
   });

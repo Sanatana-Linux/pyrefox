@@ -1,0 +1,97 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            system: x86_64-linux
+            arch: x86_64
+          - runner: ubuntu-24.04-arm
+            system: aarch64-linux
+            arch: aarch64
+    runs-on: ${{ matrix.runner }}
+    # A no-LTO/no-PGO Gecko build runs well under the 6 h job limit; 350 min is headroom.
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+
+      # Firefox needs ~40 GB of scratch; the hosted runner's / partition is small.
+      - name: Reclaim disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+            /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          sudo docker image prune --all --force || true
+          df -h /
+
+      - name: Install Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
+
+      - name: Cache the Nix store
+        uses: nix-community/cache-nix-action@v6
+        with:
+          primary-key: nix-${{ matrix.system }}-${{ hashFiles('flake.lock', 'flake.nix', 'pyrefox.json', 'patches/**', 'src/**', 'theme/**', 'configs/**', '.opencode/tools/build-*.mjs') }}
+          restore-prefixes-first-match: nix-${{ matrix.system }}-
+          gc-max-store-size-linux: 9G
+          purge: true
+          purge-prefixes: nix-${{ matrix.system }}-
+          purge-created: 0
+          purge-primary-key: never
+
+      - name: Build pyrefox
+        run: nix build .#pyrefox --print-build-logs
+
+      - name: Bundle a portable AppImage
+        run: |
+          version=$(jq -r .version.displayVersion pyrefox.json)
+          # nix-appimage wraps the package's mainProgram (pyrefox) and its full
+          # /nix/store closure into one self-contained, relocatable executable.
+          nix bundle --bundler github:ralismark/nix-appimage .#pyrefox -o pyrefox-appimage
+          out="pyrefox-${version}-${{ matrix.arch }}.AppImage"
+          cp -L pyrefox-appimage "$out"
+          sha256sum "$out" | tee "$out.sha256"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pyrefox-${{ matrix.arch }}
+          path: |
+            pyrefox-*.AppImage
+            pyrefox-*.AppImage.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            artifacts/pyrefox-*.AppImage
+            artifacts/pyrefox-*.AppImage.sha256
+          generate_release_notes: true
+          fail_on_unmatched_files: true

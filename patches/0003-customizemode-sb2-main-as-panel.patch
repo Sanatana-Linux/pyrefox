@@ -7,7 +7,7 @@ CustomizeMode: treat the second sidebar #sb2-main as a panel and keep #browser v
   * window. There is one instance of CustomizeMode per browser window.
   */
 +/**
-+ * Vaporfox: CustomizableUI.getPlaceForItem, except that the second sidebar's
++ * Pyrefox: CustomizableUI.getPlaceForItem, except that the second sidebar's
 + * #sb2-main toolbar counts as a panel, so its items wrap like overflow-panel
 + * items. Local to CustomizeMode so CustomizableUI's own node building is
 + * unchanged.
@@ -41,7 +41,7 @@ CustomizeMode: treat the second sidebar #sb2-main as a panel and keep #browser v
        let customizer = document.getElementById("customization-container");
        let browser = document.getElementById("browser");
 -      browser.hidden = true;
-+      // Vaporfox: keep #browser visible when the second sidebar's #sb2-main
++      // Pyrefox: keep #browser visible when the second sidebar's #sb2-main
 +      // toolbar lives in it, so its items can be customized.
 +      browser.hidden = !document.getElementById("sb2-main");
        customizer.hidden = false;

@@ -1,3 +1,4 @@
+import { debugLog } from "../utils/log";
 import { AppConstantsWrapper, BrowserCommandsWrapper, ObserversWrapper, ScriptSecurityManagerWrapper } from "../wrappers/services";
 import { Browser } from "./base/browser";
 import { PopupNotificationsPatcher } from "../patchers/popup_notifications_patcher";
@@ -50,10 +51,10 @@ export class WebPanelsBrowser extends Browser {
 
   init() {
     if (this.initialized) {
-      console.log("Web panels browser is already initialized");
+      debugLog("Web panels browser is already initialized");
       return;
     }
-    console.log("Initializing web panels browser...");
+    debugLog("Initializing web panels browser...");
     ObserversWrapper.addObserver(this, BEFORE_SHOW_EVENT);
     ObserversWrapper.addObserver(this, INITIALIZED_EVENT);
     this.setAttribute("src", AppConstantsWrapper.BROWSER_CHROME_URL);
@@ -63,7 +64,7 @@ export class WebPanelsBrowser extends Browser {
     if (this.window.name !== subj.name) {
       return;
     }
-    console.log(`${this.window.name}: got event ${topic}`);
+    debugLog(`${this.window.name}: got event ${topic}`);
     if (topic === BEFORE_SHOW_EVENT) {
       ObserversWrapper.removeObserver(this, BEFORE_SHOW_EVENT);
       this.initWindow();
@@ -72,7 +73,7 @@ export class WebPanelsBrowser extends Browser {
       this.#hackSessionStore();
       this.#hackCloseWindowCommand();
       this.initialized = true;
-      console.log(`${this.window.name}: web panels browser initialized`);
+      debugLog(`${this.window.name}: web panels browser initialized`);
     }
   }
 

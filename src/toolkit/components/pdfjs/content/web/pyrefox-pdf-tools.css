@@ -1,0 +1,55 @@
+/* Pyrefox PDF tools. Styles for the "download pages as images" button that
+ * pyrefox-pdf-tools.js adds to the pdf.js viewer toolbar. The button reuses
+ * .toolbarButton for sizing and hover; only the icon and the page list panel
+ * are defined here. */
+
+#pyrefoxPagesButton::before {
+  mask-image: var(--toolbarButton-viewThumbnail-icon);
+}
+
+#pyrefoxPagesPanel {
+  position: fixed;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 170px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 6px;
+  box-sizing: border-box;
+  background: var(--doorhanger-bg-color, Canvas);
+  color: var(--doorhanger-color, CanvasText);
+  border: 1px solid var(--doorhanger-border-color, GrayText);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+  font: message-box;
+}
+
+#pyrefoxPagesPanel[hidden] {
+  display: none;
+}
+
+#pyrefoxPagesPanel .pyrefoxPagesTitle {
+  padding: 4px 8px 6px;
+  font-weight: 600;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+#pyrefoxPagesPanel .pyrefoxPagesItem {
+  display: block;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: default;
+}
+
+#pyrefoxPagesPanel .pyrefoxPagesItem:is(:hover, :focus-visible) {
+  background-color: var(--button-hover-color, rgb(128 128 128 / 0.25));
+}

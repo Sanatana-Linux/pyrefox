@@ -213,7 +213,7 @@ export const SECOND_SIDEBAR_CSS = `
     }
 
     #sb2-collapse-button {
-      list-style-image: url("chrome://vaporfox/content/second-sidebar/icons/sidebar-left.svg");
+      list-style-image: url("chrome://pyrefox/content/second-sidebar/icons/sidebar-left.svg");
     }
   }
 
@@ -223,7 +223,7 @@ export const SECOND_SIDEBAR_CSS = `
     }
 
     #sb2-collapse-button {
-      list-style-image: url("chrome://vaporfox/content/second-sidebar/icons/sidebar-right.svg");
+      list-style-image: url("chrome://pyrefox/content/second-sidebar/icons/sidebar-right.svg");
     }
   }
 

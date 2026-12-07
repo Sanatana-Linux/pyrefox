@@ -1,3 +1,4 @@
+import { debugLog } from "../utils/log";
 interface UrlbarT {
   view?: unknown;
   _afterTabSelectAndFocusChange?: unknown;
@@ -11,10 +12,10 @@ interface LazyChromeUtils {
 
 export class UrlbarInputPatcher {
   static patch(): void {
-    console.log("Patching #urlbar-input...");
+    debugLog("Patching #urlbar-input...");
     this.#defineLazyGetter();
     this.#patchTabSwitchFocusChange();
-    console.log("#urlbar-input was patched");
+    debugLog("#urlbar-input was patched");
   }
 
   static #defineLazyGetter(): void {

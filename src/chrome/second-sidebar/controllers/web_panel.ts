@@ -1,3 +1,4 @@
+import { debugLog } from "../utils/log";
 import { FALLBACK_ICON, fetchIconURL } from "../utils/icons";
 import { clearUrl, extractHostname } from "../utils/url";
 import { isLeftMouseButton, isMiddleMouseButton } from "../utils/buttons";
@@ -691,8 +692,8 @@ export class WebPanelController {
   }
 
   // The theme passes a second argument at one call site but logs only `message`.
-  // Vaporfox: the theme dropped every argument after the message.
+  // Pyrefox: the theme dropped every argument after the message.
   #log(message: string, ...args: unknown[]) {
-    console.log(`Web panel ${this.getUUID()}:`, message, ...args);
+    debugLog(`Web panel ${this.getUUID()}:`, message, ...args);
   }
 }

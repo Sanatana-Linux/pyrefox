@@ -8,7 +8,7 @@ const errors = [];
 const listener = {
   observe(m) {
     const t = String(m.errorMessage || m.message || '');
-    if (/library|vaporfox-library|lit\./i.test(t + ' ' + (m.sourceName || ''))) errors.push(t.slice(0, 220));
+    if (/library|pyrefox-library|lit\./i.test(t + ' ' + (m.sourceName || ''))) errors.push(t.slice(0, 220));
   },
 };
 Services.console.registerListener(listener);
@@ -106,7 +106,7 @@ for (const [name, url] of Object.entries(PAGES)) {
     result[name] = 'THROW ' + e;
   }
   if (name === 'lit') {
-    const host = doc.querySelector('vaporfox-library');
+    const host = doc.querySelector('pyrefox-library');
     result.litHost = host ? doc.defaultView.getComputedStyle(host).display : 'missing';
   }
   gBrowser.removeTab(tab);

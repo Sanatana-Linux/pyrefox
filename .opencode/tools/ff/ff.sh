@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ff.sh: drive a real Firefox window (Xvfb :99) for Vaporfox port checks.
+# ff.sh: drive a real Firefox window (Xvfb :99) for Pyrefox port checks.
 #
 #   npm run -s ff -- profile              build the demo profile (theme + fx-autoconfig + driver)
 #   npm run -s ff -- up [url]             start Firefox if it is not running, wait for the driver
@@ -13,7 +13,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
-THEME="${THEME:-$HOME/vaporfox/theme}"
+THEME="${THEME:-$HOME/pyrefox/theme}"
 REPRO="$THEME/.opencode/skills/firefox-chrome-repro/scripts/repro.sh"
 export PROFILE="${PROFILE:-/tmp/opencode/ff-demo}"
 export DISP="${DISP:-:99}"
