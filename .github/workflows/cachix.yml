@@ -28,6 +28,19 @@ jobs:
           sudo docker image prune --all --force || true
           df -h /
 
+      # The 16 GB runner OOM-kills rustc while it links gkrust alongside the
+      # clang jobs (SIGKILL, no compiler error). Swap on /mnt, the large
+      # scratch disk, gives the link step room.
+      - name: Add swap
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /mnt/swapfile
+          sudo fallocate -l 24G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile
+          sudo mkswap /mnt/swapfile
+          sudo swapon /mnt/swapfile
+          free -h
+
       - name: Install Nix
         uses: DeterminateSystems/determinate-nix-action@v3
 
