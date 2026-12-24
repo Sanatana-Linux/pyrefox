@@ -196,3 +196,5 @@ All notable changes to this project will be documented in this file.
 - **2026-11-03 21:49** [About:Addons/CSS] Switched to icon-only 60px moz-page-nav rail and removed clipping hacks
 - **2026-11-03 21:49** [UI/CSS] Zeroed top-left content corner radius; added sidebar texture to addonbar and made toolbarbuttons transparent
 - **2026-11-03 21:49** [Nav/CSS] Tightened top-bar right edge spacing around PanelUI menu button
+- **2026-12-24 08:30** [Content/CSS] Added internal-pages.css: full Nova/legacy token override (canvas, accent, blue/violet palettes, buttons) plus Solid Glass buttons/fields for about:sessionrestore, about:certificate, about:compat, about:config and the other internal pages; set browser.nova.enabled = true in the home-manager module
+- **2026-12-24 10:00** [New Tab] Removed the custom Home page (src/pages/home, theme/resources/home); new tabs and the homepage now open about:firefoxview (PyrefoxRedirects.ts, JS/homeRedirect.uc.js). Pref pyrefox.home.newtab.enabled/.debug replaced by pyrefox.newtab.firefoxview; profiles still pointing at the old page are migrated

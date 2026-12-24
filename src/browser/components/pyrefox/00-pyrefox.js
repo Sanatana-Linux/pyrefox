@@ -8,7 +8,9 @@
 // 00-pyrefox.js to load after firefox.js and override its defaults.
 // A user's prefs.js / user.js still wins.
 //
-// Source: /etc/nixos/modules/home-manager/programs/firefox.nix (settings).
+// This file is the single source of browser prefs. The home-manager module
+// (/etc/nixos/modules/home-manager/programs/firefox.nix) no longer sets any;
+// add or change prefs here, not there.
 // Left out on purpose:
 // - general.config.filename / obscure_value / sandbox_enabled and
 //   security.allow_unsafe_dangerous_privileged_evil_eval: they exist only to
@@ -20,8 +22,8 @@
 // browser.safebrowsing.downloads.remote.url is a string (the module wrote false).
 
 // ---- Theme prefs (theme .documentation/preferences.md) ----
-pref("pyrefox.home.newtab.enabled", true);
-pref("pyrefox.home.debug", false);
+// New tabs and the homepage open about:firefoxview (PyrefoxRedirects).
+pref("pyrefox.newtab.firefoxview", true);
 pref("pyrefox.library.page.enabled", true);
 pref("pyrefox.logins.page.enabled", true);
 pref("pyrefox.quicktabs.search.enabled", true);
@@ -42,6 +44,8 @@ pref("app.shield.optoutstudies.enabled", false);
 pref("browser.aboutConfig.showWarning", false);
 pref("browser.bookmarks.restore_default_bookmarks", false);
 pref("browser.compactmode.show", true);
+// Nova redesign on; the theme's userChrome/userContent override its tokens.
+pref("browser.nova.enabled", true);
 pref("browser.ctrlTab.sortByRecentlyUsed", true);
 pref("browser.discovery.enabled", false);
 pref("browser.display.use_system_colors", true);

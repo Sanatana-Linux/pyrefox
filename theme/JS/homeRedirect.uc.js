@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name           Home / New Tab Redirect
-// @description    Loads the custom Home page (All-Tabs-Menu content + Firefox View sections) for new tabs AND as the homepage: new tabs go through AboutNewTab.newTabURL, the startup page and home button through browser.startup.homepage — but only while that pref is still the stock default (a homepage the user configured themselves is never touched; disabling the feature restores the default). The fork will instead patch AboutNewTab.sys.mjs; this keeps the behaviour working on stock Firefox in the meantime.
+// @description    Opens about:firefoxview for new tabs AND as the homepage: new tabs go through AboutNewTab.newTabURL, the startup page and home button through browser.startup.homepage — but only while that pref is still the stock default (a homepage the user configured themselves is never touched; disabling the feature restores the default). The fork will instead patch AboutNewTab.sys.mjs; this keeps the behaviour working on stock Firefox in the meantime.
 // @author         Thomas Leon Highbaugh
 // @version        1.3.0
 // @include        main
@@ -16,7 +16,9 @@
 
   const PREF = "userchrome.home.newtab.enabled";
   const DEBUG_PREF = "userchrome.home.debug";
-  const HOME = "chrome://userchrome/content/home/home.html";
+  const HOME = "about:firefoxview";
+  // The removed custom Home page; a profile still holding it is migrated.
+  const OLD_HOME = "chrome://userchrome/content/home/home.html";
   const NATIVE = "about:newtab";
   const HOMEPAGE_PREF = "browser.startup.homepage";
   const HOMEPAGE_DEFAULT = "about:home";
@@ -63,7 +65,7 @@
       return true;
     }
     const value = Services.prefs.getStringPref(HOMEPAGE_PREF);
-    return value === HOMEPAGE_DEFAULT || value === HOME;
+    return value === HOMEPAGE_DEFAULT || value === HOME || value === OLD_HOME;
   }
 
   /**

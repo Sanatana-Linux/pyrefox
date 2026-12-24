@@ -1,0 +1,297 @@
+@namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+@namespace html url("http://www.w3.org/1999/xhtml");
+@namespace xul url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
+
+/* ╞══════════════════════════════════════════════════════════╡ */
+/*   Internal pages: full design-token override (Nova + legacy) */
+/* ╞══════════════════════════════════════════════════════════╡ */
+/* Firefox's internal pages paint from design tokens: --background-color-canvas
+   (Nova's dark-blue page), --color-accent-primary (blue, or violet under Nova)
+   and the --color-blue-* / --color-violet-* palettes the accent derives from.
+   Tokens are author-origin and are re-declared on shadow :host elements, so
+   they are set with !important on every element, shadow content included.
+   Loaded after settings-pages.css so it wins ties. */
+
+/* ---------- 1. Tokens: every internal page, wallpaper pages included ------- */
+@-moz-document url-prefix("about:"),
+  url-prefix("chrome://global/content/"),
+  url-prefix("chrome://pippki/content/"),
+  url-prefix("chrome://mozapps/content/")
+{
+  *,
+  :root,
+  html|html {
+    /* Accent: neutral grey instead of blue / violet */
+    --color-accent-primary: light-dark(#4a4a4a, #c8c8c8) !important;
+    --color-accent-primary-hover: light-dark(#333333, #dcdcdc) !important;
+    --color-accent-primary-active: light-dark(#222222, #efefef) !important;
+    --color-accent-primary-selected: light-dark(#4a4a4a, #c8c8c8) !important;
+    --color-accent-attention: light-dark(#4a4a4a, #c8c8c8) !important;
+    --link-color: light-dark(#4a4a4a, #c8c8c8) !important;
+    --link-color-hover: light-dark(#333333, #dcdcdc) !important;
+    --link-color-active: light-dark(#222222, #efefef) !important;
+    --link-color-visited: light-dark(#4a4a4a, #c8c8c8) !important;
+    --focus-outline-color: light-dark(#4a4a4a, oklch(100% 0 0 / 40%)) !important;
+    --border-color-selected: light-dark(#4a4a4a, #c8c8c8) !important;
+    --border-color-interactive-active: light-dark(#4a4a4a, #c8c8c8) !important;
+    --icon-color-information: currentColor !important;
+
+    /* Legacy in-content accent tokens (older about: pages still read these) */
+    --in-content-accent-color: light-dark(#4a4a4a, #c8c8c8) !important;
+    --in-content-accent-color-active: light-dark(#222222, #efefef) !important;
+    --in-content-link-color: light-dark(#4a4a4a, #c8c8c8) !important;
+    --in-content-link-color-hover: light-dark(#333333, #dcdcdc) !important;
+    --in-content-link-color-active: light-dark(#222222, #efefef) !important;
+    --in-content-link-color-visited: light-dark(#4a4a4a, #c8c8c8) !important;
+    --in-content-focus-outline-color: light-dark(#4a4a4a, oklch(100% 0 0 / 40%)) !important;
+    --in-content-border-focus: light-dark(#4a4a4a, #c8c8c8) !important;
+    --in-content-border-active: light-dark(#4a4a4a, #c8c8c8) !important;
+    --in-content-primary-button-background: var(--glass-control) !important;
+    --in-content-primary-button-background-hover: color-mix(in oklch, var(--glass-control), white 10%) !important;
+    --in-content-primary-button-background-active: color-mix(in oklch, var(--glass-control), white 18%) !important;
+    --in-content-primary-button-text-color: CanvasText !important;
+    --in-content-primary-button-text-color-hover: CanvasText !important;
+    --in-content-primary-button-border-color: var(--glass-edge) !important;
+    --in-content-primary-button-border-hover: var(--glass-edge) !important;
+
+    /* Palettes the accent is built from: neutral ramp, no hue */
+    --color-blue-0: #f5f5f5 !important;   --color-violet-0: #f5f5f5 !important;
+    --color-blue-05: #ededed !important;  --color-violet-05: #ededed !important;
+    --color-blue-10: #e6e6e6 !important;  --color-violet-10: #e6e6e6 !important;
+    --color-blue-20: #d0d0d0 !important;  --color-violet-20: #d0d0d0 !important;
+    --color-blue-30: #c8c8c8 !important;  --color-violet-30: #c8c8c8 !important;
+    --color-blue-40: #a8a8a8 !important;  --color-violet-40: #a8a8a8 !important;
+    --color-blue-50: #8a8a8a !important;  --color-violet-50: #8a8a8a !important;
+    --color-blue-60: #6e6e6e !important;  --color-violet-60: #6e6e6e !important;
+    --color-blue-70: #555555 !important;  --color-violet-70: #555555 !important;
+    --color-blue-80: #404040 !important;  --color-violet-80: #404040 !important;
+    --color-blue-90: #2e2e2e !important;  --color-violet-90: #2e2e2e !important;
+    --color-blue-100: #222222 !important; --color-violet-100: #222222 !important;
+    --color-blue-110: #1a1a1a !important; --color-violet-110: #1a1a1a !important;
+
+    /* Buttons (moz-button and Nova button tokens): Solid Glass */
+    --button-border-radius: var(--firefoxcss-border-radius) !important;
+    --button-background-color: var(--firefoxcss-button-background) !important;
+    --button-background-color-hover: color-mix(in srgb, currentColor 12%, transparent) !important;
+    --button-background-color-active: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --button-background-color-selected: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --button-background-color-ghost-hover: color-mix(in srgb, currentColor 12%, transparent) !important;
+    --button-background-color-ghost-active: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --button-background-color-ghost-selected: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --button-background-color-menu-hover: color-mix(in srgb, currentColor 12%, transparent) !important;
+    --button-background-color-menu-active: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --box-button-background-color-hover: color-mix(in srgb, currentColor 12%, transparent) !important;
+    --box-button-background-color-active: color-mix(in srgb, currentColor 20%, transparent) !important;
+    --button-background-color-primary: var(--glass-control) !important;
+    --button-background-color-primary-hover: color-mix(in oklch, var(--glass-control), white 10%) !important;
+    --button-background-color-primary-active: color-mix(in oklch, var(--glass-control), white 18%) !important;
+    --button-background-color-primary-selected: color-mix(in oklch, var(--glass-control), white 18%) !important;
+    --button-border-color: var(--glass-edge) !important;
+    --button-border-color-hover: var(--glass-edge) !important;
+    --button-border-color-primary: var(--glass-edge) !important;
+    --button-border-color-primary-hover: var(--glass-edge) !important;
+    --button-border-color-primary-active: var(--glass-edge) !important;
+    --button-text-color-primary: CanvasText !important;
+    --button-text-color-primary-hover: CanvasText !important;
+    --button-text-color-primary-active: CanvasText !important;
+    --button-text-color-primary-selected: CanvasText !important;
+
+    /* Native form controls (checkbox, radio, range) follow accent-color */
+    accent-color: light-dark(#4a4a4a, #c8c8c8) !important;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, CanvasText 38%, transparent) !important;
+  }
+}
+
+/* ---------- 2. Surfaces, buttons and fields: pages without wallpaper ------- */
+/* about:newtab, about:home, about:privatebrowsing and about:blank keep their
+   own wallpaper styling (new-tab.css, private-browsing.css). */
+@-moz-document url-prefix("about:sessionrestore"),
+  url-prefix("about:welcomeback"),
+  url-prefix("about:certificate"),
+  url-prefix("about:certerror"),
+  url-prefix("about:neterror"),
+  url-prefix("about:compat"),
+  url-prefix("about:config"),
+  url-prefix("about:support"),
+  url-prefix("about:profiles"),
+  url-prefix("about:processes"),
+  url-prefix("about:logins"),
+  url-prefix("about:loginsimportreport"),
+  url-prefix("about:protections"),
+  url-prefix("about:preferences"),
+  url-prefix("about:settings"),
+  url-prefix("about:addons"),
+  url-prefix("about:about"),
+  url-prefix("about:buildconfig"),
+  url-prefix("about:cache"),
+  url-prefix("about:crashes"),
+  url-prefix("about:debugging"),
+  url-prefix("about:devtools"),
+  url-prefix("about:downloads"),
+  url-prefix("about:glean"),
+  url-prefix("about:inference"),
+  url-prefix("about:keyboard"),
+  url-prefix("about:license"),
+  url-prefix("about:memory"),
+  url-prefix("about:networking"),
+  url-prefix("about:performance"),
+  url-prefix("about:policies"),
+  url-prefix("about:restartrequired"),
+  url-prefix("about:rights"),
+  url-prefix("about:robots"),
+  url-prefix("about:serviceworkers"),
+  url-prefix("about:studies"),
+  url-prefix("about:sync-log"),
+  url-prefix("about:tabcrashed"),
+  url-prefix("about:telemetry"),
+  url-prefix("about:third-party"),
+  url-prefix("about:translations"),
+  url-prefix("about:unloads"),
+  url-prefix("about:url-classifier"),
+  url-prefix("about:webrtc"),
+  url-prefix("about:welcome"),
+  url-prefix("chrome://global/content/"),
+  url-prefix("chrome://pippki/content/"),
+  url-prefix("chrome://mozapps/content/")
+{
+  *,
+  :root,
+  html|html {
+    --background-color-canvas: var(--firefoxcss-about-page-bg) !important;
+    --background-color-box: var(--firefoxcss-about-page-item-bg) !important;
+    --background-color-box-info: var(--firefoxcss-about-page-item-bg) !important;
+    --background-color-information: var(--glass-state) !important;
+    --background-color-list-item-hover: var(--glass-state) !important;
+    --background-color-overlay: oklch(0 0 0 / 50%) !important;
+    --border-color: var(--glass-edge) !important;
+    --border-color-deemphasized: var(--glass-edge) !important;
+    --in-content-page-background: var(--firefoxcss-about-page-bg) !important;
+    --in-content-box-background: var(--firefoxcss-about-page-item-bg) !important;
+    --in-content-box-background-odd: color-mix(in srgb, var(--firefoxcss-about-page-item-bg), white 3%) !important;
+    --in-content-box-background-hover: var(--glass-state) !important;
+    --in-content-box-background-active: var(--glass-state) !important;
+    --in-content-box-info-background: var(--firefoxcss-about-page-item-bg) !important;
+    --in-content-box-border-color: var(--glass-edge) !important;
+    --in-content-border-color: var(--glass-edge) !important;
+    --in-content-table-background: var(--firefoxcss-about-page-item-bg) !important;
+    --in-content-dialog-header-background: var(--firefoxcss-about-page-item-bg) !important;
+    --in-content-button-background: var(--firefoxcss-button-background) !important;
+    --in-content-button-background-hover: color-mix(in srgb, currentColor 12%, transparent) !important;
+    --in-content-button-background-active: color-mix(in srgb, currentColor 20%, transparent) !important;
+  }
+
+  /* Page canvas: same solid grey + noise texture as settings-pages.css */
+  html,
+  html|html,
+  body {
+    background-color: var(--firefoxcss-about-page-bg) !important;
+    background-image: var(--firefoxcss-customize-menu-bg-image) !important;
+    background-repeat: repeat !important;
+  }
+
+  /* Sticky headers / toolbars (about:config search header, about:support) */
+  header,
+  #toolbar,
+  .toolbar,
+  .sticky-header,
+  #search-container {
+    background-color: var(--firefoxcss-about-page-bg) !important;
+  }
+
+  /* Cards and boxes: card thickness, finished at the edge */
+  .card,
+  .info-box,
+  .container,
+  #errorPageContainer,
+  .section,
+  table,
+  #tabList,
+  tree {
+    background-color: var(--firefoxcss-about-page-item-bg) !important;
+    border-color: var(--glass-edge) !important;
+  }
+
+  .card,
+  .info-box {
+    border-radius: var(--firefoxcss-border-radius) !important;
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim),
+      0 1px 2px var(--glass-contact),
+      0 4px 12px var(--glass-lift) !important;
+  }
+
+  /* Plain HTML/XUL buttons: Solid Glass control (same recipe as
+     chrome/buttons.css). moz-button's inner .button-background is left to
+     the tokens above so ghost/icon buttons stay transparent at rest. */
+  button:not(.button-background, .ghost-button, .close-icon),
+  html|input[type="button"],
+  html|input[type="submit"],
+  html|input[type="reset"],
+  xul|button,
+  html|select,
+  xul|menulist {
+    appearance: none !important;
+    background-color: var(--firefoxcss-button-background) !important;
+    border: 1px solid var(--glass-edge) !important;
+    border-radius: var(--firefoxcss-border-radius) !important;
+    color: inherit !important;
+    box-shadow:
+      inset 0 1px 0 var(--glass-control-rim),
+      0 1px 2px var(--glass-contact) !important;
+  }
+
+  button:not(.button-background, .ghost-button, .close-icon):enabled:hover,
+  html|input:is([type="button"], [type="submit"], [type="reset"]):enabled:hover,
+  xul|button:not([disabled]):hover,
+  html|select:enabled:hover,
+  xul|menulist:not([disabled]):hover {
+    background-color: color-mix(in srgb, currentColor 12%, transparent) !important;
+  }
+
+  button:not(.button-background, .ghost-button, .close-icon):enabled:hover:active,
+  html|input:is([type="button"], [type="submit"], [type="reset"]):enabled:hover:active,
+  xul|button:not([disabled]):hover:active {
+    background-color: color-mix(in srgb, currentColor 20%, transparent) !important;
+    box-shadow: inset 0 1px 2px var(--glass-contact) !important;
+  }
+
+  button.primary:not(.button-background),
+  html|input[type="submit"],
+  xul|button.primary,
+  xul|button[default="true"] {
+    background-color: var(--glass-control) !important;
+    color: CanvasText !important;
+  }
+
+  button.primary:not(.button-background):enabled:hover,
+  xul|button.primary:not([disabled]):hover {
+    background-color: color-mix(in oklch, var(--glass-control), white 10%) !important;
+  }
+
+  /* Fields: a pane of clear glass to type on */
+  html|input:is([type="text"], [type="search"], [type="url"], [type="email"], [type="password"], [type="number"], :not([type])),
+  html|textarea {
+    background-color: oklch(0 0 0 / 25%) !important;
+    border: 1px solid var(--field-edge) !important;
+    border-radius: var(--firefoxcss-border-radius) !important;
+    color: inherit !important;
+    box-shadow: inset 0 1px 2px var(--glass-contact) !important;
+  }
+
+  html|input:focus-visible,
+  html|textarea:focus-visible,
+  button:focus-visible,
+  html|select:focus-visible {
+    outline: 2px solid var(--focus-line) !important;
+    outline-offset: 1px !important;
+  }
+
+  a,
+  a:visited,
+  .text-link {
+    color: light-dark(#4a4a4a, #c8c8c8) !important;
+  }
+}

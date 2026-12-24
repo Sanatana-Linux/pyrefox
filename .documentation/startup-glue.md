@@ -14,7 +14,7 @@
 
 User origin keeps the theme's `!important` rules behaving as they do in a profile `chrome/` folder. Sheets go in before first paint. `parts.css` is separate because `::part()` selectors only match from author-origin sheets.
 
-It also starts [Memory minimizer](memory-minimizer.md), the redirects used by [Home](home.md) and [Logins](logins.md), and [Extra stylesheet loaders](sheet-loaders.md).
+It also starts [Memory minimizer](memory-minimizer.md), the redirects that open Firefox View for new tabs and send Passwords to [Logins](logins.md), and [Extra stylesheet loaders](sheet-loaders.md).
 
 The per-window features are a separate bundle, `pyrefox-chrome.js`, which `browser.xhtml` loads after `browser-main.js` (`patches/0002`). Each feature's `init()` runs after the window's load event. A feature that throws logs `[pyrefox] <name> failed:` and the rest still run.
 

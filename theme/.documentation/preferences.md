@@ -167,24 +167,15 @@ If you're using custom Firefox themes and the colors don't match:
 
 ## 🏠 Home / New Tab Page
 
-Replaces the stock new-tab/home page with the theme's **All-Tabs-Menu page**
-(`resources/home/home.html` → `chrome://userchrome/content/home/home.html`):
-open tabs (including hidden ones), tabs from other devices, and recently closed
-tabs, with a search filter.
+New tabs and the homepage open Firefox View (`about:firefoxview`): open tabs,
+recently closed tabs, tabs from other devices and history.
 
 ### Custom Preferences
 
 | Preference Name | Type | Default | Description |
 |----------------|------|---------|-------------|
-| `userchrome.home.newtab.enabled` | boolean | true | Redirect `about:newtab` to the custom Home page (via `JS/homeRedirect.uc.js`). The fork will patch `AboutNewTab.sys.mjs` instead. |
-| `userchrome.home.debug` | boolean | false | Log Home / new-tab redirect decisions to the browser console |
-
-### Wiring
-
-- **New tab:** `JS/homeRedirect.uc.js` redirects `about:newtab` to the page. Set
-  `userchrome.home.newtab.enabled = false` to disable.
-- **Home:** set `browser.startup.homepage` to
-  `chrome://userchrome/content/home/home.html`.
+| `userchrome.home.newtab.enabled` | boolean | true | Point `about:newtab` and the homepage at `about:firefoxview` (via `JS/homeRedirect.uc.js`). In the fork the pref is `pyrefox.newtab.firefoxview`. |
+| `userchrome.home.debug` | boolean | false | Log new-tab redirect decisions to the browser console |
 
 ---
 

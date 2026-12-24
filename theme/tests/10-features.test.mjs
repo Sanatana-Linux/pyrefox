@@ -5,7 +5,7 @@
 //   - quick_tabs_search.uc.js must use the SearchService singleton, not the
 //     removed Services.search, and must read the selection from a source that
 //     works for remote content.
-//   - homeRedirect.uc.js must drive the custom new-tab page via the sanctioned
+//   - homeRedirect.uc.js must drive the Firefox View new-tab override via the sanctioned
 //     AboutNewTab.newTabURL override, not a progress-listener redirect that
 //     NewTabPagePreloading bypasses.
 //   - uiAnimations.uc.js must own the motion tokens and the kill-switch it
@@ -108,11 +108,9 @@ test("homeRedirect points the homepage at the custom page without clobbering use
   );
 });
 
-test("homeRedirect target file exists and is the module home page", () => {
-  const target = `${REPO}/resources/home/home.html`;
-  assert.ok(fs.existsSync(target), "homeRedirect points at resources/home/home.html");
-  const html = fs.readFileSync(target, "utf8");
-  assert.match(html, /<script\s+type="module"\s+src="home\.mjs"/);
+test("homeRedirect targets Firefox View and the custom Home page is gone", () => {
+  assert.match(home, /const HOME = "about:firefoxview"/);
+  assert.ok(!fs.existsSync(`${REPO}/resources/home`), "resources/home/ removed");
 });
 
 /* --------------------------- uiAnimations.uc.js ---------------------------- */
@@ -430,14 +428,12 @@ test("customize mode patch avoids the local window TDZ", () => {
   assert.match(active, /moz-src:\/\/\/browser\/components\/customizableui\/CustomizeMode\.sys\.mjs/);
 });
 
-test("blank tab loading surface matches the custom Home page", () => {
+test("blank tab loading surface matches the about-page background", () => {
   const colors = fs.readFileSync(`${REPO}/CSS/chrome/colors.css`, "utf8");
   assert.match(colors, /\.browserContainer\s*\{[^}]*background-color:\s*var\(--firefoxcss-about-page-bg\)/);
   assert.match(colors, /#tabbrowser-tabpanels\s*\{[^}]*var\(--firefoxcss-about-page-bg\)/);
   const newtab = fs.readFileSync(`${REPO}/CSS/content/new-tab.css`, "utf8");
   assert.match(newtab, /@-moz-document url\("about:blank"\)\s*\{[^}]*background-color:\s*var\(--firefoxcss-about-page-bg\)/);
-  const home = fs.readFileSync(`${REPO}/resources/home/home.css`, "utf8");
-  assert.match(home, /--home-bg:\s*var\(--firefoxcss-about-page-bg/);
 });
 
 test("tab-group colour fan removed entirely", () => {

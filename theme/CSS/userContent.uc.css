@@ -124,6 +124,14 @@ DEPENDENCIES: colors.css
 @import url("CSS/content/settings-pages.css");
 
 /*=====================================================================================================
+IMPORT: Internal Pages Token Override
+PURPOSE: Replaces Nova/legacy design tokens (canvas, accent, blue/violet palettes, buttons) on every internal page
+DESCRIPTION: Covers about:sessionrestore, about:certificate, about:compat, about:config and the rest; adds Solid Glass buttons and fields. Must load after settings-pages.css.
+DEPENDENCIES: colors.css, variables.css
+====================================================================================================*/
+@import url("CSS/content/internal-pages.css");
+
+/*=====================================================================================================
 IMPORT: Image Viewer Styling
 PURPOSE: Customizes the standalone image viewer appearance
 DESCRIPTION: Manages styling for Firefox's built-in image viewer when opening images directly (not an about:* page)

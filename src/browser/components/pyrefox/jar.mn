@@ -7,7 +7,6 @@
 browser.jar:
 % content pyrefox %content/pyrefox/
     content/pyrefox/pyrefox-chrome.js  (content/pyrefox-chrome.js)
-    content/pyrefox/home/               (content/home/*)
     content/pyrefox/library/            (content/library/*)
     content/pyrefox/logins/             (content/logins/*)
     content/pyrefox/second-sidebar/icons/ (content/second-sidebar/icons/*)

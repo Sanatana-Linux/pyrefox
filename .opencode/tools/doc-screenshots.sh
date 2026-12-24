@@ -148,8 +148,8 @@ return "ok";
 '''))
 time.sleep(2)
 
-tab('chrome://pyrefox/content/home/home.html')
-shot('01-home')
+tab('about:firefoxview')
+shot('01-firefoxview')
 
 # Dedicated feature shots: the second sidebar with the Google web panel, and a
 # close-up of the status bar with the toolbar buttons moved onto it.

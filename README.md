@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| ![Home / new tab](.documentation/screenshots/01-home.png) | ![Library](.documentation/screenshots/02-library.png) |
+| ![Logins](.documentation/screenshots/03-logins.png) | ![Library](.documentation/screenshots/02-library.png) |
 | ![App menu](.documentation/screenshots/05-app-menu.png) | ![Address bar dropdown](.documentation/screenshots/06-urlbar-dropdown.png) |
 | ![Settings](.documentation/screenshots/04-settings.png) | ![Shortcut cheatsheet](.documentation/screenshots/07-shortcut-cheatsheet.png) |
 | ![Split view](.documentation/screenshots/09-split-view.png) | ![Quick Tabs](.documentation/screenshots/12-quick-tabs.png) |
 | ![about:config multi-select](.documentation/screenshots/08-about-config-multiselect.png) | ![PDF tools](.documentation/screenshots/10-pdf-viewer.png) |
-| ![Customize mode](.documentation/screenshots/11-customize-mode.png) | ![Logins](.documentation/screenshots/03-logins.png) |
+| ![Customize mode](.documentation/screenshots/11-customize-mode.png) | |
 | ![Second sidebar with a Google web panel](.documentation/screenshots/13-second-sidebar.png) | ![Status bar with link preview and toolbar buttons](.documentation/screenshots/14-statusbar.png) |
 
 Pyrefox is a Linux-only fork of Firefox 161.0 with the [Pyrefox theme](https://github.com/Thomashighbaugh/firefox) compiled in. The theme's CSS, scripts and prefs ship inside the browser, so you don't need fx-autoconfig or a `userChrome.js` loader, and there is nothing to copy into a profile.
@@ -17,7 +17,7 @@ The screenshots come from an empty test profile, which is why the lists are most
 ## What you get
 
 - **A Solid Glass look.** Neutral grey panes with a rim, hairline and shadow. Firefox's violet Nova accent is replaced with grey everywhere, including Settings. See [Solid Glass design](.documentation/solid-glass-design.md).
-- **Three built-in pages** that replace the stock ones: [Home / new tab](.documentation/home.md), [Library](.documentation/library.md) and [Logins & passwords](.documentation/logins.md).
+- **Two built-in pages** that replace the stock ones: [Library](.documentation/library.md) and [Logins & passwords](.documentation/logins.md). New tabs and the homepage open Firefox View (`about:firefoxview`).
 - **Browser features** ported from the theme's user scripts. Each one has its own page:
 
 | Area | Features |

@@ -29,45 +29,49 @@ ChromeUtils.defineESModuleGetters(lazy, {
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
 });
 
-const HOME = "chrome://pyrefox/content/home/home.html";
-/** The theme's Home URL: a profile migrated from the theme still counts as ours. */
-const HOME_THEME = "chrome://userchrome/content/home/home.html";
+/** New tabs and the homepage open Firefox View. */
+const NEWTAB = "about:firefoxview";
+/** URLs of the removed custom Home page; a profile still holding one is migrated. */
+const OLD_HOME = [
+  "chrome://pyrefox/content/home/home.html",
+  "chrome://userchrome/content/home/home.html",
+];
 const LOGINS = "chrome://pyrefox/content/logins/logins.html";
-const HOME_PREF = "pyrefox.home.newtab.enabled";
+const NEWTAB_PREF = "pyrefox.newtab.firefoxview";
 const LOGINS_PREF = "pyrefox.logins.page.enabled";
-const DEBUG_PREF = "pyrefox.home.debug";
+const DEBUG_PREF = "pyrefox.debug.verbose";
 const HOMEPAGE_PREF = "browser.startup.homepage";
 const HOMEPAGE_DEFAULT = "about:home";
 const PRIVATE_HOME = "about:privatebrowsing";
 
 const debug = (...args: unknown[]) => {
-  if (Services.prefs.getBoolPref(DEBUG_PREF, false)) console.log("[pyrefox home]", ...args);
+  if (Services.prefs.getBoolPref(DEBUG_PREF, false)) console.log("[pyrefox newtab]", ...args);
 };
 
-/* ------------------------------------------------------------ home / new tab */
+/* ------------------------------------------------------------ new tab / home */
 
-const homeEnabled = () => Services.prefs.getBoolPref(HOME_PREF, true);
+const newtabEnabled = () => Services.prefs.getBoolPref(NEWTAB_PREF, true);
+const isOurs = (url: string) => url === NEWTAB || OLD_HOME.includes(url);
 
 /**
  * True while browser.startup.homepage carries no user decision of its own:
- * no user value, the built-in default, or a Home URL we set.
+ * no user value, the built-in default, or a URL we set.
  */
 function homepageIsOurs(): boolean {
   if (!Services.prefs.prefHasUserValue(HOMEPAGE_PREF)) return true;
   const value = Services.prefs.getStringPref(HOMEPAGE_PREF);
-  return value === HOMEPAGE_DEFAULT || value === HOME || value === HOME_THEME;
+  return value === HOMEPAGE_DEFAULT || isOurs(value);
 }
 
 function applyHomepage(): void {
   try {
-    if (homeEnabled()) {
-      if (homepageIsOurs() && Services.prefs.getStringPref(HOMEPAGE_PREF, "") !== HOME) {
-        Services.prefs.setStringPref(HOMEPAGE_PREF, HOME);
-        debug("homepage ->", HOME);
+    if (newtabEnabled()) {
+      if (homepageIsOurs() && Services.prefs.getStringPref(HOMEPAGE_PREF, "") !== NEWTAB) {
+        Services.prefs.setStringPref(HOMEPAGE_PREF, NEWTAB);
+        debug("homepage ->", NEWTAB);
       }
     } else if (Services.prefs.prefHasUserValue(HOMEPAGE_PREF)) {
-      const value = Services.prefs.getStringPref(HOMEPAGE_PREF);
-      if (value === HOME || value === HOME_THEME) {
+      if (isOurs(Services.prefs.getStringPref(HOMEPAGE_PREF))) {
         Services.prefs.clearUserPref(HOMEPAGE_PREF);
         debug("homepage restored to default");
       }
@@ -77,15 +81,15 @@ function applyHomepage(): void {
   }
 }
 
-function applyHome(): void {
+function applyNewTab(): void {
   try {
     const ant = lazy.AboutNewTab;
-    if (homeEnabled()) {
+    if (newtabEnabled()) {
       // init() first, so a later init() sees our override and keeps it.
       if (!ant.initialized) ant.init();
-      if (ant.newTabURL !== HOME) ant.newTabURL = HOME;
+      if (ant.newTabURL !== NEWTAB) ant.newTabURL = NEWTAB;
       debug("newTabURL ->", ant.newTabURL);
-    } else if (ant.newTabURL === HOME) {
+    } else if (isOurs(ant.newTabURL)) {
       ant.resetNewTabURL();
       debug("newTabURL reset");
     }
@@ -169,11 +173,11 @@ export const PyrefoxRedirects = {
     if (initialized) return;
     initialized = true;
 
-    applyHome();
-    Services.prefs.addObserver(HOME_PREF, applyHome);
-    // Re-assert if something else moves the new-tab URL away from Home.
+    applyNewTab();
+    Services.prefs.addObserver(NEWTAB_PREF, applyNewTab);
+    // Re-assert if something else moves the new-tab URL away from Firefox View.
     Services.obs.addObserver((_s, _t, data) => {
-      if (homeEnabled() && data !== HOME) applyHome();
+      if (newtabEnabled() && data !== NEWTAB) applyNewTab();
     }, "newtab-url-changed");
 
     try {
