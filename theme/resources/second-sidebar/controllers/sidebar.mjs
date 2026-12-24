@@ -174,7 +174,9 @@ export class SidebarController {
       !SidebarElements.sidebarBox.contains(target) &&
       !SidebarElements.sidebarSplitter.contains(target) &&
       !SidebarElements.webPanelPopupEdit.contains(target) &&
+      !SidebarElements.webPanelPopupEdit.backdrop.contains(target) &&
       !SidebarElements.sidebarMainPopupSettings.contains(target) &&
+      !SidebarElements.sidebarMainPopupSettings.backdrop.contains(target) &&
       !SidebarElements.sidebarMainMenuPopup.contains(target) &&
       !SidebarElements.webPanelMenuPopup.contains(target) &&
       !SidebarElements.sidebarCollapseButton.button.contains(target) &&
@@ -223,7 +225,7 @@ export class SidebarController {
     SidebarElements.afterSplitter.show();
     SidebarElements.sidebarToolbar.changePinButton(true);
     SidebarControllers.sidebarGeometry.loadAndSetPinnedGeometry();
-    document.removeEventListener("click", this.onClickOutsideWhileFloating);
+    document.removeEventListener("mousedown", this.onClickOutsideWhileFloating, true);
   }
 
   unpin() {
@@ -232,7 +234,11 @@ export class SidebarController {
     SidebarElements.afterSplitter.hide();
     SidebarElements.sidebarToolbar.changePinButton(false);
     SidebarControllers.sidebarGeometry.loadAndSetFloatingGeometry();
-    document.addEventListener("click", this.onClickOutsideWhileFloating);
+    // mousedown in the capture phase, not click: toolbar buttons open their
+    // popups on mousedown, which then swallows the click. The web panel's own
+    // sidebar button is excluded in isClickOutsideWhileFloating, so it still
+    // toggles hide/restore.
+    document.addEventListener("mousedown", this.onClickOutsideWhileFloating, true);
   }
 
   pinned() {
