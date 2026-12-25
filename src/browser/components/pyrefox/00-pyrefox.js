@@ -119,6 +119,18 @@ pref("privacy.globalprivacycontrol.enabled", true);
 pref("privacy.globalprivacycontrol.functionality.enabled", true);
 pref("privacy.popups.disable_from_plugins", 0);
 pref("privacy.resistFingerprinting", false);
+// Fingerprinting Protection (the ETP "Suspected fingerprinters" engine; local,
+// in Gecko, unrelated to Safe Browsing). Overrides add to Firefox's defaults,
+// which already include CanvasRandomization, EfficientCanvasRandomization,
+// NavigatorHWConcurrencyTiered, WebGLRendererConstant and WebGLVendorSanitize.
+// Target names: toolkit/components/resistfingerprinting/RFPTargets.inc (161).
+// Left out on purpose: JSDateTimeUTC, JSLocale, CSSPrefersColorScheme,
+// ReduceTimerPrecision (they change timezone, locale, dark mode and timers).
+pref("privacy.fingerprintingProtection", true);
+pref("privacy.fingerprintingProtection.pbmode", true);
+pref("privacy.fingerprintingProtection.overrides", "+CanvasRandomization,+EfficientCanvasRandomization,+CanvasExtractionFromThirdPartiesIsBlocked,+WebGLRandomization,+WebGLVendorSanitize,+WebGLRendererConstant,+WebGLRenderInfo,+AudioContext,+AudioSampleRate,+NavigatorHWConcurrencyTiered,+MediaDevices,+MediaCapabilities,+FontVisibilityLangPack,+JSMathFdlibm,+ScreenAvailToResolution,+MaxTouchPointsCollapse");
+// Sites that need exact canvas/WebGL output (design tools): randomization off.
+pref("privacy.fingerprintingProtection.granularOverrides", "[{\"firstPartyDomain\":\"figma.com\",\"overrides\":\"-CanvasRandomization,-EfficientCanvasRandomization,-CanvasExtractionFromThirdPartiesIsBlocked,-WebGLRandomization\"},{\"firstPartyDomain\":\"canva.com\",\"overrides\":\"-CanvasRandomization,-EfficientCanvasRandomization,-CanvasExtractionFromThirdPartiesIsBlocked,-WebGLRandomization\"},{\"firstPartyDomain\":\"photopea.com\",\"overrides\":\"-CanvasRandomization,-EfficientCanvasRandomization,-CanvasExtractionFromThirdPartiesIsBlocked,-WebGLRandomization\"}]");
 pref("sidebar.revamp", true);
 pref("sidebar.verticalTabs", true);
 pref("svg.context-properties.content.enabled", true);
