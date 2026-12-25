@@ -12,9 +12,8 @@
 // (/etc/nixos/modules/home-manager/programs/firefox.nix) no longer sets any;
 // add or change prefs here, not there.
 // Left out on purpose:
-// - general.config.filename / obscure_value / sandbox_enabled and
-//   security.allow_unsafe_dangerous_privileged_evil_eval: they exist only to
-//   run fx-autoconfig. Pyrefox builds the theme in, so no loader runs.
+// - general.config.filename / obscure_value / sandbox_enabled: they exist only
+//   to run fx-autoconfig. Pyrefox builds the theme in, so no loader runs.
 // - toolkit.legacyUserProfileCustomizations.stylesheets: the theme CSS ships
 //   in chrome://pyrefox/ and is registered at startup.
 // - browser.download.dir: a per-user path; folderList 1 uses ~/Downloads.
@@ -37,6 +36,7 @@ pref("pyrefox.shortcuts.hotkey", "Ctrl+Alt+K");
 pref("pyrefox.dropToSplit.enabled", true);
 
 // ---- From firefox.nix ----
+pref("security.allow_unsafe_dangerous_privileged_evil_eval", false);
 pref("accessibility.tabfocus_applies_to_xul", true);
 pref("app.normandy.enabled", false);
 pref("app.normandy.first_run", false);
