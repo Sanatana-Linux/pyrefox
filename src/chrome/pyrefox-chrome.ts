@@ -26,6 +26,8 @@ import { secondSidebar } from "./features/second-sidebar";
 import { splitViewSeparator } from "./features/split-view-separator";
 import { extensionIcons } from "./features/extension-icons";
 import { faviconUpgrader } from "./features/favicon-upgrader";
+import { commandPalette } from "./features/command-palette/command-palette";
+import { workspaces } from "./features/workspaces/workspaces";
 
 const FEATURES: Feature[] = [
   libraryRedirect,
@@ -50,6 +52,8 @@ const FEATURES: Feature[] = [
   splitViewSeparator,
   extensionIcons,
   faviconUpgrader,
+  commandPalette,
+  workspaces,
 ];
 
 window.addEventListener(
