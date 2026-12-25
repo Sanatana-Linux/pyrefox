@@ -9,8 +9,8 @@
 // A user's prefs.js / user.js still wins.
 //
 // This file is the single source of browser prefs. The home-manager module
-// (/etc/nixos/modules/home-manager/programs/firefox.nix) no longer sets any;
-// add or change prefs here, not there.
+// (/etc/nixos/modules/home-manager/programs/firefox.nix) sets only per-user
+// values that cannot be defaulted here (currently browser.download.dir).
 // Left out on purpose:
 // - general.config.filename / obscure_value / sandbox_enabled: they exist only
 //   to run fx-autoconfig. Pyrefox builds the theme in, so no loader runs.
