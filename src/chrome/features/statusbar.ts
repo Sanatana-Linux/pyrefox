@@ -25,6 +25,8 @@ const CSS = `
 }
 #addonbar {
   border-radius: 0;
+  -moz-appearance: none !important;
+  appearance: none !important;
   background-color: ${FILL} !important;
   background-image: var(--firefoxcss-sidebar-texture) !important;
   background-repeat: repeat !important;
