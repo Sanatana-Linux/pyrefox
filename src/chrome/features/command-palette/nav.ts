@@ -44,12 +44,12 @@ interface SearchSubmission {
 }
 interface SearchEngine {
   name?: string;
-  queryCharset?: string | null;
-  getSubmission(query: string, charset?: string | null): SearchSubmission | null;
+  getSubmission(query: string, responseType?: string | null): SearchSubmission | null;
 }
 interface SearchService {
   defaultEngine?: SearchEngine | null;
   defaultPrivateEngine?: SearchEngine | null;
+  visibleEngines?: SearchEngine[];
 }
 
 function isPrivate(win: Window): boolean {
@@ -80,15 +80,39 @@ export function searchEngineName(win: Window): string {
   return defaultEngine(win)?.name || "your search engine";
 }
 
-export function searchURL(win: Window, query: string): string {
-  const engine = defaultEngine(win);
+// Engine-specific submission URL. Returns null when the engine has no
+// submission for this query; the caller then skips that engine instead of
+// dead-ending on a hardcoded provider.
+export function searchURLFor(engine: SearchEngine, query: string): string | null {
   try {
-    const spec = engine?.getSubmission(query, engine.queryCharset ?? null)?.uri?.spec;
-    if (spec) return spec;
+    const spec = engine.getSubmission(query)?.uri?.spec;
+    return spec || null;
   } catch {
-    /* fall through to the generic form below */
+    return null;
   }
-  return `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+}
+
+// Visible engines, default first (private default in private windows). Used to
+// offer one search row per selectable engine.
+export function orderedEngines(win: Window): SearchEngine[] {
+  const service = (Services as unknown as { search?: SearchService }).search;
+  if (!service) return [];
+  const def = defaultEngine(win);
+  const out: SearchEngine[] = [];
+  const seen = new Set<SearchEngine>();
+  const add = (engine: SearchEngine | null | undefined) => {
+    if (!engine || typeof engine.getSubmission !== "function" || seen.has(engine)) return;
+    seen.add(engine);
+    out.push(engine);
+  };
+  add(def);
+  try {
+    const visible = service.visibleEngines;
+    if (Array.isArray(visible)) for (const engine of visible) add(engine);
+  } catch {
+    /* ignore */
+  }
+  return out;
 }
 
 function host(url: string): string {
@@ -204,11 +228,12 @@ export function displayURL(url: string): string {
 }
 
 // Always present for non-empty input, so Enter never dead-ends: a "Go to" row
-// for URL-like input (sorted first), otherwise a search through the default
-// engine (sorted last).
-export function navFallback(win: Window, raw: string, inPlace: boolean): PaletteItem | null {
+// for URL-like input (sorted first), otherwise one "Search <engine>" row per
+// visible search engine (default first), so the user can pick an engine with
+// the arrow keys instead of being locked to one.
+export function navFallback(win: Window, raw: string, inPlace: boolean): PaletteItem[] {
   const q = (raw || "").trim();
-  if (!q) return null;
+  if (!q) return [];
 
   const note = `${boundContainerNote(win)} \u00B7 Alt+Enter opens temp`;
   const go = (url: string): Pick<PaletteItem, "run" | "runInTemp"> => ({
@@ -219,26 +244,36 @@ export function navFallback(win: Window, raw: string, inPlace: boolean): Palette
   if (isLikelyURL(q)) {
     const url = normalizeURL(q);
     const dest = routedWorkspace(workspacesApi(win), url);
-    return {
-      title: `Go to ${url}`,
-      sub: `${url}${dest ? ` \u00B7 auto-routes to workspace ${dest}` : note}`,
-      hint: "Enter",
-      kind: "go",
-      section: "Go",
-      icon: KIND_ICONS.go,
-      ...go(url),
-    };
+    return [
+      {
+        title: `Go to ${url}`,
+        sub: `${url}${dest ? ` \u00B7 auto-routes to workspace ${dest}` : note}`,
+        hint: "Enter",
+        kind: "go",
+        section: "Go",
+        icon: KIND_ICONS.go,
+        ...go(url),
+      },
+    ];
   }
 
   const shown = q.length > 60 ? `${q.slice(0, 60)}\u2026` : q;
-  const url = searchURL(win, q);
-  return {
-    title: `Search ${searchEngineName(win)} for: \u201C${shown}\u201D`,
-    sub: `${url}${note}`,
-    hint: "Enter",
-    kind: "search",
-    section: "Search",
-    icon: KIND_ICONS.search,
-    ...go(url),
-  };
+  const def = defaultEngine(win);
+  const rows: PaletteItem[] = [];
+  const seen = new Set<string>();
+  for (const engine of orderedEngines(win)) {
+    const url = searchURLFor(engine, q);
+    if (!url || seen.has(url)) continue;
+    seen.add(url);
+    rows.push({
+      title: `Search ${engine.name || "search engine"} for: \u201C${shown}\u201D`,
+      sub: `${url}${note}`,
+      hint: engine === def ? "Default" : "",
+      kind: "search",
+      section: "Search",
+      icon: KIND_ICONS.search,
+      ...go(url),
+    });
+  }
+  return rows;
 }

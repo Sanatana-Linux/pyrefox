@@ -74,12 +74,14 @@ export function createPalette(win: Window, onKeyDown: (e: KeyboardEvent) => void
   // Last query committed with Enter; empty + ArrowUp brings it back.
   let lastCommittedQuery = "";
 
+  let notifyPlaces: (() => void) | null = null;
   const source: ItemSource = createItemSource({
     win,
     isPrivate: isPrivateWindow(win),
     prompt: (spec) => palette.startPrompt(spec),
     setQuery: (value) => palette.setQuery(value),
     isEditingCurrentTab: () => editCurrentTab,
+    onUpdate: () => notifyPlaces?.(),
   });
 
   const callbacks: PaletteCallbacks = {
@@ -313,5 +315,8 @@ export function createPalette(win: Window, onKeyDown: (e: KeyboardEvent) => void
     },
   };
 
+  notifyPlaces = () => {
+    if (palette.isOpen() && !prompt) palette.render();
+  };
   return palette;
 }

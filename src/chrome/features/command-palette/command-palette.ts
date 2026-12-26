@@ -1,6 +1,7 @@
 // Command palette: Ctrl+K opens a filterable overlay over commands, open tabs,
 // workspaces, bookmarks and history, with a URL/search fallback so Enter always
-// does something. Ctrl+L opens it as an omnibox on the current tab's URL.
+// does something. Ctrl+L focuses the URL bar (stock binding, untouched);
+// Ctrl+Alt+L opens the palette pre-filled with the current URL.
 //
 // Port of aph-browser/aph's branding/src/palette/ (MPL-2.0); see README.md for
 // what was kept, dropped and changed.
@@ -12,7 +13,7 @@
 import type { Feature } from "../../feature";
 import { createPalette, type Palette } from "./control";
 import { PALETTE_CSS } from "./css";
-import { handlePaletteKey, handleWindowKey } from "./keys";
+import { handlePaletteKey } from "./keys";
 
 const PREF = "pyrefox.commandPalette.enabled";
 
@@ -31,6 +32,44 @@ export function paletteApi(win: Window): PaletteApi | null {
   return (win as PaletteWindow).PyrefoxPalette ?? null;
 }
 
+// XUL key elements in #mainKeyset fire even while a remote content document
+// has focus, unlike capture-phase window keydown handlers.
+function installPaletteKeys(win: Window, palette: () => Palette): () => void {
+  const doc = win.document as Document & { createXULElement(tag: string): Element };
+  const keyset = doc.getElementById("mainKeyset") || doc.querySelector("keyset");
+  const keys: Element[] = [];
+
+  const makeKey = (id: string, key: string, modifiers: string, handler: () => void): Element | null => {
+    if (!keyset) return null;
+    const k = doc.createXULElement("key");
+    k.id = id;
+    k.setAttribute("key", key);
+    k.setAttribute("modifiers", modifiers);
+    k.addEventListener("command", handler);
+    keyset.appendChild(k);
+    keys.push(k);
+    return k;
+  };
+
+  makeKey("pyrefox-palette-toggle", "K", "accel", () => palette().toggle());
+  makeKey("pyrefox-palette-edit-url", "L", "accel,alt", () => palette().openEditURL());
+
+  // Stock Ctrl+K focuses the search field; disable it so our key wins.
+  const stock = doc.getElementById("key_search");
+  const hadDisabled = stock?.hasAttribute("disabled") ?? false;
+  const prevDisabled = stock?.getAttribute("disabled") ?? null;
+  stock?.setAttribute("disabled", "true");
+
+  return () => {
+    for (const k of keys) k.remove();
+    keys.length = 0;
+    if (stock && stock.isConnected) {
+      if (hadDisabled && prevDisabled !== null) stock.setAttribute("disabled", prevDisabled);
+      else stock.removeAttribute("disabled");
+    }
+  };
+}
+
 export const commandPalette: Feature = {
   name: "commandPalette",
   init(win) {
@@ -47,16 +86,7 @@ export const commandPalette: Feature = {
     style.textContent = PALETTE_CSS;
     (doc.body ?? doc.documentElement).appendChild(style);
 
-    // Capture phase: Ctrl+K and Ctrl+L are stock bindings (focus search, focus
-    // address bar), so they must be intercepted before the browser acts.
-    const onKeyDown = (e: KeyboardEvent) => {
-      // Don't build the palette for a key that will not open it.
-      if (!palette && !((e.ctrlKey || e.metaKey) && (e.code === "KeyK" || e.code === "KeyL"))) {
-        return;
-      }
-      handleWindowKey(ensure(), doc, e);
-    };
-    win.addEventListener("keydown", onKeyDown, true);
+    const removeKeys = installPaletteKeys(win, ensure);
 
     (win as PaletteWindow).PyrefoxPalette = {
       open: () => ensure().open(),
@@ -68,7 +98,7 @@ export const commandPalette: Feature = {
     win.addEventListener(
       "unload",
       () => {
-        win.removeEventListener("keydown", onKeyDown, true);
+        removeKeys();
         palette?.destroy();
         palette = null;
         style.remove();

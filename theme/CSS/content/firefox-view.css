@@ -1,16 +1,102 @@
 @namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
 @namespace html url("http://www.w3.org/1999/xhtml");
 
-@-moz-document url-prefix("about:firefoxview") {
-  .search-container {
+/* Firefox View is loaded as about:firefoxview in some builds and from the
+   chrome:// document directly in others, so both document prefixes are listed
+   everywhere below. */
+@-moz-document url-prefix("about:firefoxview"),
+  url-prefix("chrome://browser/content/firefoxview/")
+{
+  /* Same solid grey + noise canvas as every other about: page. Firefox View's
+     own sheet paints body with --fxview-background-color, which resolves to
+     the stock newtab background unless the token is pinned here. */
+  :root,
+  html|html {
+    --fxview-background-color: var(--firefoxcss-about-page-bg) !important;
+    --fxview-background-color-secondary: var(
+      --firefoxcss-about-page-item-bg
+    ) !important;
+    --fxview-text-primary-color: rgb(210, 210, 210) !important;
+    --fxview-primary-action-background: light-dark(#4a4a4a, #c8c8c8) !important;
+    --fxview-border: var(--glass-edge) !important;
+    --newtab-background-color: var(--firefoxcss-about-page-bg) !important;
+    --newtab-background-color-secondary: var(
+      --firefoxcss-about-page-item-bg
+    ) !important;
+    --newtab-text-primary-color: rgb(210, 210, 210) !important;
+    --newtab-primary-action-background: light-dark(#4a4a4a, #c8c8c8) !important;
+  }
+
+  html|html,
+  html|body {
+    background-color: var(--firefoxcss-about-page-bg) !important;
+    background-image: var(--firefoxcss-customize-menu-bg-image) !important;
+    background-repeat: repeat !important;
+    color: rgb(210, 210, 210) !important;
+  }
+
+  /* "View all" links, card footers and synced-tabs prompts read
+     --fxview-primary-action-background (stock bright blue). Keep them neutral,
+     matching the link color on every other in-content page. */
+  html|*.view-all-link,
+  html|*.card-container-footer,
+  html|*.view-syncedtabs a,
+  html|a:visited {
+    color: light-dark(#4a4a4a, #c8c8c8) !important;
+  }
+
+  /* Cards: card thickness, finished at the edge (same recipe as
+     internal-pages.css .card). card-container renders into its own shadow
+     root, where user sheets still apply. */
+  html|*.card-container {
+    background-color: var(--firefoxcss-about-page-item-bg) !important;
+    border: 1px solid var(--glass-edge) !important;
+    border-radius: var(--firefoxcss-border-radius) !important;
+    box-shadow:
+      inset 0 1px 0 var(--glass-rim),
+      0 1px 2px var(--glass-contact),
+      0 4px 12px var(--glass-lift) !important;
+  }
+
+  /* Icon-only sidebar rail, matching about:preferences and about:addons.
+     Firefox View ships the same <moz-page-nav> component; its icon-only layout
+     is gated on --page-nav-collapsed: collapsed (the shipped sheet only sets
+     it below 950px). Its own body grid sizes the rail from
+     --fxview-sidebar-width, so shrink that to the 60px about-page rail. */
+  :root,
+  html|html {
+    --fxview-sidebar-width: 60px !important;
+  }
+
+  html|body {
+    --page-nav-collapsed: collapsed;
+    display: grid !important;
+    grid-template-columns: var(--fxview-sidebar-width) minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+
+  html|moz-page-nav {
+    --page-nav-collapsed: collapsed;
+    --page-nav-margin-inline-start: 0px !important;
+    margin-inline-start: 0 !important;
+    padding-inline-end: 0 !important;
+    border-inline-end: 0 !important;
+    width: 100% !important;
+  }
+
+  html|moz-page-nav-button {
+    justify-content: center !important;
+  }
+
+  html|*.search-container {
     border: none !important;
   }
 
-  .search-container input {
+  html|*.search-container html|input {
     background-color: var(--firefoxcss-firefoxview-search-color) !important;
   }
 
-  div.sticky-container.bottom-fade {
+  html|div.sticky-container.bottom-fade {
     background: none !important;
     background-color: var(--firefoxcss-firefoxview-sticky-color) !important;
     backdrop-filter: blur(7px) !important;
@@ -19,7 +105,7 @@
   }
 
   @media (max-width: 52rem) {
-    div.sticky-container.bottom-fade {
+    html|div.sticky-container.bottom-fade {
       flex-direction: column !important;
     }
   }

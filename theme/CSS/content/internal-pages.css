@@ -14,11 +14,12 @@
 
 /* ---------- 1. Tokens: every internal page, wallpaper pages included ------- */
 @-moz-document url-prefix("about:"),
+  url-prefix("chrome://browser/content/firefoxview/"),
   url-prefix("chrome://global/content/"),
   url-prefix("chrome://pippki/content/"),
   url-prefix("chrome://mozapps/content/")
 {
-  *,
+  *|*,
   :root,
   html|html {
     /* Accent: neutral grey instead of blue / violet */
@@ -124,6 +125,8 @@
   url-prefix("about:preferences"),
   url-prefix("about:settings"),
   url-prefix("about:addons"),
+  url-prefix("about:firefoxview"),
+  url-prefix("chrome://browser/content/firefoxview/"),
   url-prefix("about:about"),
   url-prefix("about:buildconfig"),
   url-prefix("about:cache"),
@@ -157,7 +160,7 @@
   url-prefix("chrome://pippki/content/"),
   url-prefix("chrome://mozapps/content/")
 {
-  *,
+  *|*,
   :root,
   html|html {
     --background-color-canvas: var(--firefoxcss-about-page-bg) !important;
@@ -289,9 +292,9 @@
     outline-offset: 1px !important;
   }
 
-  a,
-  a:visited,
-  .text-link {
+  html|a,
+  html|a:visited,
+  html|*.text-link {
     color: light-dark(#4a4a4a, #c8c8c8) !important;
   }
 }

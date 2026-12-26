@@ -22,10 +22,13 @@ Original files consulted:
 Scope for the port (deliberately smaller than the original):
 
 - `Ctrl+K` / `Cmd+K` toggles a filterable overlay.
+- `Ctrl+L` keeps its stock behaviour (focus the URL bar); `Ctrl+Alt+L` opens
+  the palette pre-filled with the current URL.
 - Lists commands, open tabs and bookmarks; typed queries also search Places
   bookmarks and history, frecency-ordered, history hidden in private windows.
-- Navigation fallback: URL-like input offers "Go to …" via the default search
-  engine; `Alt+Enter` opens in a new tab.
+- Navigation fallback: URL-like input offers "Go to …"; other input offers one
+  "Search <engine>" row per visible search engine (default first), so the
+  engine can be chosen with the arrow keys; `Alt+Enter` opens in a new tab.
 - Up/Down + Enter to run, Esc to close.
 
 Omitted from the original: workspaces chip filtering, icon-pick mode, rename

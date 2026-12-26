@@ -24,6 +24,8 @@ export interface ItemContext {
   setQuery(value: string): void;
   // Ctrl+L mode: the fallback row navigates the current tab in place.
   isEditingCurrentTab(): boolean;
+  // Called when deferred Places results arrive, so the list can repaint.
+  onUpdate?: () => void;
 }
 
 // Zero-query home: a few recent tabs, the commands used most, and the
@@ -70,8 +72,48 @@ export function createItemSource(ctx: ItemContext): ItemSource {
       ...activeWorkspaceRows(ctx.win),
     ]);
 
-  const places = (query: string): PaletteItem[] =>
-    placesRows(ctx.win, query, ctx.isPrivate);
+  // Places queries hit SQLite synchronously, so they are deferred while typing:
+  // the first paint shows non-Places rows, and a short debounce fills in
+  // bookmarks/history once the query settles. Repeated queries are cached.
+  const PLACES_DEBOUNCE_MS = 120;
+  const PLACES_CACHE_MAX = 64;
+  const placesCache = new Map<string, PaletteItem[]>();
+  let placesTimer: number | null = null;
+
+  function rememberPlaces(key: string, rows: PaletteItem[]): void {
+    if (placesCache.size >= PLACES_CACHE_MAX) {
+      const first = placesCache.keys().next().value;
+      if (first !== undefined) placesCache.delete(first);
+    }
+    placesCache.set(key, rows);
+  }
+
+  function schedulePlaces(raw: string): void {
+    if (placesTimer !== null) ctx.win.clearTimeout(placesTimer);
+    placesTimer = ctx.win.setTimeout(() => {
+      placesTimer = null;
+      const rows = placesRows(ctx.win, raw, ctx.isPrivate);
+      rememberPlaces(raw, rows);
+      ctx.onUpdate?.();
+    }, PLACES_DEBOUNCE_MS);
+  }
+
+  const placesDeferred = (raw: string): PaletteItem[] => {
+    const cached = placesCache.get(raw);
+    if (cached) return cached;
+    schedulePlaces(raw);
+    return [];
+  };
+
+  const placesSync = (raw: string): PaletteItem[] => {
+    const cached = placesCache.get(raw);
+    if (cached) return cached;
+    const rows = placesRows(ctx.win, raw, ctx.isPrivate);
+    rememberPlaces(raw, rows);
+    return rows;
+  };
+
+  const places = (query: string): PaletteItem[] => placesDeferred(query);
 
   // mode === "all": commands, tabs and workspace rows scored together, then
   // Places, then a fallback row so Enter always does something.
@@ -95,11 +137,11 @@ export function createItemSource(ctx: ItemContext): ItemSource {
     }
 
     const fallback = navFallback(ctx.win, raw, ctx.isEditingCurrentTab());
-    if (fallback) {
+    if (fallback.length) {
       // A URL is an unambiguous destination, so it leads. A search leads only
       // when nothing else matched; otherwise it waits at the bottom.
-      if (isLikelyURL(raw) || (!strongMatch && !placesAdded)) out.unshift(fallback);
-      else out.push(fallback);
+      if (isLikelyURL(raw) || (!strongMatch && !placesAdded)) out.unshift(...fallback);
+      else out.push(...fallback);
     }
     return out;
   };
@@ -108,6 +150,11 @@ export function createItemSource(ctx: ItemContext): ItemSource {
     invalidate() {
       commands = null;
       tabs = null;
+      placesCache.clear();
+      if (placesTimer !== null) {
+        ctx.win.clearTimeout(placesTimer);
+        placesTimer = null;
+      }
     },
 
     rowsFor(filter: string): PaletteItem[] {
@@ -145,7 +192,7 @@ export function createItemSource(ctx: ItemContext): ItemSource {
         case "bookmarks":
         case "history": {
           const want = mode === "bookmarks" ? "Bookmarks" : "History";
-          return places(raw).filter((item) => item.section === want);
+          return placesSync(raw).filter((item) => item.section === want);
         }
         default:
           return unified(raw, q);

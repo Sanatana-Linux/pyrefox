@@ -19,7 +19,6 @@ export const PALETTE_CSS = `
   align-items: flex-start;
   padding-top: 12vh;
   background: rgba(0, 0, 0, 0.42);
-  backdrop-filter: blur(3px);
 }
 #pyrefox-palette-overlay[hidden] {
   display: none;

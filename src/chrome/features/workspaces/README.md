@@ -33,9 +33,9 @@ Original files consulted (35 files, ~14 000 lines):
 
 Scope for the port (deliberately smaller than the original):
 
-- Nine workspaces, ids `1`–`9`, each with a name and a Lucide icon.
+- Five workspaces, ids `1`–`5`, each with a name and a Lucide icon.
 - Tags persist via SessionStore (`aph.workspaces.tags`).
-- `Alt+1`..`Alt+9` switches workspace; `Alt+Shift+Right/Left` cycles.
+- `Alt+1`..`Alt+5` switches workspace; `Alt+Shift+Right/Left` cycles.
 - New tabs in a workspace land in that workspace's bound container.
 - Tab context menu: "Move Tab to Workspace" submenu.
 - The dock is **not** ported. Per the Pyrefox layout (collapsed vertical

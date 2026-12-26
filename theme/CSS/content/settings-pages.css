@@ -25,6 +25,7 @@
   url("about:plugins"),
   url("about:policies"),
   url("about:preferences"),
+  url("about:firefoxview"),
   url("about:privatebrowsing"),
   url("about:profiles"),
   url("about:protections"),
@@ -133,6 +134,8 @@
    6px radius, monochrome glass fill instead of the accent color. */
 @-moz-document url-prefix("about:preferences"),
   url-prefix("about:addons"),
+  url-prefix("about:firefoxview"),
+  url-prefix("chrome://browser/content/firefoxview/"),
   url-prefix("about:config"),
   url("about:support"),
   url("about:profiles"),
@@ -179,10 +182,12 @@
    so an unlayered normal rule from this sheet wins the cascade, while
    !important would hand the win back to the inner shadow rule. */
 @-moz-document url-prefix("about:preferences"),
-  url-prefix("about:addons")
+  url-prefix("about:addons"),
+  url-prefix("about:firefoxview"),
+  url-prefix("chrome://browser/content/firefoxview/")
 {
-  moz-page-nav-button,
-  #categories > moz-page-nav-button {
+  html|moz-page-nav-button,
+  #categories > html|moz-page-nav-button {
     --page-nav-button-border-radius: var(--firefoxcss-border-radius);
     --page-nav-button-border-radius-focused: var(--firefoxcss-border-radius);
     --page-nav-button-background-color-selected: var(--glass-state);
@@ -198,6 +203,8 @@
    !important to win. */
 @-moz-document url-prefix("about:preferences"),
   url-prefix("about:addons"),
+  url-prefix("about:firefoxview"),
+  url-prefix("chrome://browser/content/firefoxview/"),
   url-prefix("about:config"),
   url("about:support"),
   url("about:profiles"),

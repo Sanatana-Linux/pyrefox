@@ -11,39 +11,35 @@ const STYLE_ID = "pyrefox-workspace-pill-style";
 const PILL_ID = "pyrefox-workspace-pill";
 const PANEL_ID = "pyrefox-workspace-panel";
 
+const GROUP_ID = "pyrefox-workspace-group";
+
 const PILL_CSS = `
-  #${PILL_ID} {
-    appearance: none;
+  #${GROUP_ID} {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    width: calc(100% - 8px);
-    min-height: 28px;
-    margin: 4px;
-    padding: 4px 6px;
-    border: 1px solid var(--sidebar-border-color, color-mix(in srgb, currentColor 14%, transparent));
-    border-radius: var(--border-radius-medium, 8px);
-    background: var(--toolbarbutton-background, transparent);
-    color: inherit;
-    font: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.2;
-    cursor: pointer;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 0;
+    min-width: 0;
+    max-width: 100%;
   }
-  #${PILL_ID}:hover {
-    background: var(--toolbarbutton-hover-background, color-mix(in srgb, currentColor 10%, transparent));
+  #${PILL_ID} {
+    display: inline-block;
   }
-  #${PILL_ID}:hover:active,
-  #${PILL_ID}[aria-expanded="true"] {
-    background: var(--toolbarbutton-active-background, color-mix(in srgb, currentColor 16%, transparent));
-  }
-  #${PILL_ID}:focus-visible {
-    outline: 2px solid var(--in-content-focus-outline-color, AccentColor);
-    outline-offset: 1px;
+  /* Match the square icon buttons in the sidebar. The theme styles the glass
+     pane through .actions-list > moz-button::part(button); we only force the
+     square geometry so the digit label never widens the vertical tab bar. */
+  #${PILL_ID}::part(button) {
+    width: var(--button-size-icon, var(--tab-min-height, 36px)) !important;
+    height: var(--button-size-icon, var(--tab-min-height, 36px)) !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    color: var(--toolbarbutton-icon-fill, currentColor) !important;
   }
   #${PANEL_ID} {
     position: fixed;
@@ -114,12 +110,21 @@ interface SidebarMainHost extends HTMLElement {
   updateComplete?: Promise<unknown>;
 }
 
+interface MozButtonLike extends HTMLElement {
+  label?: string;
+  ariaLabel: string | null;
+  ariaHasPopup: string | null;
+  ariaExpanded: string | null;
+  updateComplete?: Promise<unknown>;
+}
+
 export function installWorkspacePill(win: Window, ctl: WorkspaceController): () => void {
   const doc = win.document;
   let destroyed = false;
   let host: SidebarMainHost | null = null;
   let root: ShadowRoot | null = null;
-  let pill: HTMLButtonElement | null = null;
+  let pill: MozButtonLike | null = null;
+  let group: HTMLDivElement | null = null;
   let panel: HTMLDivElement | null = null;
   let offChange: (() => void) | null = null;
   const timers: number[] = [];
@@ -127,16 +132,22 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
   const q = <T extends Element>(sel: string): T | null =>
     (root?.querySelector(sel) as T | null) ?? null;
 
+  const setExpanded = (open: boolean) => {
+    if (!pill) return;
+    pill.ariaExpanded = String(open);
+  };
+
   const hidePanel = () => {
     if (!panel) return;
     panel.hidden = true;
     panel.inert = true;
-    pill?.setAttribute("aria-expanded", "false");
+    setExpanded(false);
   };
 
   const positionPanel = () => {
     if (!pill || !panel || panel.hidden) return;
-    const r = pill.getBoundingClientRect();
+    const anchor = pill.shadowRoot?.querySelector<HTMLElement>('[part="button"]') ?? pill;
+    const r = anchor.getBoundingClientRect();
     panel.style.left = `${Math.round(r.right + 6)}px`;
     // Anchor above the button so it opens upward, clear of the More Tools button.
     const panelH = panel.getBoundingClientRect().height || 0;
@@ -148,9 +159,15 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
   const render = () => {
     if (!pill || !panel) return;
     const current = ctl.state.current;
-    pill.textContent = ctl.state.describe(current);
-    pill.title = `Workspace: ${ctl.state.describe(current)}`;
-    pill.setAttribute("aria-label", `Workspace: ${ctl.state.describe(current)}`);
+    const description = ctl.state.describe(current);
+    // A single digit keeps the pill square in the collapsed rail; the full
+    // name stays in the tooltip, accessible label and popup rows. Use the
+    // button's label property so Lit renders it as button text, and clear any
+    // slotted text to avoid a double label.
+    pill.label = String(current);
+    pill.textContent = "";
+    pill.title = `Workspace: ${description}`;
+    pill.ariaLabel = `Workspace: ${description}`;
 
     panel.replaceChildren();
     for (const id of WORKSPACE_IDS) {
@@ -194,7 +211,7 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
     render();
     panel.hidden = false;
     panel.inert = false;
-    pill?.setAttribute("aria-expanded", "true");
+    setExpanded(true);
     positionPanel();
     // Focus the current row for keyboard use.
     const current = ctl.state.current;
@@ -255,7 +272,8 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
 
     // Don't double-mount.
     if (root.querySelector(`#${PILL_ID}`)) {
-      pill = root.querySelector<HTMLButtonElement>(`#${PILL_ID}`);
+      pill = root.querySelector<MozButtonLike>(`#${PILL_ID}`);
+      group = root.querySelector<HTMLDivElement>(`#${GROUP_ID}`);
       panel = root.querySelector<HTMLDivElement>(`#${PANEL_ID}`);
       render();
       return;
@@ -264,16 +282,18 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
     const wrapper =
       q<HTMLElement>(".buttons-wrapper") ??
       q<HTMLElement>(".wrapper");
-    const moreTools =
-      q<HTMLElement>("button.more-tools-button") ??
-      q<HTMLElement>(".tools-and-extensions.overflow-button") ??
-      q<HTMLElement>(".tools-and-extensions:last-of-type");
+    const overflowGroup = q<HTMLElement>(".tools-and-extensions.overflow-button") ??
+      q<HTMLElement>(".actions-list:last-of-type");
 
-    pill = doc.createElementNS("http://www.w3.org/1999/xhtml", "button") as HTMLButtonElement;
+    group = doc.createElement("div");
+    group.id = GROUP_ID;
+    group.className = "actions-list";
+
+    pill = doc.createElementNS("http://www.w3.org/1999/xhtml", "moz-button") as MozButtonLike;
     pill.id = PILL_ID;
-    pill.type = "button";
-    pill.setAttribute("aria-haspopup", "menu");
-    pill.setAttribute("aria-expanded", "false");
+    pill.setAttribute("type", "icon");
+    pill.ariaHasPopup = "menu";
+    pill.ariaExpanded = "false";
     pill.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
@@ -298,13 +318,17 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
       }
     });
 
-    // Place the pill above the More Tools button when possible.
-    if (moreTools?.parentNode) {
-      moreTools.parentNode.insertBefore(pill, moreTools);
+    group.appendChild(pill);
+    // Place the pill group above the More Tools overflow group. Hanging the
+    // moz-button off an .actions-list wrapper gives it the same theme glass
+    // styling as every other launcher button, and avoiding the
+    // .tools-and-extensions class keeps sidebar-main-overflow from hiding it.
+    if (overflowGroup?.parentNode) {
+      overflowGroup.parentNode.insertBefore(group, overflowGroup);
     } else if (wrapper) {
-      wrapper.appendChild(pill);
+      wrapper.appendChild(group);
     } else {
-      root.appendChild(pill);
+      root.appendChild(group);
     }
     root.appendChild(panel);
 
@@ -330,6 +354,7 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
     win.removeEventListener("keydown", onDocKeyDown, true);
     win.removeEventListener("resize", positionPanel);
     panel?.remove();
+    group?.remove();
     pill?.remove();
     root?.querySelector(`style[data-${STYLE_ID}]`)?.remove();
   };

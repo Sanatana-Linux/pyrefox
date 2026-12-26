@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 
 ## Changes
 
+- **2026-12-25 22:50** [Command Palette / Workspaces / Firefox View] Fixed palette Ctrl+K/Ctrl+L handling (Ctrl+L now focuses URL bar; Ctrl+Alt+L edits URL), removed hardcoded search engine and added per-engine search rows, reduced palette lag, fixed workspace pill label, and corrected Firefox View background/link/icon-only sidebar theming.
 - **2026-12-25 00:30** [Command Palette / Workspaces] Ported aph-browser/aph's command palette and workspaces (MPL-2.0) as refactored TypeScript features. The palette (`Ctrl+K`, `Ctrl+L` for the current URL) searches commands, open tabs, bookmarks, history, workspace rows and a URL/search fallback; matching uses scored fuzzy search with frecency. Workspaces provide five named workspaces (Alt+1..5 switch, Alt+Shift+Left/Right cycle, Ctrl+Alt+digit send tab, Ctrl+Alt+T temp container, bound-container Ctrl+T), SessionStore tag persistence, per-workspace container bindings and domain routes, a tab context-menu "Move Tab to Workspace" submenu, and a sidebar-main shadow-root pill above More Tools that opens a themed workspace picker. No bottom dock; aph's archive/unload/split/rename/autohide features intentionally omitted.
 
 - **2026-12-03 21:30** [Chrome] Replaced Nova's violet selection highlight with a monochrome mix (CanvasText 38% over transparent) and clamped selection border-radius to `--firefoxcss-border-radius`; the smartbar / moz-multiline-editor selection variable is pointed at the same mix.
