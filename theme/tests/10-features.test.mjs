@@ -357,6 +357,14 @@ test("first toolbar button is centred on the vertical tab icon axis", () => {
   assert.match(vt, /#PanelUI-menu-button\s*\{[^}]*padding-inline-end/);
 });
 
+test("expanded vertical selected-tab background stays within tab gutters", () => {
+  const vt = fs.readFileSync(`${REPO}/CSS/chrome/vertical-tabs.css`, "utf8");
+  assert.match(
+    vt,
+    /#tabbrowser-tabs\[orient="vertical"\]\[expanded\][\s\S]*?\.tabbrowser-tab\[selected\][\s\S]*?\.tab-background\[selected\]\s*\{\s*inset-inline:\s*var\(--tab-margin-inline-inner\)\s*!important;/,
+  );
+});
+
 test("vertical tabs meet the top bar with squared viewport corners", () => {
   const files = [
     fs.readFileSync(`${REPO}/CSS/chrome/colors.css`, "utf8"),

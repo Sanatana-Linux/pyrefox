@@ -75,6 +75,16 @@
     margin-inline: auto !important;
   }
 
+  /* Keep the selected tab's painted surface inside the same side gutters as
+     the tab buttons when the vertical strip expands. The tab itself should
+     still use the full available width; only its background is inset. */
+  #tabbrowser-tabs[orient="vertical"][expanded]
+    .tabbrowser-tab[selected]
+    > .tab-stack
+    > .tab-background[selected] {
+    inset-inline: var(--tab-margin-inline-inner) !important;
+  }
+
   /* Vertical tabs hover: remove default border, use shadow to "pop out" instead */
   #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:hover > .tab-stack > .tab-background {
     border: none !important;
