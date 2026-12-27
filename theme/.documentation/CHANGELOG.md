@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 
 ## Changes
 
+- **2026-12-26 14:25** [Second Sidebar] Matched extension widget icon shapes and hover surfaces to the liquid-glass toolbar buttons.
 - **2026-12-26 14:10** [Workspaces] Restored the workspace number as slotted button text, matched its square launcher to the sidebar's liquid-glass shape, and moved the workspace picker out of the sidebar shadow stacking context so it displays above web content.
 - **2026-12-26 13:55** [Vertical Tabs] Inset the selected tab's painted background to the standard inline gutters when the vertical tab strip is expanded, preventing its highlight from bleeding to the widened sidebar edges without changing tab width.
 - **2026-12-25 22:50** [Command Palette / Workspaces / Firefox View] Fixed palette Ctrl+K/Ctrl+L handling (Ctrl+L now focuses URL bar; Ctrl+Alt+L edits URL), removed hardcoded search engine and added per-engine search rows, reduced palette lag, fixed workspace pill label, and corrected Firefox View background/link/icon-only sidebar theming.
