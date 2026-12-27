@@ -96,11 +96,8 @@ export class SidebarMainCollapser {
   onWindowFullscreen() {
     // Gecko-only Window.fullScreen.
     if ((window as unknown as { fullScreen: boolean }).fullScreen) {
-      // Show sidebar and then immediately hide with fullscreen animation
+      // Keep the second sidebar visible alongside the topbar and vertical tabs.
       this.uncollapse({ animate: false, delay: 0 });
-      setTimeout(() => {
-        this.collapse({ animate: false, fullScreenAnimate: true, delay: 0 });
-      }, 0);
     } else {
       if (controllers().sidebarController.autoHideSidebar) {
         // Show sidebar and then immediately hide with fullscreen animation
@@ -146,8 +143,8 @@ export class SidebarMainCollapser {
   handleEvent(event: MouseEvent): void {
     const window = this.window;
     if (
-      (!window.fullScreen &&
-        !controllers().sidebarController.autoHideSidebar) ||
+      window.fullScreen ||
+      !controllers().sidebarController.autoHideSidebar ||
       window.document.fullscreenElement
     ) {
       return;

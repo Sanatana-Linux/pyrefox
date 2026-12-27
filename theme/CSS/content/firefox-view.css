@@ -1,10 +1,9 @@
 @namespace url("http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul");
 @namespace html url("http://www.w3.org/1999/xhtml");
 
-/* Firefox View is loaded as about:firefoxview in some builds and from the
-   chrome:// document directly in others, so both document prefixes are listed
-   everywhere below. */
-@-moz-document url-prefix("about:firefoxview"),
+/* Pyrefox View uses its own about: URI; the chrome:// target remains the
+   internal document loaded by AboutRedirector. */
+@-moz-document url-prefix("about:pyrefoxview"),
   url-prefix("chrome://browser/content/firefoxview/")
 {
   /* Same solid grey + noise canvas as every other about: page. Firefox View's
@@ -33,6 +32,21 @@
     background-image: var(--firefoxcss-customize-menu-bg-image) !important;
     background-repeat: repeat !important;
     color: rgb(210, 210, 210) !important;
+  }
+
+  /* Firefox View's sticky header ships with an opaque black surface. Keep it
+     on the same canvas as the rest of this about page. */
+  html|header,
+  html|*.header,
+  html|*.main-header,
+  html|*.page-header,
+  html|*.sticky-header,
+  html|*.sticky-container:not(.bottom-fade) {
+    background-color: var(--firefoxcss-about-page-bg) !important;
+    background-image: var(--firefoxcss-customize-menu-bg-image) !important;
+    background-repeat: repeat !important;
+    border-color: var(--glass-edge) !important;
+    border-block-end: 1px solid var(--glass-edge) !important;
   }
 
   /* "View all" links, card footers and synced-tabs prompts read
@@ -80,7 +94,6 @@
     --page-nav-margin-inline-start: 0px !important;
     margin-inline-start: 0 !important;
     padding-inline-end: 0 !important;
-    border-inline-end: 0 !important;
     width: 100% !important;
   }
 

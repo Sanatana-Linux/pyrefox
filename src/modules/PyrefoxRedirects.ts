@@ -29,8 +29,8 @@ ChromeUtils.defineESModuleGetters(lazy, {
   PrivateBrowsingUtils: "resource://gre/modules/PrivateBrowsingUtils.sys.mjs",
 });
 
-/** New tabs and the homepage open Firefox View. */
-const NEWTAB = "about:firefoxview";
+/** New tabs and the homepage open Pyrefox View. */
+const NEWTAB = "about:pyrefoxview";
 /** URLs of the removed custom Home page; a profile still holding one is migrated. */
 const OLD_HOME = [
   "chrome://pyrefox/content/home/home.html",

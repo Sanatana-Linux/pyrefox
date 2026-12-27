@@ -33,6 +33,18 @@ const CSS = `
   background-size: auto !important;
   -moz-window-dragging: no-drag !important;
 }
+/* Keep the add-on bar's glass fill fixed when the top-level window loses
+   activation; platform inactive-window painting otherwise tints this toolbar. */
+:root:-moz-window-inactive #addonbar {
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-color: ${FILL} !important;
+  background-image: var(--firefoxcss-sidebar-texture) !important;
+  background-repeat: repeat !important;
+  background-size: auto !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
 #nav-bar,
 #TabsToolbar,
 #PersonalToolbar,
@@ -91,17 +103,11 @@ sidebar-main {
 #main-window[sizemode='fullscreen']:not([inDOMFullscreen='true']) #addonbar {
   visibility: visible !important;
   display: block !important;
-  height: 1px !important;
-  max-height: 1px !important;
-  background-color: ${FILL} !important;
-  background-image: none !important;
-}
-#main-window[sizemode='fullscreen']:not([inDOMFullscreen='true']) #addonbar:hover {
   min-height: 26px !important;
   height: 26px !important;
   max-height: 26px !important;
   background-color: ${FILL} !important;
-  background-image: none !important;
+  background-image: var(--firefoxcss-sidebar-texture) !important;
 }
 #addonbar toolbarbutton {
   background-color: transparent !important;

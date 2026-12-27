@@ -20,6 +20,7 @@
   }
   .list-section-heading {
     width: 100% !important;
+    grid-column: 1 / -1 !important;
   }
 
   addon-list,
@@ -39,6 +40,23 @@
     display: grid !important;
     grid-template-columns: repeat(auto-fit, minmax(480px, 3fr));
     gap: 1em;
+    border-block-start: 1px solid var(--glass-edge) !important;
+  }
+
+  /* Keep the page/search header and each section label on their own full-width
+     rows; only addon cards occupy the multi-column grid. */
+  #page-header,
+  .main-heading,
+  .main-search,
+  .sticky-container,
+  .sticky-header {
+    grid-column: 1 / -1 !important;
+    border-block-end: 1px solid var(--glass-edge) !important;
+  }
+
+  .main-heading,
+  .main-search {
+    display: block !important;
   }
 
   addon-card {
@@ -174,7 +192,6 @@
   moz-page-nav {
     margin-inline-start: 0 !important;
     padding-inline-end: 0 !important;
-    border-inline-end: 0 !important;
     width: 100% !important;
   }
 

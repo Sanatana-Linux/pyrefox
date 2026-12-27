@@ -125,7 +125,7 @@
   url-prefix("about:preferences"),
   url-prefix("about:settings"),
   url-prefix("about:addons"),
-  url-prefix("about:firefoxview"),
+  url-prefix("about:pyrefoxview"),
   url-prefix("chrome://browser/content/firefoxview/"),
   url-prefix("about:about"),
   url-prefix("about:buildconfig"),

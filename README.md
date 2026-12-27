@@ -17,7 +17,7 @@ The screenshots come from an empty test profile, which is why the lists are most
 ## What you get
 
 - **A Solid Glass look.** Neutral grey panes with a rim, hairline and shadow. Firefox's violet Nova accent is replaced with grey everywhere, including Settings. See [Solid Glass design](.documentation/solid-glass-design.md).
-- **Two built-in pages** that replace the stock ones: [Library](.documentation/library.md) and [Logins & passwords](.documentation/logins.md). New tabs and the homepage open Firefox View (`about:firefoxview`).
+- **Two built-in pages** that replace the stock ones: [Library](.documentation/library.md) and [Logins & passwords](.documentation/logins.md). New tabs and the homepage open Pyrefox View (`about:pyrefoxview`).
 - **Browser features** ported from the theme's user scripts. Each one has its own page:
 
 | Area | Features |

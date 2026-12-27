@@ -167,14 +167,14 @@ If you're using custom Firefox themes and the colors don't match:
 
 ## 🏠 Home / New Tab Page
 
-New tabs and the homepage open Firefox View (`about:firefoxview`): open tabs,
+New tabs and the homepage open Pyrefox View (`about:pyrefoxview`): open tabs,
 recently closed tabs, tabs from other devices and history.
 
 ### Custom Preferences
 
 | Preference Name | Type | Default | Description |
 |----------------|------|---------|-------------|
-| `userchrome.home.newtab.enabled` | boolean | true | Point `about:newtab` and the homepage at `about:firefoxview` (via `JS/homeRedirect.uc.js`). In the fork the pref is `pyrefox.newtab.firefoxview`. |
+| `userchrome.home.newtab.enabled` | boolean | true | Point `about:newtab` and the homepage at `about:pyrefoxview` (via `JS/homeRedirect.uc.js`). In the fork the pref is `pyrefox.newtab.firefoxview`. |
 | `userchrome.home.debug` | boolean | false | Log new-tab redirect decisions to the browser console |
 
 ---

@@ -21,7 +21,7 @@ Target key:
 | Feature | Theme source | Target | Status |
 |---|---|---|---|
 | Library (bookmarks, history, downloads, tab groups, bulk delete) | `resources/library/` | page | ported (preliminary check in the theme demo profile matched; redo against a Pyrefox build) |
-| Home / new tab | — | removed | replaced by `about:firefoxview` |
+| Home / new tab | — | removed | replaced by `about:pyrefoxview` |
 | Logins & passwords | `resources/logins/` | page | ported (logins.css already has a global `[hidden]` rule, so no CSS fix needed) |
 | fss | none (`resources/fss/` does not exist) | not a component: it was the scratch folder second-sidebar's runtime patchers wrote patched Firefox modules into. Replaced by `patches/0003`–`0005` | closed |
 
@@ -34,7 +34,7 @@ Target key:
 | autocompletePopupStyler.uc.js | chrome (`src/chrome/features/autocomplete-popup-styler.ts`) | ported |
 | dropToSplit.uc.js | chrome (`src/chrome/features/drop-to-split.ts`; runs in every window instead of @onlyonce; content drop listener removed on unload) | ported |
 | extendedStatusbar.uc.js | chrome (`src/chrome/features/statusbar.ts`; dead compact_buttons CSS dropped) | ported |
-| homeRedirect.uc.js | sys (`src/modules/PyrefoxRedirects.ts`: sets `AboutNewTab.newTabURL` to `about:firefoxview` once at startup, so there is no upstream patch to rebase) | ported |
+| homeRedirect.uc.js | sys (`src/modules/PyrefoxRedirects.ts`: sets `AboutNewTab.newTabURL` to `about:pyrefoxview`; `patches/0008` registers the Pyrefox about: URI) | ported |
 | libraryRedirect.uc.js | chrome (`src/chrome/features/library-redirect.ts`) | ported |
 | loginsRedirect.uc.js | sys (`PyrefoxRedirects.ts`: patches `LoginHelper.openPasswordManager` once per app) | ported |
 | minimizeMemory.uc.js | sys (`src/modules/PyrefoxMemory.ts`, once per app; the dead debug beep is dropped) | ported |

@@ -28,6 +28,16 @@ const home = fs.readFileSync(`${REPO}/JS/homeRedirect.uc.js`, "utf8");
 const anim = fs.readFileSync(`${REPO}/JS/uiAnimations.uc.js`, "utf8");
 const animCss = fs.readFileSync(`${REPO}/CSS/chrome/animations.css`, "utf8");
 const vars = fs.readFileSync(`${REPO}/CSS/common/variables.css`, "utf8");
+const firefoxViewCss = fs.readFileSync(`${REPO}/CSS/content/firefox-view.css`, "utf8");
+const addonsCss = fs.readFileSync(`${REPO}/CSS/content/about-addons.css`, "utf8");
+const settingsPagesCss = fs.readFileSync(`${REPO}/CSS/content/settings-pages.css`, "utf8");
+const pyrefoxRedirects = fs.readFileSync(`${REPO}/../src/modules/PyrefoxRedirects.ts`, "utf8");
+const aboutPyrefoxViewPatch = fs.readFileSync(`${REPO}/../patches/0008-about-pyrefoxview.patch`, "utf8");
+const statusbar = fs.readFileSync(`${REPO}/../src/chrome/features/statusbar.ts`, "utf8");
+const sidebarCollapser = fs.readFileSync(
+  `${REPO}/../src/chrome/second-sidebar/controllers/sidebar_main_collapser.ts`,
+  "utf8",
+);
 
 /* ------------------------- quick_tabs_search.uc.js ------------------------- */
 
@@ -108,9 +118,45 @@ test("homeRedirect points the homepage at the custom page without clobbering use
   );
 });
 
-test("homeRedirect targets Firefox View and the custom Home page is gone", () => {
-  assert.match(home, /const HOME = "about:firefoxview"/);
+test("homeRedirect targets Pyrefox View and the custom Home page is gone", () => {
+  assert.match(home, /const HOME = "about:pyrefoxview"/);
   assert.ok(!fs.existsSync(`${REPO}/resources/home`), "resources/home/ removed");
+});
+
+test("Pyrefox View has its own registered about: URI and is used for new tabs", () => {
+  assert.match(pyrefoxRedirects, /const NEWTAB = "about:pyrefoxview"/);
+  assert.match(aboutPyrefoxViewPatch, /\{"pyrefoxview", "chrome:\/\/browser\/content\/firefoxview\/firefoxview\.html"/);
+  assert.match(aboutPyrefoxViewPatch, /'pyrefoxview'/);
+});
+
+test("Firefox View header uses the about-page canvas and separator", () => {
+  assert.match(
+    firefoxViewCss,
+    /html\|header,[\s\S]*?background-color: var\(--firefoxcss-about-page-bg\) !important/,
+  );
+  assert.match(firefoxViewCss, /border-block-end: 1px solid var\(--glass-edge\) !important/);
+});
+
+test("Add-ons section labels span above the card grid", () => {
+  assert.match(addonsCss, /\.list-section-heading\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/s);
+  assert.match(addonsCss, /#page-header,[\s\S]*?grid-column:\s*1\s*\/\s*-1/s);
+  assert.match(addonsCss, /addon-list > section,[\s\S]*?display:\s*grid !important/);
+});
+
+test("about-page sidebar brand mark is 48px and navigation is centered", () => {
+  assert.match(settingsPagesCss, /about:pyrefoxview/);
+  assert.match(settingsPagesCss, /about-logo\.svg/);
+  assert.match(settingsPagesCss, /width:\s*48px/);
+  assert.match(settingsPagesCss, /height:\s*48px/);
+  assert.match(settingsPagesCss, /moz-page-nav-button,[\s\S]*?justify-content:\s*center !important/);
+  assert.match(settingsPagesCss, /border-inline-end:\s*1px solid var\(--glass-edge\)/);
+});
+
+test("statusbar remains stable on inactive windows and visible in fullscreen", () => {
+  assert.match(statusbar, /:root:-moz-window-inactive #addonbar/);
+  assert.match(statusbar, /#main-window\[sizemode='fullscreen'\][\s\S]*?height: 26px !important/);
+  assert.match(sidebarCollapser, /if \(\(window as unknown as \{ fullScreen: boolean \}\)\.fullScreen\) \{[\s\S]*?this\.uncollapse/);
+  assert.match(sidebarCollapser, /if \([\s\S]*?window\.fullScreen \|\|/);
 });
 
 /* --------------------------- uiAnimations.uc.js ---------------------------- */

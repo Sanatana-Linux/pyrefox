@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 
 ## Changes
 
+- **2026-12-26 22:49** [Pyrefox View / About Pages / Statusbar] Registered `about:pyrefoxview`, unified its header with the page canvas, kept Add-ons headings outside card rows, added branded 48px about-page rails and dividers, stabilized the statusbar when inactive, and kept the statusbar and second sidebar visible in fullscreen.
 - **2026-12-26 14:25** [Second Sidebar] Matched extension widget icon shapes and hover surfaces to the liquid-glass toolbar buttons.
 - **2026-12-26 14:10** [Workspaces] Restored the workspace number as slotted button text, matched its square launcher to the sidebar's liquid-glass shape, and moved the workspace picker out of the sidebar shadow stacking context so it displays above web content.
 - **2026-12-26 13:55** [Vertical Tabs] Inset the selected tab's painted background to the standard inline gutters when the vertical tab strip is expanded, preventing its highlight from bleeding to the widened sidebar edges without changing tab width.

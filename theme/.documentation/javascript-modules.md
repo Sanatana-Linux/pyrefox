@@ -311,7 +311,7 @@ reads are listed.
 | `dropToSplit.uc.js` | `userchrome.dropToSplit.enabled` | Drag a tab onto the left/right content edge to split it with the current tab (`gBrowser.addTabSplitView`); also adds "Split with current tab" to the tab menu. |
 | `quick_tabs.uc.js` | — | Floating Quick Tab containers with a taskbar, drag/resize and a tab context-menu entry; exposes `window.QuickTabs`. |
 | `quick_tabs_search.uc.js` | `userchrome.quicktabs.search.{enabled,key,modifiers,menu}` | Right-click selection → Quick Tab at the default engine's results; exposes `window.QuickTabsSearch`. |
-| `homeRedirect.uc.js` | `userchrome.home.newtab.enabled`, `.debug` | Points `about:newtab` and the homepage at `about:firefoxview`. |
+| `homeRedirect.uc.js` | `userchrome.home.newtab.enabled`, `.debug` | Points `about:newtab` and the homepage at `about:pyrefoxview`. |
 | `libraryRedirect.uc.js` | `userchrome.library.page.enabled` | Repoints every Library entry point (toolbar, app menu, Show All, Downloads) at the Library page. |
 | `loginsRedirect.uc.js` | `userchrome.logins.page.enabled` | Patches `LoginHelper.openPasswordManager`, so every Passwords entry point opens the Logins page. |
 | `allTabsMenuExpansionPack.uc.js` | — | Reverses the all-tabs order and marks pending/pinned/container rows (eval-free). |

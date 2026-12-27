@@ -21,7 +21,7 @@
 // browser.safebrowsing.downloads.remote.url is a string (the module wrote false).
 
 // ---- Theme prefs (theme .documentation/preferences.md) ----
-// New tabs and the homepage open about:firefoxview (PyrefoxRedirects).
+// New tabs and the homepage open about:pyrefoxview (PyrefoxRedirects).
 pref("pyrefox.newtab.firefoxview", true);
 pref("pyrefox.library.page.enabled", true);
 pref("pyrefox.logins.page.enabled", true);
