@@ -72,6 +72,72 @@
       0 4px 12px var(--glass-lift) !important;
   }
 
+  /* At 2K widths, make each linked tab its own card in a two-column grid.
+     Keep Firefox View's normal list layout at narrower widths. */
+  @media (min-width: 2000px) {
+    html|*.fxview-tab-list {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      align-items: start !important;
+      gap: 12px !important;
+    }
+
+    html|virtual-list {
+      display: contents !important;
+    }
+
+    html|fxview-tab-row {
+      display: grid !important;
+      grid-column: auto !important;
+      grid-template-columns: minmax(0, 1fr) min-content min-content !important;
+      align-items: center !important;
+      gap: 8px !important;
+      min-width: 0 !important;
+      padding: 8px !important;
+      background-color: var(--firefoxcss-about-page-item-bg) !important;
+      border: 1px solid var(--glass-edge) !important;
+      border-radius: var(--firefoxcss-border-radius) !important;
+      box-shadow:
+        inset 0 1px 0 var(--glass-rim),
+        0 1px 2px var(--glass-contact) !important;
+    }
+
+    html|fxview-tab-row .fxview-tab-row-main {
+      display: grid !important;
+      grid-column: 1 !important;
+      grid-template-columns: min-content minmax(0, 1fr) max-content !important;
+      grid-template-rows: auto auto auto !important;
+      gap: 4px 8px !important;
+      min-width: 0 !important;
+      padding: 0 !important;
+    }
+
+    html|fxview-tab-row .fxview-tab-row-favicon {
+      grid-column: 1 !important;
+      grid-row: 1 / 4 !important;
+    }
+
+    html|fxview-tab-row .fxview-tab-row-title {
+      grid-column: 2 / 4 !important;
+      grid-row: 1 !important;
+    }
+
+    html|fxview-tab-row .fxview-tab-row-url {
+      grid-column: 2 / 4 !important;
+      grid-row: 2 !important;
+    }
+
+    html|fxview-tab-row .fxview-tab-row-date {
+      grid-column: 2 !important;
+      grid-row: 3 !important;
+    }
+
+    html|fxview-tab-row .fxview-tab-row-time {
+      grid-column: 3 !important;
+      grid-row: 3 !important;
+    }
+  }
+
   /* Icon-only sidebar rail, matching about:preferences and about:addons.
      Firefox View ships the same <moz-page-nav> component; its icon-only layout
      is gated on --page-nav-collapsed: collapsed (the shipped sheet only sets

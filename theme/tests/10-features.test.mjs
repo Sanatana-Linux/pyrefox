@@ -137,6 +137,14 @@ test("Firefox View header uses the about-page canvas and separator", () => {
   assert.match(firefoxViewCss, /border-block-end: 1px solid var\(--glass-edge\) !important/);
 });
 
+test("Firefox View link rows become exactly two columns at 2K widths", () => {
+  assert.match(
+    firefoxViewCss,
+    /@media\s*\(min-width:\s*2000px\)\s*\{[\s\S]*?html\|\*\.fxview-tab-list\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/,
+  );
+  assert.match(firefoxViewCss, /html\|fxview-tab-row\s*\{[^}]*grid-column:\s*auto !important/);
+});
+
 test("Add-ons section labels span above the card grid", () => {
   assert.match(addonsCss, /\.list-section-heading\s*\{[^}]*grid-column:\s*1\s*\/\s*-1/s);
   assert.match(addonsCss, /#page-header,[\s\S]*?grid-column:\s*1\s*\/\s*-1/s);

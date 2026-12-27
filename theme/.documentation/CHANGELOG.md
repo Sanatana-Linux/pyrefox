@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file.
 
 ## Changes
 
+- **2026-12-27 09:35** [Pyrefox View] Arranged individual tab links as cards in a two-column grid at viewport widths of 2000px and above, retaining the single-column layout below that breakpoint.
 - **2026-12-26 22:49** [Pyrefox View / About Pages / Statusbar] Registered `about:pyrefoxview`, unified its header with the page canvas, kept Add-ons headings outside card rows, added branded 48px about-page rails and dividers, stabilized the statusbar when inactive, and kept the statusbar and second sidebar visible in fullscreen.
 - **2026-12-26 14:25** [Second Sidebar] Matched extension widget icon shapes and hover surfaces to the liquid-glass toolbar buttons.
 - **2026-12-26 14:10** [Workspaces] Restored the workspace number as slotted button text, matched its square launcher to the sidebar's liquid-glass shape, and moved the workspace picker out of the sidebar shadow stacking context so it displays above web content.
