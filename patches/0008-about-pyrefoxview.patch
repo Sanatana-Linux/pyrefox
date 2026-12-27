@@ -2,14 +2,9 @@ Register Firefox View under Pyrefox's about:pyrefoxview URL.
 
 --- a/browser/components/about/AboutRedirector.cpp
 +++ b/browser/components/about/AboutRedirector.cpp
-@@ -75,7 +75,7 @@
-          nsIAboutModule::URI_CAN_LOAD_IN_PRIVILEGEDABOUT_PROCESS |
-          nsIAboutModule::URI_SAFE_FOR_UNTRUSTED_CONTENT |
-          nsIAboutModule::IS_SECURE_CHROME_UI},
+@@ -70,2 +70,2 @@
 -    {"firefoxview", "chrome://browser/content/firefoxview/firefoxview.html",
 +    {"pyrefoxview", "chrome://browser/content/firefoxview/firefoxview.html",
-      nsIAboutModule::ALLOW_SCRIPT | nsIAboutModule::IS_SECURE_CHROME_UI |
-          nsIAboutModule::HIDE_FROM_ABOUTABOUT},
      {"policies", "chrome://browser/content/policies/aboutPolicies.html",
 --- a/browser/components/about/components.conf
 +++ b/browser/components/about/components.conf
