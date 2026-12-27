@@ -26,9 +26,8 @@ const PILL_CSS = `
   #${PILL_ID} {
     display: inline-block;
   }
-  /* Match the square icon buttons in the sidebar. The theme styles the glass
-     pane through .actions-list > moz-button::part(button); we only force the
-     square geometry so the digit label never widens the vertical tab bar. */
+  /* Match the square liquid-glass launcher buttons. This element is inside
+     sidebar-main's shadow root, so supply its button surface here directly. */
   #${PILL_ID}::part(button) {
     width: var(--button-size-icon, var(--tab-min-height, 36px)) !important;
     height: var(--button-size-icon, var(--tab-min-height, 36px)) !important;
@@ -40,10 +39,21 @@ const PILL_CSS = `
     font-weight: 600 !important;
     line-height: 1 !important;
     color: var(--toolbarbutton-icon-fill, currentColor) !important;
+    background-color: var(--glass-control, transparent) !important;
+    background-clip: padding-box !important;
+    border: 1px solid var(--glass-edge, transparent) !important;
+    border-radius: var(--firefoxcss-border-radius, 6px) !important;
+    box-shadow:
+      inset 0 1px 0 var(--glass-control-rim, transparent),
+      0 1px 2px var(--glass-contact, transparent) !important;
+  }
+  #${PILL_ID}:hover::part(button) {
+    background-color: var(--glass-state, color-mix(in srgb, currentColor 12%, transparent)) !important;
+    border-color: var(--glass-state-edge, var(--glass-edge, transparent)) !important;
   }
   #${PANEL_ID} {
     position: fixed;
-    z-index: 1000;
+    z-index: 2147483646;
     min-width: 180px;
     max-width: 260px;
     padding: 6px;
@@ -160,12 +170,10 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
     if (!pill || !panel) return;
     const current = ctl.state.current;
     const description = ctl.state.describe(current);
-    // A single digit keeps the pill square in the collapsed rail; the full
-    // name stays in the tooltip, accessible label and popup rows. Use the
-    // button's label property so Lit renders it as button text, and clear any
-    // slotted text to avoid a double label.
-    pill.label = String(current);
-    pill.textContent = "";
+    // A single slotted digit keeps the pill square in the collapsed rail; the
+    // full name stays in the tooltip, accessible label and popup rows.
+    pill.label = "";
+    pill.textContent = String(current);
     pill.title = `Workspace: ${description}`;
     pill.ariaLabel = `Workspace: ${description}`;
 
@@ -228,14 +236,9 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
   const onDocMouseDown = (e: MouseEvent) => {
     if (!panel || panel.hidden) return;
     const t = e.target as Node | null;
-    if (t && (panel.contains(t) || pill?.contains(t))) return;
-    // A click inside the shadow root but outside our nodes.
-    if (t && root?.contains(t)) {
-      hidePanel();
-    } else if (!root?.contains(t)) {
-      // Click in the main document (e.g. content area) also closes it.
-      hidePanel();
-    }
+    const path = e.composedPath();
+    if ((t && panel.contains(t)) || path.includes(panel) || (pill && path.includes(pill))) return;
+    hidePanel();
   };
 
   const onDocKeyDown = (e: KeyboardEvent) => {
@@ -269,12 +272,23 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
       style.textContent = PILL_CSS;
       root.appendChild(style);
     }
+    // The panel must escape sidebar-main's shadow/stacking context; otherwise
+    // the content browser can paint over it. A document-level copy styles the
+    // popup and reaches the pill through ::part(button).
+    const panelStyleId = `${STYLE_ID}-document`;
+    let panelStyle = doc.querySelector<HTMLStyleElement>(`style[data-${panelStyleId}]`);
+    if (!panelStyle) {
+      panelStyle = doc.createElement("style");
+      panelStyle.setAttribute(`data-${panelStyleId}`, "");
+      panelStyle.textContent = PILL_CSS;
+      doc.documentElement.appendChild(panelStyle);
+    }
 
     // Don't double-mount.
     if (root.querySelector(`#${PILL_ID}`)) {
       pill = root.querySelector<MozButtonLike>(`#${PILL_ID}`);
       group = root.querySelector<HTMLDivElement>(`#${GROUP_ID}`);
-      panel = root.querySelector<HTMLDivElement>(`#${PANEL_ID}`);
+      panel = doc.querySelector<HTMLDivElement>(`#${PANEL_ID}`);
       render();
       return;
     }
@@ -308,7 +322,7 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
     panel.addEventListener("keydown", (e) => {
       // Simple roving focus.
       const rows = Array.from(panel!.querySelectorAll<HTMLElement>(".pyrefox-ws-row"));
-      const idx = rows.indexOf(root!.activeElement as HTMLElement);
+      const idx = rows.indexOf(doc.activeElement as HTMLElement);
       if (e.key === "ArrowDown") {
         e.preventDefault();
         rows[(idx + 1) % rows.length]?.focus();
@@ -330,7 +344,7 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
     } else {
       root.appendChild(group);
     }
-    root.appendChild(panel);
+    doc.documentElement.appendChild(panel);
 
     // Outside-click handler. Use capture on the window and also listen inside
     // the shadow root (events from shadow don't always look the same at doc).
@@ -357,5 +371,6 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
     group?.remove();
     pill?.remove();
     root?.querySelector(`style[data-${STYLE_ID}]`)?.remove();
+    doc.querySelector(`style[data-${STYLE_ID}-document]`)?.remove();
   };
 }
