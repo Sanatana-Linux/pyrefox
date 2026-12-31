@@ -182,7 +182,9 @@
    so an unlayered normal rule from this sheet wins the cascade, while
    !important would hand the win back to the inner shadow rule. */
 @-moz-document url-prefix("about:preferences"),
-  url-prefix("about:addons")
+  url-prefix("about:addons"),
+  url-prefix("about:pyrefoxview"),
+  url-prefix("chrome://browser/content/firefoxview/")
 {
   html|moz-page-nav-button,
   #categories > html|moz-page-nav-button {
@@ -195,8 +197,9 @@
   }
 }
 
-/* The in-content page rails share one Pyrefox mark, centered above the nav,
-   and a subtle divider separating navigation from page content. */
+/* Preferences and Add-ons use one Pyrefox mark above their navigation rail,
+   plus a subtle divider separating navigation from page content. Firefox View
+   uses moz-page-nav's own logo, sized in firefox-view.css. */
 @-moz-document url-prefix("about:preferences"),
   url-prefix("about:addons"),
   url-prefix("about:pyrefoxview"),
@@ -229,25 +232,6 @@
   html|moz-page-nav-button,
   #categories > html|moz-page-nav-button {
     justify-content: center !important;
-  }
-}
-
-@-moz-document url-prefix("about:pyrefoxview"),
-  url-prefix("chrome://browser/content/firefoxview/")
-{
-  html|moz-page-nav {
-    align-items: center !important;
-    border-inline-end: 1px solid var(--glass-edge) !important;
-  }
-
-  html|moz-page-nav::before {
-    content: "";
-    display: block;
-    flex: 0 0 48px;
-    width: 48px;
-    height: 48px;
-    margin: 12px auto 8px;
-    background: url("chrome://branding/content/about-logo.svg") center / contain no-repeat;
   }
 }
 

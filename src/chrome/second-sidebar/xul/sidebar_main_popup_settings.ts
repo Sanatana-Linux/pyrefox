@@ -120,6 +120,7 @@ export class SidebarMainPopupSettings extends PopupPanel {
       classList: ["sb2-popup-with-header"],
     });
     this.setRole("group")
+      .setAttribute("noautohide", "true")
       .setAttribute("consumeoutsideclicks", "false")
       .setAttribute("level", "parent");
 

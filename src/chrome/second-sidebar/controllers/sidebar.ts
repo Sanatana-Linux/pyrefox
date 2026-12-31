@@ -18,6 +18,43 @@ import type { Controllers, Elements } from "./types";
 const controllers = () => SidebarControllers as unknown as Controllers;
 const elements = () => SidebarElements as unknown as Elements;
 
+const CONTENT_OUTSIDE_MESSAGE = "Pyrefox:SecondSidebarOutsideMouseDown";
+const CONTENT_OUTSIDE_FRAME_SCRIPT = `(() => {
+  if (content.__pyrefoxSecondSidebarOutsideListener) return;
+  content.__pyrefoxSecondSidebarOutsideListener = true;
+  content.addEventListener("mousedown", event => {
+    if (event.button === 0) {
+      sendAsyncMessage("${CONTENT_OUTSIDE_MESSAGE}", { button: event.button });
+    }
+  }, true);
+})();`;
+
+interface ContentMessage {
+  data?: { button?: number };
+}
+
+interface ContentMessageManager {
+  addMessageListener(
+    name: string,
+    listener: (message: ContentMessage) => void,
+  ): void;
+  removeMessageListener(
+    name: string,
+    listener: (message: ContentMessage) => void,
+  ): void;
+  loadFrameScript(url: string, allowDelayedLoad: boolean): void;
+}
+
+interface ContentBrowserElement extends HTMLElement {
+  messageManager?: ContentMessageManager;
+}
+
+interface MainTabBrowser {
+  browsers: ContentBrowserElement[];
+  tabContainer: EventTarget;
+  getBrowserForTab(tab: HTMLElement): ContentBrowserElement;
+}
+
 // Shape of SidebarSettings (its fields are not declared yet).
 interface SidebarSettingsT {
   position: string;
@@ -48,6 +85,28 @@ const Settings = SidebarSettings as unknown as new (
 
 export class SidebarController {
   onClickOutsideWhileFloating!: (event: MouseEvent) => void;
+  #contentMessageManagers = new Set<ContentMessageManager>();
+  #mainTabBrowser: MainTabBrowser | null = null;
+  #contentOutsideMessageListener = (message: ContentMessage) => {
+    if (
+      message.data?.button !== 0 ||
+      this.pinned() ||
+      this.closed()
+    ) {
+      return;
+    }
+    const active = controllers().webPanelsController.getActive();
+    if (active && !active.getAlwaysOnTop()) {
+      this.close();
+    }
+  };
+  #onMainTabOpen = (event: Event) => {
+    if (this.pinned() || this.closed() || !this.#mainTabBrowser) return;
+    const tab = event.target;
+    if (tab instanceof HTMLElement) {
+      this.#watchContentBrowser(this.#mainTabBrowser.getBrowserForTab(tab));
+    }
+  };
   containerBorder: string;
   autoHideSidebar: boolean;
   lastWebPanelShortcut: string;
@@ -214,6 +273,55 @@ export class SidebarController {
     ) as boolean;
   }
 
+  #watchContentBrowser(browser: ContentBrowserElement): void {
+    const manager = browser.messageManager;
+    if (!manager || this.#contentMessageManagers.has(manager)) return;
+
+    manager.addMessageListener(
+      CONTENT_OUTSIDE_MESSAGE,
+      this.#contentOutsideMessageListener,
+    );
+    try {
+      manager.loadFrameScript(
+        `data:application/javascript;charset=utf-8,${encodeURIComponent(CONTENT_OUTSIDE_FRAME_SCRIPT)}`,
+        true,
+      );
+      this.#contentMessageManagers.add(manager);
+    } catch {
+      manager.removeMessageListener(
+        CONTENT_OUTSIDE_MESSAGE,
+        this.#contentOutsideMessageListener,
+      );
+    }
+  }
+
+  #watchMainTabContent(): void {
+    const mainWindow = window as Window & { gBrowser?: MainTabBrowser };
+    const mainTabBrowser = mainWindow.gBrowser;
+    if (!mainTabBrowser) return;
+
+    this.#mainTabBrowser = mainTabBrowser;
+    for (const browser of mainTabBrowser.browsers) {
+      this.#watchContentBrowser(browser);
+    }
+    mainTabBrowser.tabContainer.addEventListener("TabOpen", this.#onMainTabOpen);
+  }
+
+  #unwatchMainTabContent(): void {
+    this.#mainTabBrowser?.tabContainer.removeEventListener(
+      "TabOpen",
+      this.#onMainTabOpen,
+    );
+    this.#mainTabBrowser = null;
+    for (const manager of this.#contentMessageManagers) {
+      manager.removeMessageListener(
+        CONTENT_OUTSIDE_MESSAGE,
+        this.#contentOutsideMessageListener,
+      );
+    }
+    this.#contentMessageManagers.clear();
+  }
+
   open(): void {
     controllers().sidebarToolbarCollapser.clearTimers();
 
@@ -228,6 +336,7 @@ export class SidebarController {
 
   close(): void {
     controllers().sidebarToolbarCollapser.clearTimers();
+    this.#unwatchMainTabContent();
     elements().sidebarBox.hide();
     elements().sidebarSplitter.hide();
     elements().afterSplitter.hide();
@@ -246,6 +355,7 @@ export class SidebarController {
     elements().sidebarToolbar.changePinButton(true);
     controllers().sidebarGeometry.loadAndSetPinnedGeometry();
     document.removeEventListener("mousedown", this.onClickOutsideWhileFloating, true);
+    this.#unwatchMainTabContent();
   }
 
   unpin(): void {
@@ -260,6 +370,7 @@ export class SidebarController {
     // then swallows the click. The web panel's own sidebar button is excluded
     // in isClickOutsideWhileFloating, so it still toggles hide/restore.
     document.addEventListener("mousedown", this.onClickOutsideWhileFloating, true);
+    this.#watchMainTabContent();
   }
 
   pinned(): boolean {

@@ -156,6 +156,9 @@
   }
 
   html|moz-page-nav {
+    /* Size the component's own Pyrefox/Firefox mark; adding another pseudo-
+       element here duplicated the logo directly above the navigation items. */
+    --page-nav-heading-logo-size: 72px !important;
     --page-nav-collapsed: collapsed;
     --page-nav-margin-inline-start: 0px !important;
     margin-inline-start: 0 !important;
@@ -176,9 +179,10 @@
   }
 
   html|div.sticky-container.bottom-fade {
-    background: none !important;
-    background-color: var(--firefoxcss-firefoxview-sticky-color) !important;
-    backdrop-filter: blur(7px) !important;
+    background-color: var(--firefoxcss-about-page-bg) !important;
+    background-image: var(--firefoxcss-customize-menu-bg-image) !important;
+    background-repeat: repeat !important;
+    backdrop-filter: none !important;
     flex-direction: row !important;
     padding-block: 30px 20px !important;
   }

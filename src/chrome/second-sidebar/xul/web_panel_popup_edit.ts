@@ -151,6 +151,7 @@ export class WebPanelPopupEdit extends PopupPanel {
     });
     this.setRole("group")
       .setAttribute("no-open-on-anchor", "true")
+      .setAttribute("noautohide", "true")
       .setAttribute("consumeoutsideclicks", "false")
       .setAttribute("level", "parent");
 

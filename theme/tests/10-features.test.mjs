@@ -135,6 +135,10 @@ test("Firefox View header uses the about-page canvas and separator", () => {
     /html\|header,[\s\S]*?background-color: var\(--firefoxcss-about-page-bg\) !important/,
   );
   assert.match(firefoxViewCss, /border-block-end: 1px solid var\(--glass-edge\) !important/);
+  assert.match(
+    firefoxViewCss,
+    /html\|div\.sticky-container\.bottom-fade\s*\{[^}]*background-color:\s*var\(--firefoxcss-about-page-bg\) !important;[^}]*background-image:\s*var\(--firefoxcss-customize-menu-bg-image\) !important;[^}]*background-repeat:\s*repeat !important/,
+  );
 });
 
 test("Firefox View link rows become exactly two columns at 2K widths", () => {
@@ -151,11 +155,14 @@ test("Add-ons section labels span above the card grid", () => {
   assert.match(addonsCss, /addon-list > section,[\s\S]*?display:\s*grid !important/);
 });
 
-test("about-page sidebar brand mark is 48px and navigation is centered", () => {
+test("Firefox View navigation matches about-page buttons and uses one 72px logo", () => {
   assert.match(settingsPagesCss, /about:pyrefoxview/);
-  assert.match(settingsPagesCss, /about-logo\.svg/);
-  assert.match(settingsPagesCss, /width:\s*48px/);
-  assert.match(settingsPagesCss, /height:\s*48px/);
+  assert.match(
+    settingsPagesCss,
+    /about:preferences[\s\S]*?about:addons[\s\S]*?about:pyrefoxview[\s\S]*?page-nav-button-border-radius:\s*var\(--firefoxcss-border-radius\)/,
+  );
+  assert.match(firefoxViewCss, /--page-nav-heading-logo-size:\s*72px !important/);
+  assert.doesNotMatch(settingsPagesCss, /moz-page-nav::before/);
   assert.match(settingsPagesCss, /moz-page-nav-button,[\s\S]*?justify-content:\s*center !important/);
   assert.match(settingsPagesCss, /border-inline-end:\s*1px solid var\(--glass-edge\)/);
 });
@@ -413,15 +420,17 @@ test("workspace button exposes its number as a visible moz-button label", () => 
   assert.doesNotMatch(pill, /pill\.textContent = String\(current\)/);
 });
 
-test("second-sidebar popup dialogs allow outside-click dismissal", () => {
-  for (const path of [
-    `${REPO}/../src/chrome/second-sidebar/xul/sidebar_main_popup_settings.ts`,
-    `${REPO}/../src/chrome/second-sidebar/xul/web_panel_popup_edit.ts`,
-  ]) {
-    const source = fs.readFileSync(path, "utf8");
-    assert.doesNotMatch(source, /\.setAttribute\("noautohide",\s*"true"\)/);
-    assert.match(source, /\.setAttribute\("consumeoutsideclicks",\s*"false"\)/);
-  }
+test("floating web panel listens for outside presses from remote tab content", () => {
+  const sidebar = fs.readFileSync(
+    `${REPO}/../src/chrome/second-sidebar/controllers/sidebar.ts`,
+    "utf8",
+  );
+  assert.match(sidebar, /content\.addEventListener\("mousedown"/);
+  assert.match(sidebar, /sendAsyncMessage\("\$\{CONTENT_OUTSIDE_MESSAGE\}"/);
+  assert.match(sidebar, /manager\.loadFrameScript\(/);
+  assert.match(sidebar, /#watchMainTabContent\(\)/);
+  assert.match(sidebar, /mainTabBrowser\.tabContainer\.addEventListener\("TabOpen"/);
+  assert.match(sidebar, /!active\.getAlwaysOnTop\(\)/);
 });
 
 test("second-sidebar web-panel buttons receive rounded glass states", () => {
