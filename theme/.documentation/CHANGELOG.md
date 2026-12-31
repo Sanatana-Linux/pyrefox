@@ -10,7 +10,7 @@ All notable changes to this project will be documented in this file.
 
 ## Changes
 
-- **2026-12-30 18:23** [Workspaces / Second Sidebar / Pyrefox View] Made the workspace number visible, applied rounded glass states to second-sidebar panel buttons, routed remote-tab outside presses to floating-panel dismissal, matched Firefox View navigation button corners to the in-content theme, enlarged its single sidebar logo to 72px, and matched the sticky header background to the page canvas.
+- **2026-12-30 18:23** [Workspaces / Second Sidebar / Pyrefox View] Made the workspace number visible, applied rounded glass states to second-sidebar panel buttons, routed remote-tab outside presses to floating-panel dismissal, matched Firefox View navigation buttons and sticky-header background to the in-content theme, enlarged its single sidebar logo to 72px, and redirected View all/history links to `about:pyrefoxview`.
 - **2026-12-27 09:35** [Pyrefox View] Arranged individual tab links as cards in a two-column grid at viewport widths of 2000px and above, retaining the single-column layout below that breakpoint.
 - **2026-12-26 22:49** [Pyrefox View / About Pages / Statusbar] Registered `about:pyrefoxview`, unified its header with the page canvas, kept Add-ons headings outside card rows, added branded 48px about-page rails and dividers, stabilized the statusbar when inactive, and kept the statusbar and second sidebar visible in fullscreen.
 - **2026-12-26 14:25** [Second Sidebar] Matched extension widget icon shapes and hover surfaces to the liquid-glass toolbar buttons.

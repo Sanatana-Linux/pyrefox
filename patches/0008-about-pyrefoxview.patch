@@ -17,3 +17,34 @@ Register Firefox View under Pyrefox's about:pyrefoxview URL.
      'messagepreview',
      'policies',
      'preferences',
+--- a/browser/components/firefoxview/card-container.mjs
++++ b/browser/components/firefoxview/card-container.mjs
+@@ -151,7 +151,7 @@ class CardContainer extends MozLitElement {
+               <slot name="secondary-header"></slot>
+             </span>
+             <a
+-              href="about:firefoxview#${this.shortPageName}"
++              href="about:pyrefoxview#${this.shortPageName}"
+               @click=${this.viewAllClicked}
+               class="view-all-link"
+               data-l10n-id="firefoxview-view-all-link"
+@@ -187,7 +187,7 @@ class CardContainer extends MozLitElement {
+               <slot name="header"></slot>
+             </summary>
+             <a
+-              href="about:firefoxview#${this.shortPageName}"
++              href="about:pyrefoxview#${this.shortPageName}"
+               @click=${this.viewAllClicked}
+               class="view-all-link"
+               data-l10n-id="firefoxview-view-all-link"
+--- a/browser/components/firefoxview/recentlyclosed.mjs
++++ b/browser/components/firefoxview/recentlyclosed.mjs
+@@ -306,7 +306,7 @@ export class RecentlyClosed extends MozLitElement {
+         "firefoxview-recentlyclosed-empty-description-two",
+       ];
+       descriptionLink = {
+-        url: "about:firefoxview#history",
++        url: "about:pyrefoxview#history",
+         name: "history-url",
+         sameTarget: "true",
+       };

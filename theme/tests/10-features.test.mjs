@@ -127,6 +127,12 @@ test("Pyrefox View has its own registered about: URI and is used for new tabs", 
   assert.match(pyrefoxRedirects, /const NEWTAB = "about:pyrefoxview"/);
   assert.match(aboutPyrefoxViewPatch, /\{"pyrefoxview", "chrome:\/\/browser\/content\/firefoxview\/firefoxview\.html"/);
   assert.match(aboutPyrefoxViewPatch, /'pyrefoxview'/);
+  assert.equal(
+    (aboutPyrefoxViewPatch.match(/\+              href="about:pyrefoxview#\$\{this\.shortPageName\}"/g) ?? []).length,
+    2,
+    "both View all links must stay on Pyrefox View",
+  );
+  assert.match(aboutPyrefoxViewPatch, /\+        url: "about:pyrefoxview#history"/);
 });
 
 test("Firefox View header uses the about-page canvas and separator", () => {
