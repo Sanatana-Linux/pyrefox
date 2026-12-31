@@ -173,6 +173,13 @@ test("Firefox View navigation matches about-page buttons and uses one 72px logo"
   assert.match(settingsPagesCss, /border-inline-end:\s*1px solid var\(--glass-edge\)/);
 });
 
+test("Preferences categories use the same compact rounded nav rail", () => {
+  assert.match(settingsPagesCss, /@-moz-document url-prefix\("about:preferences"\)\s*\{[\s\S]*?#preferences-body \.navigation\s*\{[^}]*width:\s*60px !important/);
+  assert.match(settingsPagesCss, /#categories > richlistitem\.category\s*\{[\s\S]*?border-radius:\s*var\(--firefoxcss-border-radius\) !important/);
+  assert.match(settingsPagesCss, /#categories > richlistitem\.category:not\(\[disabled\]\):hover,[\s\S]*?#categories > richlistitem\.category\[selected\]/);
+  assert.match(settingsPagesCss, /#categories > richlistitem\.category > \.category-name\s*\{[\s\S]*?clip-path:\s*inset\(50%\)/);
+});
+
 test("statusbar remains stable on inactive windows and visible in fullscreen", () => {
   assert.match(statusbar, /:root:-moz-window-inactive #addonbar/);
   assert.match(statusbar, /#main-window\[sizemode='fullscreen'\][\s\S]*?height: 26px !important/);
