@@ -170,10 +170,9 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
     if (!pill || !panel) return;
     const current = ctl.state.current;
     const description = ctl.state.describe(current);
-    // A single slotted digit keeps the pill square in the collapsed rail; the
-    // full name stays in the tooltip, accessible label and popup rows.
-    pill.label = "";
-    pill.textContent = String(current);
+    // Keep the digit in moz-button's label property. The icon button type
+    // suppresses its visible label, even though slotted text is present.
+    pill.label = String(current);
     pill.title = `Workspace: ${description}`;
     pill.ariaLabel = `Workspace: ${description}`;
 
@@ -305,7 +304,7 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
 
     pill = doc.createElementNS("http://www.w3.org/1999/xhtml", "moz-button") as MozButtonLike;
     pill.id = PILL_ID;
-    pill.setAttribute("type", "icon");
+    pill.setAttribute("type", "default");
     pill.ariaHasPopup = "menu";
     pill.ariaExpanded = "false";
     pill.addEventListener("click", (e) => {

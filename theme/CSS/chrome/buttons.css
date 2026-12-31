@@ -341,6 +341,34 @@ toolbar
     0 1px 2px var(--glass-contact) !important;
 }
 
+#sb2-main toolbarbutton.sb2-main-button {
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background: var(--glass-control) !important;
+  background-clip: padding-box !important;
+  border: 1px solid var(--glass-edge) !important;
+  border-radius: var(--firefoxcss-border-radius) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-control-rim),
+    0 1px 2px var(--glass-contact) !important;
+}
+
+#sb2-main toolbarbutton.sb2-main-button:not([disabled="true"], [checked], [open], :active):hover {
+  background: var(--glass-state) !important;
+  border-color: var(--glass-state-edge) !important;
+  box-shadow:
+    inset 0 1px 0 var(--glass-state-rim),
+    0 1px 2px var(--glass-contact) !important;
+}
+
+#sb2-main toolbarbutton.sb2-main-button:not([disabled="true"]):is([checked], [open], :hover:active, :active) {
+  background: var(--glass-state) !important;
+  border-color: var(--glass-state-edge) !important;
+  box-shadow:
+    inset 1px 1px 2px var(--glass-contact),
+    0 1px 1px var(--glass-contact) !important;
+}
+
 #sb2-main toolbarbutton.toolbarbutton-1:not([disabled="true"], [checked], [open], :active):hover > :is(
   .toolbarbutton-icon,
   .toolbarbutton-badge-stack > .toolbarbutton-icon

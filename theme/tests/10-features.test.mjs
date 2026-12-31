@@ -403,6 +403,34 @@ test("second-sidebar web panels share the tab button metrics", () => {
   );
 });
 
+test("workspace button exposes its number as a visible moz-button label", () => {
+  const pill = fs.readFileSync(
+    `${REPO}/../src/chrome/features/workspaces/pill.ts`,
+    "utf8",
+  );
+  assert.match(pill, /pill\.setAttribute\("type", "default"\)/);
+  assert.match(pill, /pill\.label = String\(current\)/);
+  assert.doesNotMatch(pill, /pill\.textContent = String\(current\)/);
+});
+
+test("second-sidebar popup dialogs allow outside-click dismissal", () => {
+  for (const path of [
+    `${REPO}/../src/chrome/second-sidebar/xul/sidebar_main_popup_settings.ts`,
+    `${REPO}/../src/chrome/second-sidebar/xul/web_panel_popup_edit.ts`,
+  ]) {
+    const source = fs.readFileSync(path, "utf8");
+    assert.doesNotMatch(source, /\.setAttribute\("noautohide",\s*"true"\)/);
+    assert.match(source, /\.setAttribute\("consumeoutsideclicks",\s*"false"\)/);
+  }
+});
+
+test("second-sidebar web-panel buttons receive rounded glass states", () => {
+  const buttons = fs.readFileSync(`${REPO}/CSS/chrome/buttons.css`, "utf8");
+  assert.match(buttons, /#sb2-main toolbarbutton\.sb2-main-button\s*\{[^}]*border-radius:\s*var\(--firefoxcss-border-radius\)/);
+  assert.match(buttons, /#sb2-main toolbarbutton\.sb2-main-button:not\(\[disabled="true"\], \[checked\], \[open\], :active\):hover\s*\{[^}]*background:\s*var\(--glass-state\)/);
+  assert.match(buttons, /#sb2-main toolbarbutton\.sb2-main-button:not\(\[disabled="true"\]\):is\(\[checked\], \[open\], :hover:active, :active\)\s*\{/);
+});
+
 test("first toolbar button is centred on the vertical tab icon axis", () => {
   const vt = fs.readFileSync(`${REPO}/CSS/chrome/vertical-tabs.css`, "utf8");
   assert.match(vt, /--tab-margin-inline-inner/);
