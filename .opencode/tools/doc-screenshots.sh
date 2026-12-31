@@ -7,7 +7,14 @@
 # Usage: bash .opencode/tools/doc-screenshots.sh [output-dir]
 set -u
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
-BIN=$ROOT/engine/obj-pyrefox/dist/bin/pyrefox
+BIN=${PYREFOX_BIN:-$ROOT/engine/obj-pyrefox/dist/bin/pyrefox}
+if [ ! -x "$BIN" ]; then
+	BIN=$(command -v pyrefox || true)
+fi
+if [ ! -x "$BIN" ]; then
+	echo "Pyrefox executable not found; set PYREFOX_BIN or add pyrefox to PATH"
+	exit 1
+fi
 OUT=${1:-$ROOT/.documentation/screenshots}
 PORT=2829
 WORK=/tmp/opencode/doc-shots
