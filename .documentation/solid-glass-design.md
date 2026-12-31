@@ -1,6 +1,6 @@
 # Solid Glass design
 
-Pyrefox's look is a port of [Solid Glass](https://github.com/deeplethe/solid-glass) to Firefox chrome. The CSS ships inside the build (`chrome://pyrefox/content/theme/`) and is registered at startup by `PyrefoxGlue.sys.mjs` (see [Startup glue](startup-glue.md)). No profile `chrome/` folder and no script loader are involved.
+Pyrefox's look is a port of [Solid Glass](https://github.com/deeplethe/solid-glass) to Firefox chrome. The CSS ships inside the build (`chrome://pyrefox/content/pyrefox-theme/`) and is registered at startup by `PyrefoxGlue.sys.mjs` (see [Startup glue](startup-glue.md)). No profile `chrome/` folder and no script loader are involved.
 
 ![App menu: a popover pane with rim, hairline and shade](screenshots/05-app-menu.png)
 
@@ -70,7 +70,7 @@ The `--red-*` and `--grey-*` palettes are kept unchanged.
 ## Radii and motion
 
 - Panes, tabs and buttons: `--firefoxcss-border-radius` (6px). Controls: `--radius-control` (0.7rem).
-- Motion: `--uc-motion-speed` (0.45s) and `--uc-motion-ease` (`cubic-bezier(0.22, 1, 0.36, 1)`). See [UI animations](ui-animations.md).
+- Motion: `--pf-motion-speed` (0.45s) and `--pf-motion-ease` (`cubic-bezier(0.22, 1, 0.36, 1)`). See [UI animations](ui-animations.md).
 - Toolbar buttons scale to 0.7 when pressed, over 83ms.
 
 ![Customize mode](screenshots/11-customize-mode.png)
@@ -79,10 +79,10 @@ The `--red-*` and `--grey-*` palettes are kept unchanged.
 
 | Path | Contents |
 |---|---|
-| `theme/CSS/common/variables.css` | Glass edge tokens, radii, motion |
-| `theme/CSS/common/colors.css` | Dark and light palettes |
-| `theme/CSS/chrome/*.css` | Browser chrome (user-origin sheet) |
-| `theme/CSS/chrome/parts.css` | `::part()` rules, loaded as an author sheet |
-| `theme/CSS/content/*.css` | about: pages and content (user-origin sheet) |
+| `src/chrome/styles/CSS/common/variables.css` | Glass edge tokens, radii, motion |
+| `src/chrome/styles/CSS/common/colors.css` | Dark and light palettes |
+| `src/chrome/styles/CSS/chrome/*.css` | Browser chrome (user-origin sheet) |
+| `src/chrome/styles/CSS/chrome/parts.css` | `::part()` rules, loaded as an author sheet |
+| `src/chrome/styles/CSS/content/*.css` | about: pages and content (user-origin sheet) |
 
-`theme/DESIGN.md` has the full token tables.
+The token definitions live directly in `src/chrome/styles/CSS/common/variables.css` and `colors.css`.

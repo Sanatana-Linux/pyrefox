@@ -16,7 +16,7 @@ export const tooltipShadow: Feature = {
       if (!tip || tip.hasAttribute("shadow-support")) continue;
       const box = doc.createXULElement("vbox");
       box.id = `${id}-box`;
-      box.setAttribute("class", "uc-tooltip-box");
+      box.setAttribute("class", "pf-tooltip-box");
       box.setAttribute("flex", "1");
       for (const child of [...tip.children]) box.appendChild(child);
       tip.appendChild(box);

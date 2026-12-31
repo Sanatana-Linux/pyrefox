@@ -112,7 +112,7 @@ export const sidebarMainOverflow: Feature = {
         if (attempts++ < 40) timers.push(win.setTimeout(start, 500));
         return;
       }
-      if (!root.querySelector("style[data-uc-sidebar-main-overflow]")) {
+      if (!root.querySelector("style[data-pf-sidebar-main-overflow]")) {
         const style = doc.createElement("style");
         style.dataset.ucSidebarMainOverflow = "";
         style.textContent = CSS;

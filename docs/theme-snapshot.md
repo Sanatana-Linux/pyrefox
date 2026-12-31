@@ -1,6 +1,7 @@
-# Theme snapshot
+# Theme source
 
-theme/ is a copy of /etc/nixos/external/firefox at commit c62db8b plus its uncommitted changes on 2026-12-01, without .git, .opencode and node_modules.
-It is the source the fork ports from. Refresh it with:
+Pyrefox's maintained theme CSS is in `src/chrome/styles/`; assets are in
+`src/chrome/assets/`. These are direct build inputs. No upstream theme snapshot
+is retained in this repository.
 
-    rsync -a --delete --exclude .git --exclude .opencode --exclude node_modules /etc/nixos/external/firefox/ ~/pyrefox/theme/
+`docs/parity.md` tracks the source behaviour ported into the maintained project.

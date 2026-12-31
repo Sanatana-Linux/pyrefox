@@ -85,7 +85,7 @@ export const splitViewSeparator: Feature = {
       const near = (points: number[]) =>
         points.some((f) => Math.abs(clientX - (containerLeft + containerWidth * f)) <= LOCK_PX);
       // Thirds take priority, then quarters, otherwise the normal accent colour.
-      let color = "var(--uc-accent-base, AccentColor)";
+      let color = "var(--pf-accent-base, AccentColor)";
       if (near(THIRDS)) color = "CanvasText";
       else if (near(QUARTERS)) color = "#e0a000";
       drag.width = width;
@@ -129,7 +129,7 @@ export const splitViewSeparator: Feature = {
       guide.id = "split-resize-guide";
       guide.style.cssText =
         `position:fixed;top:${containerBox.top}px;height:${containerBox.height}px;` +
-        "width:2px;background:var(--uc-accent-base, AccentColor);pointer-events:none;z-index:2147483647;";
+        "width:2px;background:var(--pf-accent-base, AccentColor);pointer-events:none;z-index:2147483647;";
       doc.documentElement.appendChild(guide);
       drag = {
         pane,

@@ -20,7 +20,7 @@
 // Type fixes: browser.startup.page is an int (the module wrote "3"), and
 // browser.safebrowsing.downloads.remote.url is a string (the module wrote false).
 
-// ---- Theme prefs (theme .documentation/preferences.md) ----
+// ---- Pyrefox prefs, ported from the upstream theme ----
 // New tabs and the homepage open about:pyrefoxview (PyrefoxRedirects).
 pref("pyrefox.newtab.firefoxview", true);
 pref("pyrefox.library.page.enabled", true);

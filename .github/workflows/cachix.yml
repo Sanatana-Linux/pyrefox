@@ -50,7 +50,7 @@ jobs:
       - name: Cache the Nix store
         uses: nix-community/cache-nix-action@v6
         with:
-          primary-key: nix-x86_64-linux-${{ hashFiles('flake.lock', 'flake.nix', 'pyrefox.json', 'patches/**', 'src/**', 'theme/**', 'configs/**') }}
+          primary-key: nix-x86_64-linux-${{ hashFiles('flake.lock', 'flake.nix', 'pyrefox.json', 'patches/**', 'src/**', 'configs/**') }}
           restore-prefixes-first-match: nix-x86_64-linux-
           gc-max-store-size-linux: 9G
           purge: true

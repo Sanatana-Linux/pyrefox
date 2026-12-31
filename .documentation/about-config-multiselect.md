@@ -12,7 +12,7 @@ Select several prefs in `about:config` and copy them as `user_pref()` lines, rea
 |---|---|
 | Select a pref | Tick its checkbox, or Ctrl-click the row |
 | Select a range | Shift-click |
-| Copy the selection | Ctrl+C, or the copy button in the page toolbar (`#uc-multiselect-copy`) |
+| Copy the selection | Ctrl+C, or the copy button in the page toolbar (`#pf-multiselect-copy`) |
 
 The selection is kept by pref name, so it survives the table being rebuilt when you search or filter.
 

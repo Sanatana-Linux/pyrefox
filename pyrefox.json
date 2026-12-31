@@ -4,7 +4,7 @@
   "appId": "io.github.thomashighbaugh.pyrefox",
   "vendor": "Thomas Leon Highbaugh",
   "version": {
-    "product": "firefox",
+    "product": "pyrefox",
     "channel": "release",
     "base": "161.0",
     "displayVersion": "161.0-vf.0"

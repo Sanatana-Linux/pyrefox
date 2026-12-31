@@ -1,5 +1,33 @@
 # Pyrefox
 
+> !NOTE 
+> This Firefox fork is intended entirely for my personal usage and consumption within the context of my overall operating system environment, the Sanatana Linux. I hope you find it helpful, really this wasn't nearly as challenging as making userChrome.js function for these same needs, just note it has been completely designed for my workflow needs and opinionated preferences which will likely differ from your own and I would encourage you to cobble a fork together of your own or modify this one over trying to adopt Pyrefox wholesale. 
+
+## Motivating Factors 
+
+My web browser and I spend a lot of time together. Every little irritation I have with it plays out over and over again with how much I use it. There are other, probably "better" and certainly faster web browsers, which if they work for you that's great, but I am used to Firefox, used to the flying sphagetti monster of code that it is under the hood and like that there are numerous, wide open degrees of customization it provides me to modify it to work out the kinks in it I would find in any software I used as much as my web browser. If it takes a few extra seconds here or there, so be it, I use NixOS so my operating system isn't the source of constant background overhead I don't want so it evens out in my experience and my ad-blocker isn't on the parent company's hit list because it seems Mozilla is more like a chicken with its head cut off than a horizontal+vertical tech monopoly.
+
+I like having extra toolbars to put extensions on. I don't mind the extensions menu, it is just much easier to forget about than an icon I can see in the window frame. The builtin toolbar functions are also pretty handy, but putting all that on the top bar is too crowded for me. I also get intensely fixated on minor frustrations or interface quirks, in ways that addressing them with CSS (especially given stylesheet privilege sometimes overriding userChrome.css), dislike the default Mozilla pages appearance and love the second-sidebar userChrome.js setup but the source code is a bit more than I think is necessary to achieve the same effect. On top of that setting all my prefs without ever needing to go through some HUGE third party list uncommenting specific things I have already waded through is a waste of life, etc.
+
+### Style and Theme 
+
+I have grouping towards what has turned out to be tweaked ShadCN/UI theme, with Solid Glass being the closest approximation and why I had the epiphany of precisely what the thing was I was seeking, but instead of implemented as a JS framework component library, I am trying (and pretty close) to this being the style of my desktop application I find it particularly suited for, being burned completely out of the UI and "experimental" uncredited forks of the r/unixporn world. 
+
+Pyrefox implements this and incorporates the same color set as my base16-sanatana-linux scheme, which is Monokai Pro Spectrum's monochromatic colors and a set of other colors, which I have accumulated over years, I can tolerate in syntax highlighting but otherwise almost never use. Yeah I like monochromatic, dark interfaces and you like cat puke, let's agree to disagree and that's fine. 
+
+
+## Underlying Maxims 
+Don't worry, Claude didn't write this so its not going be another "What Makes This Interesting/Unique", "Where This Excels" or "What This Doesn't Do". 
+
+Still are some underlying, not intuitive factors that weighted in to the design choices and architecture that can guide interested third parties looking to implement their own variants of Firefox: 
+    - Hover over one tab to check its title and getting a screenshot to see what's on it > hovering seeing all tab titles
+    - the only time accents being truly color has proven helpful is determining current tab in the vertical bar, otherwise accents are better a lighter gray at most. 
+    - I would rather use typescript to extend and build out locally desired infrastructure that tacking it on with diffs which limit me to what already is there(still useful, just not for large scale additional features) 
+    - Not depending on single features enabled in `about:config` makes everything more sustainable whatever they decide at Mozilla 
+    - Adding configurable preferences only makes sense if I expect or need to toggle them, most features this is not true of and writing this for my own consumption means eliminating that potential source of bugs and pulled hair. 
+
+
+
 | | |
 |---|---|
 | ![Logins](.documentation/screenshots/03-logins.png) | ![Library](.documentation/screenshots/02-library.png) |
@@ -36,20 +64,20 @@ The defaults live in `src/browser/components/pyrefox/00-pyrefox.js`. Your own `p
 | Telemetry, health report, Normandy, studies and Pocket off | No data collection or remote experiments |
 | `browser.safebrowsing.*` off | No Safe Browsing checks for sites or downloads |
 | `xpinstall.signatures.required` = `false` | Unsigned extensions can be installed |
-| `extensions.webextensions.restrictedDomains` = `" "` | Extensions can run on Mozilla's own domains |
+| `extensions.webextensions.restrictedDomains` = `" "` | Extensions can run on Mozilla's own domains mainly because they are so God awful ugly |
 | `devtools.chrome.enabled`, `devtools.debugger.remote-enabled` on | Browser Toolbox works without extra setup |
 | `sidebar.verticalTabs`, `browser.tabs.splitView.enabled` on | Vertical tabs and split view out of the box |
 | `browser.startup.page` = `3` | Restores the previous session |
 
 ## Requirements
 
-- Linux on x86_64 or aarch64
-- Nix with flakes enabled. The flake's dev shells provide every build tool, so `mach` never downloads toolchains into `~/.mozbuild`.
+- Linux on x86_64 or aarch64 - Sorry Windows and macOS users, I don't use either, if that changes, this probably will too but its been a decade since I used anything else...
+- Nix with flakes enabled. The flake's dev shells provide every build tool, so `mach` never downloads toolchains into `~/.mozbuild`. Consistent and tailored build environment that doesn't linger on my machine when not being used is a definite bonus.
 - About 10 GB of free RAM for the engine build. A full build takes over an hour; an incremental one takes about a minute.
 
-## Build and run
+## Building From Source
 
-There are no prebuilt binaries yet. To build from source:
+To build from source:
 
 ~~~sh
 nix develop -c npm run -s vf -- fetch       # Firefox 161.0 source into engine/ (uses ax, else curl via nix-shell -p curl)
@@ -63,7 +91,9 @@ The binary is `engine/obj-pyrefox/dist/bin/pyrefox`.
 
 For a release build, run `build release` in place of `build dev`. It uses `configs/mozconfig.release`, which leaves out the dev loader.
 
-## Development loop
+## Development
+
+Well this is something I mostly work on using opencode and have included the specific, per-project opencode configuration in `.opencode/` that gets picked up when running opencode(2) within the directory, so that's a start.
 
 Commands from `npm run -s vf -- <cmd>` (`.opencode/tools/pyrefox.sh`), from fastest to slowest:
 
@@ -79,7 +109,7 @@ Run `patch` before `faster` or `build`, because it copies `src/` into `engine/`.
 
 Builds run in a capped systemd user scope so they don't starve the desktop. You can change the caps with `VF_JOBS` (default 8), `VF_MEM_HIGH` (8G), `VF_MEM_MAX` (10G) and `VF_CPU_QUOTA` (1600%).
 
-Run `npm run -s typecheck` to typecheck the TypeScript. To regenerate the screenshots, run `bash .opencode/tools/doc-screenshots.sh`. It uses its own Xvfb display, a throwaway profile and marionette port 2829, and stops everything when it finishes.
+Run `npm run -s typecheck` to typecheck the TypeScript. To regenerate screenshots, run `bash .opencode/tools/doc-screenshots.sh`. It uses a private headless Wayland compositor, a throwaway profile and marionette port 2829, and stops everything when it finishes.
 
 ## Not available yet
 
@@ -96,7 +126,7 @@ Run `npm run -s typecheck` to typecheck the TypeScript. To regenerate the screen
 | `src/browser/components/pyrefox/` | Startup glue, default prefs, manifest |
 | `src/browser/branding/pyrefox/` | Branding |
 | `src/toolkit/` | PDF viewer additions |
-| `theme/` | Snapshot of the theme's CSS and assets |
+| `src/chrome/styles/` and `src/chrome/assets/` | Maintained Pyrefox theme CSS and assets |
 | `patches/` | Engine patches |
 | `configs/` | `mozconfig.dev`, `mozconfig.release` |
 | `pyrefox.json` | Name, app id, base version, platforms |

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 99">
+  <style>
+    @font-face {
+      font-family: Dimitri;
+      src: url("fonts/Dimitri.ttf") format("truetype");
+    }
+  </style>
+  <text x="186" y="66" text-anchor="middle" font-family="Dimitri" font-size="56" fill="context-fill">Pyrefox</text>
+</svg>

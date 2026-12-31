@@ -10,7 +10,7 @@ browser.jar:
     content/pyrefox/library/            (content/library/*)
     content/pyrefox/logins/             (content/logins/*)
     content/pyrefox/second-sidebar/icons/ (content/second-sidebar/icons/*)
-    content/pyrefox/theme/              (content/theme/**)
+    content/pyrefox/pyrefox-theme/      (content/pyrefox-theme/**)
     content/pyrefox/icons/              (content/icons/*)
     content/pyrefox/wallpaper/          (content/wallpaper/*)
     content/pyrefox/texture/            (content/texture/*)

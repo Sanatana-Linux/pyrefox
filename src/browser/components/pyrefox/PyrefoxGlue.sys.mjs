@@ -10,18 +10,18 @@
 import { AppConstants } from "resource://gre/modules/AppConstants.sys.mjs";
 
 // The theme's userContent.css tree, user origin as in a profile chrome/ folder.
-// Built by .opencode/tools/build-chrome.mjs into content/theme/.
-const CONTENT_SHEETS = ["chrome://pyrefox/content/theme/userContent.css"];
+// Built by .opencode/tools/build-chrome.mjs into content/pyrefox-theme/.
+const CONTENT_SHEETS = ["chrome://pyrefox/content/pyrefox-theme/userContent.css"];
 
 // The theme's userChrome.css tree. Firefox applies a profile userChrome.css as
 // a user-origin sheet to every system-principal document; this does the same
 // per document as its root element is inserted, so the sheet is in place
 // before first paint and the theme's !important rules keep their origin.
-const CHROME_SHEET = "chrome://pyrefox/content/theme/userChrome.css";
+const CHROME_SHEET = "chrome://pyrefox/content/pyrefox-theme/userChrome.css";
 
 // ::part() selectors only match from author-origin sheets, so rules that reach
 // into shadow roots live in a second sheet loaded as AUTHOR_SHEET.
-const PARTS_SHEET = "chrome://pyrefox/content/theme/CSS/chrome/parts.css";
+const PARTS_SHEET = "chrome://pyrefox/content/pyrefox-theme/CSS/chrome/parts.css";
 
 function watchChromeDocuments() {
   let logged = false;

@@ -92,16 +92,16 @@ function install(doc: Document): void {
   // The first cell is a checkbox for pref rows, and an empty cell for the
   // "add new pref" row so the fixed table layout stays aligned.
   const ensureSelectCell = (row: HTMLTableRowElement, withCheckbox: boolean) => {
-    let cell = row.querySelector<HTMLTableCellElement>(":scope > td.uc-select-cell");
+    let cell = row.querySelector<HTMLTableCellElement>(":scope > td.pf-select-cell");
     if (cell) return cell;
     cell = doc.createElement("td");
-    cell.className = "uc-select-cell";
+    cell.className = "pf-select-cell";
     cell.style.cssText = "width:28px;padding:0 8px;text-align:center;vertical-align:middle;";
     if (withCheckbox) {
       cell.style.cursor = "pointer";
       const box = doc.createElement("input");
       box.type = "checkbox";
-      box.className = "uc-select-checkbox";
+      box.className = "pf-select-checkbox";
       box.title = "Select this preference";
       // Keep the click from reaching the row, which would start editing.
       box.addEventListener("click", (e) => e.stopPropagation());
@@ -200,9 +200,9 @@ function install(doc: Document): void {
   search?.addEventListener("input", clearSelection);
 
   const toolbar = doc.getElementById("toolbar");
-  if (toolbar && !doc.getElementById("uc-multiselect-copy")) {
+  if (toolbar && !doc.getElementById("pf-multiselect-copy")) {
     const button = doc.createElement("button");
-    button.id = "uc-multiselect-copy";
+    button.id = "pf-multiselect-copy";
     button.textContent = "Copy as user_pref()";
     button.title = "Copy the selected prefs as user_pref(...) lines (Ctrl+click or tick checkboxes to multi-select)";
     button.addEventListener("click", (e) => {

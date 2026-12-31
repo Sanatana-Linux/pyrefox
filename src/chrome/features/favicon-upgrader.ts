@@ -104,7 +104,7 @@ interface Sniffed {
   ico?: number;
   tooBig?: boolean;
 }
-const ID = "uc-fav-upgrader";
+const ID = "pf-fav-upgrader";
 
 export const faviconUpgrader: Feature = {
   name: "faviconUpgrader",
@@ -808,7 +808,7 @@ export const faviconUpgrader: Feature = {
     // "Cache-Control: no-store" is refused (globe in bookmarks), and a site's 16px icon stays 16px. This section writes our icons into
     // it with PlacesUtils.favicons.setFaviconForPage, so no response-header rewriting is needed.
     //   "force"   a replacement we chose (automatic upgrade, picked or uploaded image). Stored under a private icon address
-    //             <origin>/.uc-favicon-upgrader/<hash>.png, and the page's other icon associations are dropped first.
+    //             <origin>/.pf-favicon-upgrader/<hash>.png, and the page's other icon associations are dropped first.
     //   "ensure"  the site's own icon (verdict "keep", or "Site's own"). Stored under its real address, and only when Places holds no
     //             icon for the page at all: this is the no-store fix and nothing more.
     // Pref: pyrefox.faviconUpgrader.placesScope ("sites" | "all" | "off"), buttons in the panel.
@@ -816,7 +816,7 @@ export const faviconUpgrader: Feature = {
     // (plus an explicit "Refresh this site" click), because bulk-fetching icons at scale gets clients rate-limited or blocked.
     // ══════════════════════════════════════════════════════════════════════════════════════════
     const PREF_SCOPE = "pyrefox.faviconUpgrader.placesScope";
-    const SYNTH_DIR = "/.uc-favicon-upgrader/";
+    const SYNTH_DIR = "/.pf-favicon-upgrader/";
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
     const PU = (): PlacesUtilsT => {
       const globalPU = (globalThis as unknown as { PlacesUtils?: PlacesUtilsT }).PlacesUtils;

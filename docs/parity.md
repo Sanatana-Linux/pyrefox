@@ -1,6 +1,6 @@
 # Feature parity tracker
 
-Goal: 100% of the theme's userChrome/userContent behaviour ("the theme"; snapshot in `theme/`, see `docs/theme-snapshot.md`)
+Goal: 100% of the upstream theme's userChrome/userContent behaviour (maintained CSS/assets in `src/chrome/styles/` and `src/chrome/assets/`)
 baked into the Pyrefox build. No fx-autoconfig and no runtime profile-script loader in release builds.
 
 Status key: **todo** · **ported** (TS written, builds) · **verified** (checked against the theme on stock Firefox, running in a Pyrefox build with no script loader)
@@ -42,7 +42,7 @@ Target key:
 | pdfTools.uc.js | pdf.js viewer (`src/toolkit/components/pdfjs/content/web/pyrefox-pdf-tools.{js,css}`, linked from `viewer.html` by `patches/0007`, packaged in `pdfjs.jar`; the viewer's CSP allows only `resource:` and `chrome:` sources, so both are packaged files and there are no inline styles; the button reuses the viewer's `.toolbarButton` markup with the thumbnail icon and sits after Download; it waits for `documentloaded`, because the theme's version could run before a document was open). Button confirmed by eye and page-to-PNG download confirmed working by the user | ported |
 | privateWindowHomepage.uc.js | sys (`PyrefoxRedirects.ts`: private windows land on the configured homepage instead of about:privatebrowsing; app-wide startup module, not a per-window feature) | ported |
 | quick_tabs.uc.js | chrome (`src/chrome/features/quick-tabs.ts` + `quick-tabs-css.ts`; per-container mouse listeners removed on close; F4 uses keycode so the close shortcut works; document/menu listeners and timers removed on unload; Google favicon lookup kept) | ported |
-| quick_tabs_search.uc.js | chrome (`src/chrome/features/quick-tabs-search.ts`, replaces the `spike/ts/` spike; falls back to a normal tab if window.QuickTabs is missing) | ported |
+| quick_tabs_search.uc.js | chrome (`src/chrome/features/quick-tabs-search.ts`; falls back to a normal tab if window.QuickTabs is missing) | ported |
 | restart_button.uc.js | chrome (`src/chrome/features/restart.ts`; checks `getWidget(id)?.provider` before `createWidget`, because a duplicate id doesn't throw: it logs `unable to normalize widget` in every later window, including the web-panels window) | ported |
 | restart_item_in_menu.uc.js | chrome (`src/chrome/features/restart.ts`; fixes the theme's double restart on left click) | ported |
 | second_sidebar.uc.mjs + `resources/second-sidebar/` (99 files) | chrome (`src/chrome/features/second-sidebar.ts` + `src/chrome/second-sidebar/`, strict TS, no `@ts-nocheck`; runtime module rewriting replaced by engine patches `0003` CustomizeMode `#sb2-main` as panel, `0004` PopupNotifications `alwaysActive` for the web-panels window only, `0005` `window.PyrefoxToolboxHandlers`, `0006` CustomizableUI skips registered toolbar areas with no node yet (`#sb2-main` is built at delayed startup, so every window after the first threw `aToolbar is null`); patchers throw if a patch is missing; startup fixes: `#browser`/`#tabbrowser-tabbox` lookups are cached lazy getters (the chrome script loads from `<head>`), toolbar buttons set icon/tooltip only when given (no `chrome://browser/content/null`); icons at `chrome://pyrefox/content/second-sidebar/icons/`; dead `collapse`/`sidebar_splitters` controllers and `utils/files` dropped; 16 theme bugs fixed: chaining returns, `Widget.setDisabled`, null-button setup, missing `new-web-panel` placement, `"null"` tag, favicon leak to Google, `type="null"`, empty delete header, non-left clicks on toolbar buttons, zoom tooltips, pinned-geometry offset, pointer capture id, badge number, log args, `draganddrop` event, unload `ReferenceError`; 5 @verifier passes against the theme source) | ported |
@@ -75,7 +75,7 @@ Target key:
 
 ## Prefs
 
-13 theme prefs (theme `.documentation/preferences.md`), renamed from `userchrome.*` to `pyrefox.*`
+13 theme prefs (tracked in the original theme's preference documentation), renamed from `userchrome.*` to `pyrefox.*`
 with the same suffixes and defaults (e.g. `userchrome.animations.speed` → `pyrefox.animations.speed`).
 Defaults live in `src/browser/components/pyrefox/00-pyrefox.js` (installed to
 `browser/defaults/preferences/`, loads after firefox.js), together with the NixOS `firefox.nix`

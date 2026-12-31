@@ -11,7 +11,7 @@
 import type { Feature } from "../feature";
 
 const LABEL = "Restart";
-const WIDGET_ID = "uc-restart";
+const WIDGET_ID = "pf-restart";
 const ICON = "chrome://global/skin/icons/reload.svg";
 const BUTTON_CSS = `#${WIDGET_ID} .toolbarbutton-icon { list-style-image: url("${ICON}"); transform: scaleX(-1); fill: red; }`;
 

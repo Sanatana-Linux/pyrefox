@@ -1,21 +1,23 @@
 #!/usr/bin/env bash
 # Capture documentation screenshots without touching the user's session:
-# a private Xvfb display, a throwaway profile (no real logins/history shown)
-# and marionette on its own port. Everything it starts is stopped on exit.
+# a private headless Wayland compositor, a throwaway profile (no real
+# logins/history shown), and marionette on its own port. Everything it starts
+# is stopped on exit.
 #
 # Usage: bash .opencode/tools/doc-screenshots.sh [output-dir]
 set -u
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 BIN=$ROOT/engine/obj-pyrefox/dist/bin/pyrefox
 OUT=${1:-$ROOT/.documentation/screenshots}
-DISP=:77
 PORT=2829
 WORK=/tmp/opencode/doc-shots
 PROF=$WORK/profile
+RUNTIME=$WORK/runtime
+SOCKET=pyrefox-doc-shots
 PDF=$WORK/sample.pdf
 LOG=$ROOT/.cache/logs/doc-shots.log
 FPID=""
-XPID=""
+WPID=""
 
 cleanup() {
 	if [ -n "$FPID" ]; then
@@ -26,13 +28,15 @@ cleanup() {
 		done
 		kill -KILL "$FPID" 2>/dev/null
 	fi
-	[ -n "$XPID" ] && kill "$XPID" 2>/dev/null
+	[ -n "$WPID" ] && kill "$WPID" 2>/dev/null
 	wait 2>/dev/null
-	echo "cleanup: shots-pyrefox=$(kill -0 "$FPID" 2>/dev/null && echo alive || echo stopped) xvfb=$(kill -0 "$XPID" 2>/dev/null && echo alive || echo stopped) port$PORT-listeners=$(ss -ltn | grep -c ":$PORT ")"
+	echo "cleanup: shots-pyrefox=$(kill -0 "$FPID" 2>/dev/null && echo alive || echo stopped) weston=$(kill -0 "$WPID" 2>/dev/null && echo alive || echo stopped) port$PORT-listeners=$(ss -ltn | grep -c ":$PORT ")"
 }
 trap cleanup EXIT
 
 mkdir -p "$OUT" "$WORK" "$(dirname "$LOG")"
+mkdir -p "$RUNTIME"
+chmod 700 "$RUNTIME"
 rm -rf "$PROF"
 mkdir -p "$PROF"
 cat >"$PROF/user.js" <<EOF
@@ -48,11 +52,20 @@ EOF
 
 magick -size 1240x1754 xc:white -fill black -pointsize 64 -annotate +120+220 'Pyrefox PDF tools' -pointsize 32 -annotate +120+320 'Sample page for the documentation screenshot.' "$PDF" 2>/dev/null || echo "warn: sample PDF not created"
 
-Xvfb "$DISP" -screen 0 1600x1000x24 -nolisten tcp >/dev/null 2>&1 &
-XPID=$!
-sleep 1
+XDG_RUNTIME_DIR="$RUNTIME" weston --backend=headless --renderer=pixman \
+	--width=1600 --height=1000 --socket="$SOCKET" --no-config \
+	--log="$WORK/weston.log" >/dev/null 2>&1 &
+WPID=$!
+for _ in $(seq 1 50); do
+	[ -S "$RUNTIME/$SOCKET" ] && break
+	sleep 0.1
+done
+[ -S "$RUNTIME/$SOCKET" ] || {
+	echo "Weston did not create Wayland socket $RUNTIME/$SOCKET"
+	exit 1
+}
 
-DISPLAY=$DISP MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 "$BIN" --no-remote --marionette \
+XDG_RUNTIME_DIR="$RUNTIME" WAYLAND_DISPLAY="$SOCKET" MOZ_ENABLE_WAYLAND=1 MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 "$BIN" --no-remote --marionette \
 	--width 1600 --height 1000 -profile "$PROF" >"$LOG" 2>&1 </dev/null &
 FPID=$!
 for _ in $(seq 1 60); do
@@ -64,12 +77,12 @@ ss -ltn | grep -q ":$PORT " || {
 	exit 1
 }
 
-MCLIENT=$ROOT/engine/testing/marionette/client python3 - "$OUT" "$DISP" "$PDF" "$PORT" <<'PY'
-import os, sys, time, subprocess
+MCLIENT=$ROOT/engine/testing/marionette/client python3 - "$OUT" "$PDF" "$PORT" <<'PY'
+import os, sys, time
 sys.path[:0] = [os.environ['MCLIENT'], '/tmp/opencode/stubs']
 from marionette_driver.marionette import Marionette
 
-out, disp, pdf, port = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
+out, pdf, port = sys.argv[1], sys.argv[2], int(sys.argv[3])
 m = Marionette(host='127.0.0.1', port=port)
 m.start_session()
 m.set_context('chrome')
@@ -94,7 +107,8 @@ def shot(name, wait=1.5):
     js('document.documentElement.removeAttribute("remotecontrol");')
     time.sleep(wait)
     path = os.path.join(out, name + '.png')
-    subprocess.run(['import', '-display', disp, '-window', 'root', path], check=False)
+    with open(path, 'wb') as f:
+        f.write(m.screenshot(format='binary', full=True))
     print('shot', name)
 
 

@@ -24,7 +24,8 @@
               root = ./.;
               fileset = fs.unions [
                 ./src
-                ./theme
+                ./src/chrome/styles
+                ./src/chrome/assets
                 ./package.json
                 ./.opencode/tools/build-chrome.mjs
                 ./.opencode/tools/build-pages.mjs
