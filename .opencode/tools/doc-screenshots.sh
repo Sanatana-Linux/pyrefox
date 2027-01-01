@@ -85,7 +85,7 @@ ss -ltn | grep -q ":$PORT " || {
 }
 
 MCLIENT=$ROOT/engine/testing/marionette/client python3 - "$OUT" "$PDF" "$PORT" <<'PY'
-import os, sys, time
+import os, sys, time, subprocess
 sys.path[:0] = [os.environ['MCLIENT'], '/tmp/opencode/stubs']
 from marionette_driver.marionette import Marionette
 
@@ -131,16 +131,10 @@ def close_popups():
 
 time.sleep(4)
 
-# Screenshot-only dress-up. The profile pre-seeds a Google panel; the sidebar
-# places it only after delayed startup, so re-place it now that the web-panels
-# window has a pres shell. Then click it open and move toolbar buttons onto the
-# status bar so both features are actually visible in the captures.
+# Screenshot-only dress-up. Keep the status bar consistent across shots; open
+# the pre-seeded Google panel only for its dedicated second-sidebar capture.
 js('document.documentElement.removeAttribute("remotecontrol");')
 time.sleep(3)
-print('web panel place:', js('try { CustomizableUI.addWidgetToArea("google-panel", "sb2-main"); return "ok"; } catch (e) { return String(e); }'))
-time.sleep(1)
-print('web panel click:', js('const n = document.getElementById("google-panel"); if (!n) return "missing"; n.click(); return "clicked";'))
-time.sleep(8)
 
 print('status bar:', js('''
 const widgets = ["downloads-button", "alltabs-button", "unified-extensions-button", "fxa-toolbar-menu-button"];
@@ -169,11 +163,15 @@ return "ok";
 '''))
 time.sleep(2)
 
-tab('about:firefoxview')
-shot('01-firefoxview')
+tab('about:pyrefoxview')
+shot('01-pyrefoxview')
 
 # Dedicated feature shots: the second sidebar with the Google web panel, and a
 # close-up of the status bar with the toolbar buttons moved onto it.
+print('web panel place:', js('try { CustomizableUI.addWidgetToArea("google-panel", "sb2-main"); return "ok"; } catch (e) { return String(e); }'))
+time.sleep(1)
+print('web panel click:', js('const n = document.getElementById("google-panel"); if (!n) return "missing"; n.click(); return "clicked";'))
+time.sleep(8)
 shot('13-second-sidebar', 2)
 subprocess.run(
     ['magick', os.path.join(out, '13-second-sidebar.png'), '-gravity', 'South',
@@ -181,6 +179,8 @@ subprocess.run(
     check=False,
 )
 print('shot 14-statusbar')
+print('web panel close:', js('const n = document.getElementById("google-panel"); if (!n) return "missing"; n.click(); return "closed";'))
+time.sleep(1)
 
 tab('chrome://pyrefox/content/library/library.html')
 shot('02-library')
