@@ -130,7 +130,6 @@ Run `npm run -s typecheck` to typecheck the TypeScript. To regenerate screenshot
 | `patches/` | Engine patches |
 | `configs/` | `mozconfig.dev`, `mozconfig.release` |
 | `pyrefox.json` | Name, app id, base version, platforms |
-| `.documentation/parity.md` | Port status against the theme |
 | `.documentation/` | Feature and design pages |
 
 ## License

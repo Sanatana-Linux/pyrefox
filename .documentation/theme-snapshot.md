@@ -3,5 +3,3 @@
 Pyrefox's maintained theme CSS is in `src/chrome/styles/`; assets are in
 `src/chrome/assets/`. These are direct build inputs. No upstream theme snapshot
 is retained in this repository.
-
-`parity.md` tracks the source behaviour ported into the maintained project.

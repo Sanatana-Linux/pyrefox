@@ -39,4 +39,4 @@ The runtime patchers throw if a patch is missing, so a bad rebase fails loudly.
 ## Changes from the theme
 
 - Unload cleanup is registered only in windows where the sidebar was injected. The theme's cleanup threw `ReferenceError: SidebarControllers is not defined`.
-- 16 theme bugs are fixed, among them a favicon lookup that leaked to Google, broken pointer capture, wrong badge numbers and non-left clicks on toolbar buttons. `parity.md` has the full list.
+- 16 theme bugs are fixed, among them a favicon lookup that leaked to Google, broken pointer capture, wrong badge numbers and non-left clicks on toolbar buttons.
