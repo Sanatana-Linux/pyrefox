@@ -32,10 +32,15 @@ The checkpoint before native-theme work is commit `c4cc321`, pushed to
 - [x] Push checkpoint `c4cc321` before native-theme changes.
 - [x] Map the current user/author stylesheet paths and classify browser,
   internal-page, external-site, and Pyrefox-page styles.
-- [ ] Capture a full baseline screenshot set from the currently installed
+- [x] Capture a full baseline screenshot set from the currently installed
   Pyrefox build in a private profile and private headless Wayland compositor.
-- [ ] Record build identity, screenshot dimensions, and hashes under
+- [x] Record build identity, screenshot dimensions, and hashes under
   `/tmp/opencode/pyrefox-theme-baseline/`.
+
+  Baseline binary: `/nix/store/xpdvyx20kjmmhghmbkdiha53adw68ch0-pyrefox-161.0-vf.0/bin/pyrefox`
+  (`Mozilla Firefox 161.0`). Fourteen PNG captures and `SHA256SUMS` are present
+  under that directory; the full-window captures are 1510×910 and the status
+  bar crop is 1510×110.
 
 ### 2. Add the native browser skin alongside the existing theme
 
