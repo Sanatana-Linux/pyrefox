@@ -121,7 +121,6 @@ interface SidebarMainHost extends HTMLElement {
 }
 
 interface MozButtonLike extends HTMLElement {
-  label?: string;
   ariaLabel: string | null;
   ariaHasPopup: string | null;
   ariaExpanded: string | null;
@@ -170,9 +169,9 @@ export function installWorkspacePill(win: Window, ctl: WorkspaceController): () 
     if (!pill || !panel) return;
     const current = ctl.state.current;
     const description = ctl.state.describe(current);
-    // Keep the digit in moz-button's label property. The icon button type
-    // suppresses its visible label, even though slotted text is present.
-    pill.label = String(current);
+    // Use slotted text so the workspace number is rendered by moz-button's
+    // visible-label path, including when the active workspace changes.
+    pill.textContent = String(current);
     pill.title = `Workspace: ${description}`;
     pill.ariaLabel = `Workspace: ${description}`;
 
