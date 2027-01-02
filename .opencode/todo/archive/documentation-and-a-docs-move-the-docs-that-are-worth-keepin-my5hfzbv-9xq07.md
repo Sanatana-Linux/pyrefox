@@ -1,7 +1,8 @@
 ---
 title: ".documentation/ and a docs/? move the docs/ that are worth keeping to .document…"
-status: "open"
+status: "done"
 created: "2026-12-27T06:43:59.516Z"
+completed: "2027-01-01T09:04:38.499Z"
 id: "my5hfzbv-9xq07"
 ---
 
